@@ -540,6 +540,12 @@ const _scenarios = [
     '--invoice-id',
     'inv_1',
   ]),
+  _Scenario('admin billing set-invoicing-thresholds --dry-run', [
+    'admin',
+    'billing',
+    'set-invoicing-thresholds',
+    '--dry-run',
+  ]),
   _Scenario('admin voucher create', [
     'admin',
     'voucher',

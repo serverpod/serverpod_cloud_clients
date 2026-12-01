@@ -1079,6 +1079,28 @@ void _stubAdmin(final ClientMock client, {required final String projectId}) {
     ),
   ).thenAnswer((_) async => {'invoiceId': 'inv_1', 'outcome': 'recorded'});
   when(
+    () => client.adminBilling.setMissingInvoicingThresholds(
+      offset: any(named: 'offset'),
+      limit: any(named: 'limit'),
+      dryRun: any(named: 'dryRun'),
+    ),
+  ).thenAnswer(
+    (_) async => [
+      {
+        'subscriptionId': 'sub_1',
+        'outcome': 'dryRun',
+        'invoicingThreshold': '10.00',
+        'reason': '',
+      },
+      {
+        'subscriptionId': 'sub_2',
+        'outcome': 'skipped',
+        'invoicingThreshold': '50.00',
+        'reason': 'Subscription has an invoicing threshold',
+      },
+    ],
+  );
+  when(
     () => client.adminVouchers.createVoucher(
       code: any(named: 'code'),
       name: any(named: 'name'),
