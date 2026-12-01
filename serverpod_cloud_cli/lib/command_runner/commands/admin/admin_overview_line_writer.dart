@@ -84,6 +84,7 @@ class AdminOverviewLineWriter {
   }
 
   void writeSubscriptionFacts({
+    required String? invoicingThreshold,
     required DateTime? trialEndDate,
     required DateTime? firstPaidAt,
     required String? firstPaidInvoiceId,
@@ -91,6 +92,11 @@ class AdminOverviewLineWriter {
     required DateTime? gracePeriodSuspendAt,
     required DateTime? gracePeriodConcludedAt,
   }) {
+    writeRow(
+      'Threshold',
+      invoicingThreshold ?? style('none', dimStyle),
+      nested: true,
+    );
     writeRow('Trial ends', _instantOrNone(trialEndDate), nested: true);
     writeRow('First paid', _instantOrNone(firstPaidAt), nested: true);
     writeRow(

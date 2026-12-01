@@ -12,6 +12,7 @@ class AdminProjectInfoBuilder {
   String _subscriptionId;
   List<PaymentsStatus> _overduePaymentsStatuses;
   String? _billingPlanId;
+  String? _invoicingThreshold;
   DateTime? _trialEndDate;
   DateTime? _firstInvoicePaidAt;
   String? _firstPaidInvoiceId;
@@ -29,6 +30,7 @@ class AdminProjectInfoBuilder {
       _subscriptionId = 'orb_sub_test',
       _overduePaymentsStatuses = const [],
       _billingPlanId = 'closed-beta:1',
+      _invoicingThreshold = null,
       _trialEndDate = null,
       _firstInvoicePaidAt = null,
       _firstPaidInvoiceId = null,
@@ -105,6 +107,13 @@ class AdminProjectInfoBuilder {
     return this;
   }
 
+  AdminProjectInfoBuilder withInvoicingThreshold(
+    final String? invoicingThreshold,
+  ) {
+    _invoicingThreshold = invoicingThreshold;
+    return this;
+  }
+
   AdminProjectInfoBuilder withTrialEndDate(final DateTime? trialEndDate) {
     _trialEndDate = trialEndDate;
     return this;
@@ -154,6 +163,7 @@ class AdminProjectInfoBuilder {
       subscriptionId: _subscriptionId,
       overduePaymentsStatuses: _overduePaymentsStatuses,
       billingPlanId: _billingPlanId,
+      invoicingThreshold: _invoicingThreshold,
       trialEndDate: _trialEndDate,
       firstInvoicePaidAt: _firstInvoicePaidAt,
       firstPaidInvoiceId: _firstPaidInvoiceId,

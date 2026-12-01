@@ -985,6 +985,7 @@ void _stubAdmin(final ClientMock client, {required final String projectId}) {
     ),
   ).thenAnswer(
     (_) async => AdminProjectInfoBuilder()
+        .withInvoicingThreshold('50.00')
         .withFirstInvoicePaidAt(DateTime.utc(2026, 2, 15))
         .withFirstPaidInvoiceId('inv-first')
         .withGracePeriodInvoiceId('inv-grace')
