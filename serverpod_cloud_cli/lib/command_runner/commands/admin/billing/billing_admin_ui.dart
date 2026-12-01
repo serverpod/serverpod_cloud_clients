@@ -33,3 +33,31 @@ class RecordPaymentFailedTextUi extends OutputWidget {
     );
   }
 }
+
+/// Lists the outcome of setting a starting invoicing threshold on each
+/// subscription.
+///
+/// Temporary: remove when the backfill has run in every environment
+/// (CLD-1810).
+class SetInvoicingThresholdsTextUi extends OutputWidget {
+  const SetInvoicingThresholdsTextUi();
+
+  @override
+  OutputWidget build(final OutputContext context) {
+    final rows = context.get<List<Map<String, Object?>>>();
+    if (rows.isEmpty) {
+      return const InfoTextWidget('No active subscriptions.');
+    }
+    return FormattedTableWidget(
+      formatter: TextTableOutputFormatter<Map<String, Object?>>(
+        columns: [
+          TableColumnFormatter.forKey('Subscription', key: 'subscriptionId'),
+          TableColumnFormatter.forKey('Outcome', key: 'outcome'),
+          TableColumnFormatter.forKey('Threshold', key: 'invoicingThreshold'),
+          TableColumnFormatter.forKey('Reason', key: 'reason'),
+        ],
+        utc: false,
+      ),
+    );
+  }
+}

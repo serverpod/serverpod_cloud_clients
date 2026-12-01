@@ -14,6 +14,7 @@ class AdminBillingCommand extends CloudCliCommand {
   AdminBillingCommand({required super.logger}) {
     addSubcommand(AdminReissueInvoiceCommand(logger: logger));
     addSubcommand(AdminRecordPaymentFailedCommand(logger: logger));
+    addSubcommand(AdminSetInvoicingThresholdsCommand(logger: logger));
   }
 }
 
@@ -105,6 +106,76 @@ class AdminRecordPaymentFailedCommand
         invoiceId: invoiceId,
       ),
       textOutputUi: const RecordPaymentFailedTextUi(),
+    );
+  }
+}
+
+/// The options of [AdminSetInvoicingThresholdsCommand].
+///
+/// Temporary: remove when the backfill has run in every environment
+/// (CLD-1810).
+enum AdminSetInvoicingThresholdsOption<V> implements OptionDefinition<V> {
+  dryRun(
+    FlagOption(
+      argName: 'dry-run',
+      helpText: 'List what would be set without setting it.',
+      defaultsTo: false,
+      negatable: false,
+    ),
+  );
+
+  const AdminSetInvoicingThresholdsOption(this.option);
+
+  @override
+  final ConfigOptionBase<V> option;
+}
+
+/// Sets a starting invoicing threshold on every active subscription that
+/// has none.
+///
+/// Temporary: remove when the backfill has run in every environment
+/// (CLD-1810).
+class AdminSetInvoicingThresholdsCommand
+    extends CloudCliCommand<AdminSetInvoicingThresholdsOption> {
+  @override
+  final name = 'set-invoicing-thresholds';
+
+  @override
+  final description =
+      'Set an invoicing threshold on every active subscription that has '
+      'none: 50 for a Growth subscription older than 15 days, 10 for any '
+      'other.';
+
+  AdminSetInvoicingThresholdsCommand({required super.logger})
+    : super(options: AdminSetInvoicingThresholdsOption.values);
+
+  @override
+  Future<void> runWithOutput(
+    final Configuration<AdminSetInvoicingThresholdsOption> commandConfig,
+    final CommandOutput output,
+  ) async {
+    final dryRun = commandConfig.value(
+      AdminSetInvoicingThresholdsOption.dryRun,
+    );
+
+    if (!dryRun) {
+      await confirmToContinue(
+        output,
+        message:
+            'Are you sure you want to set an invoicing threshold on every '
+            'active subscription that has none? Their usage is then invoiced '
+            'and charged when it reaches the threshold.',
+        defaultValue: false,
+      );
+    }
+
+    await renderCommand(
+      output,
+      operation: () => BillingAdminOperations.setMissingInvoicingThresholds(
+        runner.serviceProvider.cloudApiClient,
+        dryRun: dryRun,
+      ),
+      textOutputUi: const SetInvoicingThresholdsTextUi(),
     );
   }
 }
