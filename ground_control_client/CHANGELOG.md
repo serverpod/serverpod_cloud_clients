@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.5.0] - 2026-12-01
+
+### Added
+
+- **Web-based project selection** - Select or create a project directly in the browser during `scloud launch` when signing in.
+- **iOS privacy validation** - Catch missing iOS `Info.plist` privacy descriptions with `app doctor` and `app publish` before uploading builds.
+- **Uncommitted changes warning** - Receive a warning when running `scloud app publish` if your repository has uncommitted changes.
+
+### Changed
+
+- **Project status overview** - View subscription payment and grace-period details grouped neatly under each project in your project status.
+
+### Fixed
+
+- **Duplicate artifact commands** - Show the manual `app artifacts` download command only once for multi-platform builds that share an upload.
+
+### Removed
+
+- **Legacy launch TUI** - Removed the outdated interactive terminal interface in favor of the standard CLI launch flow.
+
 ## [1.4.0] - 2026-11-17
 
 ### Added
