@@ -52,6 +52,7 @@ void main() {
         expect(stdout, contains('Roles'));
         expect(stdout, contains('Plan'));
         expect(stdout, contains('Billing'));
+        expect(stdout, contains('Threshold'));
         expect(stdout, contains('First paid'));
         expect(stdout, contains('Paid invoice'));
         expect(stdout, contains('Grace invoice'));

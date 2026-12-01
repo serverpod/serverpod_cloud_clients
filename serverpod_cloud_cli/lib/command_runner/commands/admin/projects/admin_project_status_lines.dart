@@ -38,6 +38,7 @@ class AdminProjectStatusLines {
       subscriptionId: info.subscriptionId.isEmpty ? null : info.subscriptionId,
     );
     overview.writeSubscriptionFacts(
+      invoicingThreshold: info.invoicingThreshold,
       trialEndDate: info.trialEndDate,
       firstPaidAt: info.firstInvoicePaidAt,
       firstPaidInvoiceId: info.firstPaidInvoiceId,

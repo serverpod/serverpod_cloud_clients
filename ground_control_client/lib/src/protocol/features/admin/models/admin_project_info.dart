@@ -32,6 +32,7 @@ abstract class AdminProjectInfo
     required this.subscriptionId,
     required this.overduePaymentsStatuses,
     this.billingPlanId,
+    this.invoicingThreshold,
     this.trialEndDate,
     this.firstInvoicePaidAt,
     this.firstPaidInvoiceId,
@@ -50,6 +51,7 @@ abstract class AdminProjectInfo
     required String subscriptionId,
     required List<_iyxx8r3m.PaymentsStatus> overduePaymentsStatuses,
     String? billingPlanId,
+    String? invoicingThreshold,
     DateTime? trialEndDate,
     DateTime? firstInvoicePaidAt,
     String? firstPaidInvoiceId,
@@ -84,6 +86,7 @@ abstract class AdminProjectInfo
             jsonSerialization['overduePaymentsStatuses'],
           ),
       billingPlanId: jsonSerialization['billingPlanId'] as String?,
+      invoicingThreshold: jsonSerialization['invoicingThreshold'] as String?,
       trialEndDate: jsonSerialization['trialEndDate'] == null
           ? null
           : _isc.DateTimeJsonExtension.fromJson(
@@ -139,6 +142,12 @@ abstract class AdminProjectInfo
   /// Orb billing system plan id and version (e.g. starter-private:2).
   String? billingPlanId;
 
+  /// The usage amount, as a decimal string in the subscription's currency, at
+  /// which the billing system invoices the subscription's usage before the
+  /// end of the billing period. Null when the subscription has no invoicing
+  /// threshold.
+  String? invoicingThreshold;
+
   /// When the subscription's trial ends, when that end is still in the future.
   /// Null when the subscription has no trial, or the trial has ended.
   DateTime? trialEndDate;
@@ -178,6 +187,7 @@ abstract class AdminProjectInfo
     String? subscriptionId,
     List<_iyxx8r3m.PaymentsStatus>? overduePaymentsStatuses,
     String? billingPlanId,
+    String? invoicingThreshold,
     DateTime? trialEndDate = const _isc.$UndefinedDateTime(),
     DateTime? firstInvoicePaidAt = const _isc.$UndefinedDateTime(),
     String? firstPaidInvoiceId,
@@ -202,6 +212,7 @@ abstract class AdminProjectInfo
         valueToJson: (v) => v.toJson(),
       ),
       if (billingPlanId != null) 'billingPlanId': billingPlanId,
+      if (invoicingThreshold != null) 'invoicingThreshold': invoicingThreshold,
       if (trialEndDate != null) 'trialEndDate': trialEndDate?.toJson(),
       if (firstInvoicePaidAt != null)
         'firstInvoicePaidAt': firstInvoicePaidAt?.toJson(),
@@ -232,6 +243,7 @@ abstract class AdminProjectInfo
         valueToJson: (v) => v.toJsonForProtocol(),
       ),
       if (billingPlanId != null) 'billingPlanId': billingPlanId,
+      if (invoicingThreshold != null) 'invoicingThreshold': invoicingThreshold,
       if (trialEndDate != null) 'trialEndDate': trialEndDate?.toJson(),
       if (firstInvoicePaidAt != null)
         'firstInvoicePaidAt': firstInvoicePaidAt?.toJson(),
@@ -271,6 +283,7 @@ class _AdminProjectInfoImpl extends AdminProjectInfo {
     required String subscriptionId,
     required List<_iyxx8r3m.PaymentsStatus> overduePaymentsStatuses,
     String? billingPlanId,
+    String? invoicingThreshold,
     DateTime? trialEndDate,
     DateTime? firstInvoicePaidAt,
     String? firstPaidInvoiceId,
@@ -287,6 +300,7 @@ class _AdminProjectInfoImpl extends AdminProjectInfo {
          subscriptionId: subscriptionId,
          overduePaymentsStatuses: overduePaymentsStatuses,
          billingPlanId: billingPlanId,
+         invoicingThreshold: invoicingThreshold,
          trialEndDate: trialEndDate,
          firstInvoicePaidAt: firstInvoicePaidAt,
          firstPaidInvoiceId: firstPaidInvoiceId,
@@ -309,6 +323,7 @@ class _AdminProjectInfoImpl extends AdminProjectInfo {
     String? subscriptionId,
     List<_iyxx8r3m.PaymentsStatus>? overduePaymentsStatuses,
     Object? billingPlanId = _Undefined,
+    Object? invoicingThreshold = _Undefined,
     DateTime? trialEndDate = const _isc.$UndefinedDateTime(),
     DateTime? firstInvoicePaidAt = const _isc.$UndefinedDateTime(),
     Object? firstPaidInvoiceId = _Undefined,
@@ -335,6 +350,9 @@ class _AdminProjectInfoImpl extends AdminProjectInfo {
       billingPlanId: billingPlanId is String?
           ? billingPlanId
           : this.billingPlanId,
+      invoicingThreshold: invoicingThreshold is String?
+          ? invoicingThreshold
+          : this.invoicingThreshold,
       trialEndDate: trialEndDate is _isc.UndefinedSentinel
           ? this.trialEndDate
           : trialEndDate,

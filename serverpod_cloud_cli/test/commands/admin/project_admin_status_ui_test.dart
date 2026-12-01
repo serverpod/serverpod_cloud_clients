@@ -139,6 +139,7 @@ void main() {
 
         final lines = io.stdout.split('\n');
         for (final label in [
+          'Threshold',
           'First paid',
           'Paid invoice',
           'Grace invoice',
@@ -152,6 +153,22 @@ void main() {
           );
           expect(lines, contains(contains(label)));
         }
+      });
+    });
+
+    group('when rendered with an invoicing threshold', () {
+      test('then stdout shows the threshold', () async {
+        final io = await renderCommandUi(
+          AdminProjectStatusTextUi(utc: true),
+          data: AdminProjectInfoBuilder()
+              .withInvoicingThreshold('50.00')
+              .build(),
+        );
+
+        expect(
+          io.stdout.split('\n'),
+          contains(stringContainsInOrder(['Threshold', '50.00'])),
+        );
       });
     });
 
