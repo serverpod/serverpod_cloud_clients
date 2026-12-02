@@ -176,8 +176,8 @@ class EndpointAdminAppBuilds extends _isc.EndpointRef {
       );
 }
 
-/// Endpoint for an administrator to reissue an invoice, record a missed
-/// payment failure, or set the starting invoicing threshold of subscriptions.
+/// Endpoint for an administrator to reissue an invoice or record a missed
+/// payment failure.
 /// {@category Endpoint}
 class EndpointAdminBilling extends _isc.EndpointRef {
   EndpointAdminBilling(_isc.EndpointCaller caller) : super(caller);
@@ -219,36 +219,6 @@ class EndpointAdminBilling extends _isc.EndpointRef {
     'adminBilling',
     'recordPaymentFailed',
     {'invoiceId': invoiceId},
-  );
-
-  /// Sets the starting invoicing threshold on a page of the active
-  /// subscriptions that have none: [limit] subscriptions after the first
-  /// [offset], oldest first. With [dryRun], nothing is set.
-  ///
-  /// A Growth subscription that has been active for more than 15 days,
-  /// counted from the end of the trial while a trial runs, gets the second
-  /// step of the invoicing threshold ladder, and any other subscription the
-  /// first.
-  ///
-  /// Temporary: remove when the backfill has run in every environment
-  /// (CLD-1810).
-  ///
-  /// Returns one entry per subscription of the page with its
-  /// `subscriptionId`, its `outcome` (`set`, `dryRun` or `skipped`), the
-  /// `invoicingThreshold` it was given, would be given in a dry run, or has
-  /// already, and the `reason` it was skipped for. A value that does not
-  /// apply is empty. A page shorter than [limit] is the last one.
-  ///
-  /// Throws [InvalidValueException] if [offset] is negative, or [limit] is
-  /// not between 1 and 100.
-  _ida.Future<List<Map<String, String>>> setMissingInvoicingThresholds({
-    required int offset,
-    required int limit,
-    required bool dryRun,
-  }) => caller.callServerEndpoint<List<Map<String, String>>>(
-    'adminBilling',
-    'setMissingInvoicingThresholds',
-    {'offset': offset, 'limit': limit, 'dryRun': dryRun},
   );
 }
 
