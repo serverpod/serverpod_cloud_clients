@@ -1,8 +1,15 @@
+import 'dart:async' show FutureOr, TimeoutException;
 import 'dart:io';
 
+import 'package:config/command.dart' show commandContextOf;
 import 'package:config/config.dart';
 import 'package:ground_control_client/ground_control_client.dart'
-    show ProjectLifecycleStatus, ProjectRole;
+    show ProjectLifecycleStatus, ProjectRole, ProjectInfo;
+import 'package:serverpod_cloud_cli/command_runner/cloud_cli_command.dart'
+    show GlobalContextExtension;
+import 'package:serverpod_cloud_cli/command_runner/commands/project/project_ops.dart';
+import 'package:serverpod_cloud_cli/util/cli_authentication_key_manager.dart'
+    show IsAuthenticated;
 import 'package:serverpod_cloud_cli/util/scloud_config/scloud_config.dart';
 
 import 'email_validator.dart';
@@ -124,6 +131,52 @@ class ProjectIdOption extends StringOption {
          helpText: asFirstArg ? _helpTextFirstArg : _helpText,
          group: group,
        );
+
+  /// How long project-id completion waits for the project list.
+  static const _projectListLimit = Duration(seconds: 2);
+
+  /// Offers the signed-in user's project ids.
+  ///
+  /// Returns no candidates when the user is not signed in, or when the
+  /// project list does not arrive within 2 seconds.
+  @override
+  FutureOr<CompletionResult> complete(final CompletionContext context) async {
+    final cmdContext = commandContextOf(context);
+    if (cmdContext == null) {
+      return super.complete(context);
+    }
+    final client = cmdContext.maybeCloudApiClient;
+    if (client == null) {
+      return const CompletionResult.none();
+    }
+    if (await client.authKeyProvider?.isAuthenticated != true) {
+      return const CompletionResult.none();
+    }
+    final List<ProjectInfo> projects;
+    try {
+      projects = await ProjectCommands.listProjectsOperation(
+        client,
+      ).timeout(_projectListLimit);
+    } on TimeoutException {
+      return const CompletionResult.none();
+    }
+    return CompletionResult.values(
+      projects
+          .map(
+            (p) => CompletionCandidate(
+              p.project.cloudProjectId,
+              description: _projectDescription(p),
+            ),
+          )
+          .toList(),
+    );
+  }
+}
+
+String _projectDescription(final ProjectInfo pi) {
+  final planType = pi.planType;
+  final planName = planType != null ? '${planType.name}, ' : '';
+  return '$planName(${pi.project.status.name})';
 }
 
 class NameOption extends StringOption {

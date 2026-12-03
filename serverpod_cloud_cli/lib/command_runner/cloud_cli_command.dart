@@ -1,8 +1,8 @@
-import 'package:args/args.dart' show ArgResults;
-import 'package:args/command_runner.dart';
 import 'package:cli_tools/better_command_runner.dart';
 import 'package:cli_tools/logger.dart' show TextLogType;
+import 'package:config/command.dart' show Command, CommandContext;
 import 'package:config/config.dart';
+import 'package:ground_control_client/ground_control_client.dart' show Client;
 import 'package:serverpod_cloud_cli/command_logger/command_logger.dart';
 import 'package:serverpod_cloud_cli/command_runner/cloud_cli_command_runner.dart';
 import 'package:serverpod_cloud_cli/command_runner/commands/auth/auth_login.dart';
@@ -16,6 +16,7 @@ import 'package:serverpod_cloud_cli/util/cli_authentication_key_manager.dart';
 import 'package:serverpod_cloud_cli/util/scloud_config/scloud_config_broker.dart'
     show scloudCliConfigBroker;
 
+import 'helpers/cloud_cli_service_provider.dart' show CloudCliServiceProvider;
 import 'ui/ui.dart';
 
 abstract class CloudCliCommand<O extends OptionDefinition>
@@ -39,19 +40,19 @@ abstract class CloudCliCommand<O extends OptionDefinition>
   /// is refused in `--non-interactive` mode.
   String? get nonInteractiveHint => null;
 
-  CloudCliCommand({required this.logger, super.options = const []})
-    : super(wrapTextColumn: logger.wrapTextColumn);
+  CloudCliCommand({required this.logger, super.options});
 
   /// Gets the top parent command for this command.
   Command get _topCommand {
     Command command = this;
-    do {
+    while (command.hasParent) {
       if (command.parent case final Command par) {
         command = par;
       } else {
         return command;
       }
-    } while (true);
+    }
+    return command;
   }
 
   static const String commandDocBaseUrl =
@@ -75,18 +76,14 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
   /// Valid once the command has been added to the command runner.
   String get baseCommand => runner.executableName;
 
-  /// Gets the current global configuration.
-  /// Valid after the command runner has started running.
-  GlobalConfiguration get globalConfiguration => runner.globalConfiguration;
-
   /// Runs this command. Subclasses should instead override [runWithOutput].
   ///
   /// The command options are resolved before the login is required, so a
   /// usage error is reported without starting a login.
   @override
-  Future<void> run() async {
+  Future<void> run(final CommandContext<O, void> context) async {
     try {
-      await super.run();
+      await runWithContext(context);
     } on FailureException catch (e, stackTrace) {
       _processFailureException(e, stackTrace);
     } on UsageException catch (_) {
@@ -135,44 +132,40 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
   }
 
   @override
-  Configuration<O> resolveConfiguration(ArgResults? argResults) {
-    return Configuration.resolve(
-      options: options,
-      argResults: argResults,
-      env: envVariables,
-      configBroker: scloudCliConfigBroker(
-        globalConfig: globalConfiguration,
-        logger: logger,
-      ),
-    );
+  ConfigurationBroker? configBroker(
+    final CommandContext<OptionDefinition, void>? prevContext,
+  ) {
+    if (prevContext == null) {
+      throw StateError('prevContext should not be null in CloudCliCommand');
+    }
+    if (prevContext.root().config case final GlobalConfiguration globalConfig) {
+      return scloudCliConfigBroker(globalConfig: globalConfig, logger: logger);
+    }
+    throw StateError('The root configuration is not a GlobalConfiguration.');
   }
 
   /// Runs this command with prepared configuration (options).
   ///
   /// Refuses an [interactiveOnly] command in `--non-interactive` mode,
-  /// requires the login if [requireLogin] is set, then creates a
-  /// [CommandOutput] from the global `--format` option and delegates to
-  /// [runWithOutput].
+  /// requires the login if [requireLogin] is set, then delegates to
+  /// [runWithOutput] with the command output stored on [context].
   /// Subclasses should override [runWithOutput].
   ///
   /// Throws [CloudCliUsageException] if the command is [interactiveOnly] and
   /// `--non-interactive` is set.
-  @override
-  Future<void> runWithConfig(Configuration<O> commandConfig) async {
-    if (interactiveOnly && globalConfiguration.nonInteractive) {
+  Future<void> runWithContext(CommandContext<O, void> context) async {
+    if (interactiveOnly && context.globalConfiguration.nonInteractive) {
       throw CloudCliUsageException(
-        'The $name command is interactive and cannot run with --non-interactive.',
+        'Interactive commands cannot run with "--non-interactive".',
+        this,
         hint: nonInteractiveHint,
       );
     }
 
-    await _requireLogin();
+    await _requireLogin(context);
 
-    final output = CommandOutput(
-      format: globalConfiguration.format,
-      logger: logger,
-    );
-    await runWithOutput(commandConfig, output);
+    final output = context.commandOutput;
+    await runWithOutput(context, output);
   }
 
   /// Logs in if the command requires it and there is no active session,
@@ -180,31 +173,32 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
   ///
   /// Throws [NotLoggedInException] in `--non-interactive` mode instead of
   /// starting the interactive login.
-  Future<void> _requireLogin() async {
-    final isAuthenticated = await isLoggedIn();
+  Future<void> _requireLogin(CommandContext<O, void> context) async {
+    final isAuthenticated = await isLoggedIn(context);
 
     if (requireLogin && !isAuthenticated) {
-      await logIn();
+      await logIn(context);
     }
 
     if (isAuthenticated &&
         warnIfBillingOverdue &&
-        globalConfiguration.warnBillingOverdue) {
+        context.globalConfiguration.warnBillingOverdue) {
       await BillingCommands.warnIfOverdue(
         logger: logger,
-        billing: runner.serviceProvider.cloudApiClient.billing,
+        billing: context.cloudApiClient.billing,
       );
     }
   }
 
-  /// Whether the user has an active login.
-  Future<bool> isLoggedIn() async {
-    final client = runner.serviceProvider.cloudApiClient;
+  /// Whether the user of the command run in [context] has an active login.
+  Future<bool> isLoggedIn(CommandContext<O, void> context) async {
+    final client = context.cloudApiClient;
     return await client.authKeyProvider?.isAuthenticated == true;
   }
 
   /// Logs in through the console in the browser and stores the login.
   ///
+  /// The login uses the global configuration and the API client of [context].
   /// When [selectProject] is true, the console also lets the user select or
   /// create a project after logging in.
   ///
@@ -213,7 +207,11 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
   ///
   /// Throws [NotLoggedInException] in `--non-interactive` mode instead of
   /// starting the interactive login.
-  Future<String?> logIn({bool selectProject = false}) async {
+  Future<String?> logIn(
+    CommandContext<O, void> context, {
+    bool selectProject = false,
+  }) async {
+    final globalConfiguration = context.globalConfiguration;
     if (globalConfiguration.nonInteractive) {
       throw NotLoggedInException(baseCommand: baseCommand);
     }
@@ -223,20 +221,20 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
       scloudDir: globalConfiguration.scloudDir,
       consoleServer: globalConfiguration.consoleServer,
       openBrowser: globalConfiguration.browser,
-      cloudApiClient: runner.serviceProvider.cloudApiClient,
+      cloudApiClient: context.cloudApiClient,
       persistent: true,
       signInPath: globalConfiguration.signInPath,
       selectProject: selectProject,
     );
-    runner.sendSignedInAnalyticsEvent();
+    runner.sendSignedInAnalyticsEvent(context);
     return selectedProjectId;
   }
 
-  /// Runs this command with prepared configuration and output.
+  /// Runs this command with the prepared [context] and [output].
   ///
   /// Subclasses should override this method.
   Future<void> runWithOutput(
-    Configuration<O> commandConfig,
+    CommandContext<O, void> context,
     CommandOutput output,
   ) async {
     throw UnimplementedError(
@@ -246,21 +244,24 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
 
   /// Confirms with the user whether to continue with the action.
   ///
+  /// Skips the prompt when [context] has confirmation disabled.
   /// Throws a [UserAbortException] if the user does not confirm.
   /// Throws a [CloudCliUsageException] if the configured format and interaction
   /// mode is not supported.
   Future<void> confirmToContinue(
+    CommandContext<O, void> context,
     CommandOutput output, {
     required String message,
     bool? defaultValue,
   }) async {
-    if (globalConfiguration.skipConfirmation == true) {
+    if (context.globalConfiguration.skipConfirmation == true) {
       return;
     }
 
     if (output.format.isStructured) {
       throw CloudCliUsageException(
         'Interactive UI is not supported with structured format "${output.format.name}".',
+        this,
         hint: 'Use "--yes" with "--format json|yaml" for interactive commands.',
       );
     }
@@ -349,4 +350,38 @@ class FailureExceptionWidget extends OutputWidget {
       stackTrace: exception.nestedStackTrace,
     );
   }
+}
+
+/// Service provider, API client, and global configuration for a command run.
+extension GlobalContextExtension<O extends OptionDefinition, T>
+    on CommandContext<O, T> {
+  /// The [CloudCliCommandRunner] this command run belongs to.
+  CloudCliCommandRunner get runner {
+    if (root().command case final CloudCliCommandRunner runner) return runner;
+    throw StateError('The root command is not a CloudCliCommandRunner.');
+  }
+
+  /// The service provider for this command run.
+  CloudCliServiceProvider get serviceProvider =>
+      provider.fetch<CloudCliServiceProvider>();
+
+  /// The Ground Control client for this command run.
+  Client get cloudApiClient => serviceProvider.cloudApiClient;
+
+  /// The Ground Control client for this command run, or null when the run
+  /// has no initialized service provider.
+  Client? get maybeCloudApiClient {
+    final serviceProvider = provider.maybeFetch<CloudCliServiceProvider>();
+    if (serviceProvider == null || !serviceProvider.initialized) {
+      return null;
+    }
+    return serviceProvider.cloudApiClient;
+  }
+
+  /// The global configuration for this command run.
+  GlobalConfiguration get globalConfiguration =>
+      provider.fetch<GlobalConfiguration>();
+
+  /// The command output for this run, in the global `--format`.
+  CommandOutput get commandOutput => provider.fetch<CommandOutput>();
 }

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
-import 'package:args/command_runner.dart';
-
+import 'package:config/config.dart' show UsageException;
 import 'package:ground_control_client/ground_control_client.dart';
 import 'package:ground_control_client/ground_control_client_test_tools.dart';
 import 'package:ground_control_client_mock/ground_control_client_mock.dart';
@@ -71,6 +70,36 @@ void main() {
       expect(platforms, unorderedEquals(expected));
     });
   }
+
+  test('Given an invalid platform earlier on the line '
+      'when completing a later option value '
+      'then completion answers as it does for a valid platform', () async {
+    final invalid = await collectOutput(
+      () => cli.run([
+        '__complete',
+        'app',
+        'list',
+        '--platforms',
+        'linux',
+        '--limit',
+        '',
+      ]),
+    );
+    final valid = await collectOutput(
+      () => cli.run([
+        '__complete',
+        'app',
+        'list',
+        '--platforms',
+        'ios',
+        '--limit',
+        '',
+      ]),
+    );
+
+    expect(invalid.stderr.output, isEmpty);
+    expect(invalid.stdout.output, valid.stdout.output);
+  });
 
   test('Given app list with an unsupported platform '
       'when run then the error names the invalid platform', () async {
