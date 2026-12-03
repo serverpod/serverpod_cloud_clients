@@ -477,6 +477,9 @@ class _StalledReadAdapter implements HttpClientAdapter {
       subscription.pause();
     });
     try {
+      if (cancelFuture == null) {
+        throw StateError('Chunk requests must carry a cancel token.');
+      }
       await cancelFuture;
       throw DioException.requestCancelled(
         requestOptions: options,
