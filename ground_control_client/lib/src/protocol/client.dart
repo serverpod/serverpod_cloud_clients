@@ -2568,11 +2568,16 @@ class EndpointLogs extends _isc.EndpointRef {
       }, {});
 
   /// Fetches the build log records for the specified deploy attempt.
+  ///
+  /// The log contains the output of the build's own commands, the build
+  /// stages, and a failed stage. Set [raw] to true to get every stored record
+  /// instead.
   _ida.Stream<_ig53v5t0.LogRecord> fetchBuildLog({
     @Deprecated('Use cloudCapsuleId instead') String? cloudProjectId,
     String? cloudCapsuleId,
     required _isc.UuidValue attemptId,
     int? limit,
+    bool? raw,
   }) =>
       caller.callStreamingServerEndpoint<
         _ida.Stream<_ig53v5t0.LogRecord>,
@@ -2582,6 +2587,7 @@ class EndpointLogs extends _isc.EndpointRef {
         'cloudCapsuleId': cloudCapsuleId,
         'attemptId': attemptId,
         'limit': limit,
+        'raw': raw,
       }, {});
 
   /// Tails the build log records for the specified deploy attempt.

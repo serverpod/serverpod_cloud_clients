@@ -105,6 +105,7 @@ void main() {
         () => client.logs.fetchBuildLog(
           cloudCapsuleId: projectId,
           attemptId: attemptId,
+          raw: false,
         ),
       ).thenAnswer(
         (final _) => Stream.fromIterable([
@@ -235,6 +236,7 @@ void main() {
         () => client.logs.fetchBuildLog(
           cloudCapsuleId: projectId,
           attemptId: attemptId,
+          raw: false,
         ),
       ).thenAnswer((final _) => const Stream.empty());
     });
@@ -277,6 +279,52 @@ void main() {
         expect(logger.lineCalls, isEmpty);
         expect(logger.infoCalls, isEmpty);
         expect(jsonDecode(logger.rawCalls.single.content), <Object?>[]);
+      });
+    });
+  });
+
+  group('Given authenticated and a deployment with a raw build log', () {
+    setUp(() async {
+      when(
+        () => client.status.getDeployAttemptId(
+          cloudCapsuleId: projectId,
+          attemptNumber: 0,
+        ),
+      ).thenAnswer((final _) async => attemptId);
+
+      when(
+        () => client.logs.fetchBuildLog(
+          cloudCapsuleId: projectId,
+          attemptId: attemptId,
+          raw: true,
+        ),
+      ).thenAnswer(
+        (final _) => Stream.fromIterable([
+          LogRecordBuilder().withContent('#1 DONE 0.0s').build(),
+        ]),
+      );
+    });
+
+    group('when executing build log with --raw', () {
+      late Future commandResult;
+
+      setUp(() async {
+        commandResult = cli.run([
+          'build',
+          'log',
+          '--raw',
+          '--project',
+          projectId,
+        ]);
+      });
+
+      test('then outputs the raw log records', () async {
+        await commandResult;
+
+        expect(
+          logger.lineCalls.map((final call) => call.line),
+          anyElement(contains('#1 DONE 0.0s')),
+        );
       });
     });
   });
