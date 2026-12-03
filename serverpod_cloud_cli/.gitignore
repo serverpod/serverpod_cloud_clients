@@ -12,6 +12,13 @@ build/
 # Directory created by dartdoc
 doc/api/
 
+# Directories for AI skills
+.config/dart_skills/
+.agents/
+# link names, therefore specified as files:
+.cursor
+.claude
+
 pubspec_overrides.yaml
 
 # scloud output showcase files
