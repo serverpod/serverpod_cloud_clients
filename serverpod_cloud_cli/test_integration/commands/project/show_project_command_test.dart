@@ -460,4 +460,179 @@ void main() {
       );
     });
   });
+
+  group('Given two projects when completing the project option', () {
+    setUp(() {
+      when(
+        () => client.projects.listProjectsInfo(
+          includeArchived: any(named: 'includeArchived', that: isFalse),
+          includeLatestDeployAttemptTime: any(
+            named: 'includeLatestDeployAttemptTime',
+            that: isTrue,
+          ),
+        ),
+      ).thenAnswer(
+        (_) async => [
+          ProjectInfoBuilder()
+              .withProject(ProjectBuilder().withCloudProjectId('alpha'))
+              .build(),
+          ProjectInfoBuilder()
+              .withProject(ProjectBuilder().withCloudProjectId('beta'))
+              .build(),
+        ],
+      );
+    });
+
+    tearDown(() {
+      reset(client.projects);
+    });
+
+    test('then offers both project ids', () async {
+      final output = await collectOutput(
+        () => cli.run(['__complete', 'project', 'show', '--project', '']),
+      );
+
+      expect(output.stdout.output, contains('alpha'));
+      expect(output.stdout.output, contains('beta'));
+    });
+  });
+
+  group('Given listing projects fails when completing the project option', () {
+    setUp(() {
+      when(
+        () => client.projects.listProjectsInfo(
+          includeArchived: any(named: 'includeArchived', that: isFalse),
+          includeLatestDeployAttemptTime: any(
+            named: 'includeLatestDeployAttemptTime',
+            that: isTrue,
+          ),
+        ),
+      ).thenThrow(Exception('unavailable'));
+    });
+
+    tearDown(() {
+      reset(client.projects);
+    });
+
+    test('then completes without project ids', () async {
+      final output = await collectOutput(
+        () => cli.run(['__complete', 'project', 'show', '--project', '']),
+      );
+
+      expect(output.stdout.output, ':1\n');
+    });
+  });
+
+  group('Given a signed out user when completing the project option', () {
+    final signedOutClient = ClientMock(
+      authKeyProvider: InMemoryKeyManager.unauthenticated(),
+    );
+    final signedOutCli = CloudCliCommandRunner.create(
+      logger: logger,
+      serviceProvider: CloudCliServiceProvider(
+        apiClientFactory: (globalCfg) => signedOutClient,
+      ),
+    );
+
+    test('then does not list projects', () async {
+      await collectOutput(
+        () => signedOutCli.run([
+          '__complete',
+          'project',
+          'show',
+          '--project',
+          '',
+        ]),
+      );
+
+      verifyNever(
+        () => signedOutClient.projects.listProjectsInfo(
+          includeArchived: any(named: 'includeArchived'),
+          includeLatestDeployAttemptTime: any(
+            named: 'includeLatestDeployAttemptTime',
+          ),
+        ),
+      );
+    });
+
+    test('then offers no project ids', () async {
+      final output = await collectOutput(
+        () => signedOutCli.run([
+          '__complete',
+          'project',
+          'show',
+          '--project',
+          '',
+        ]),
+      );
+
+      expect(output.stdout.output, ':4\n');
+    });
+  });
+
+  test('Given an invalid option earlier on the line '
+      'when completing the project option '
+      'then offers no project ids', () async {
+    final output = await collectOutput(
+      () => cli.run([
+        '__complete',
+        'project',
+        'show',
+        '--timeout',
+        'nope',
+        '--project',
+        '',
+      ]),
+    );
+
+    expect(output.stderr.output, isEmpty);
+    expect(output.stdout.output, ':4\n');
+    verifyNever(
+      () => client.projects.listProjectsInfo(
+        includeArchived: any(named: 'includeArchived'),
+        includeLatestDeployAttemptTime: any(
+          named: 'includeLatestDeployAttemptTime',
+        ),
+      ),
+    );
+  });
+
+  group(
+    'Given the project list never answers when completing the project option',
+    () {
+      setUp(() {
+        when(
+          () => client.projects.listProjectsInfo(
+            includeArchived: any(named: 'includeArchived', that: isFalse),
+            includeLatestDeployAttemptTime: any(
+              named: 'includeLatestDeployAttemptTime',
+              that: isTrue,
+            ),
+          ),
+        ).thenAnswer((_) => Completer<List<ProjectInfo>>().future);
+      });
+
+      tearDown(() {
+        reset(client.projects);
+      });
+
+      test('then offers no project ids without waiting out the API '
+          'timeout', () async {
+        final output = await collectOutput(
+          () => cli.run(['__complete', 'project', 'show', '--project', '']),
+        ).timeout(const Duration(seconds: 5));
+
+        expect(output.stdout.output, ':4\n');
+        verify(
+          () => client.projects.listProjectsInfo(
+            includeArchived: any(named: 'includeArchived', that: isFalse),
+            includeLatestDeployAttemptTime: any(
+              named: 'includeLatestDeployAttemptTime',
+              that: isTrue,
+            ),
+          ),
+        ).called(1);
+      });
+    },
+  );
 }
