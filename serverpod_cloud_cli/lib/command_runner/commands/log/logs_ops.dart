@@ -53,10 +53,15 @@ abstract class LogsOperations {
     final Client cloudApiClient, {
     required final String projectId,
     required final UuidValue attemptId,
+    required final bool raw,
   }) async {
     try {
       return await cloudApiClient.logs
-          .fetchBuildLog(cloudCapsuleId: projectId, attemptId: attemptId)
+          .fetchBuildLog(
+            cloudCapsuleId: projectId,
+            attemptId: attemptId,
+            raw: raw,
+          )
           .toList();
     } on Exception catch (e, s) {
       throw FailureException.nested(e, s, 'Error while fetching log records');

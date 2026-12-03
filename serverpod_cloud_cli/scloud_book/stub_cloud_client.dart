@@ -445,6 +445,7 @@ void _stubLogs(final ClientMock client, {required final String projectId}) {
     () => client.logs.fetchBuildLog(
       cloudCapsuleId: any(named: 'cloudCapsuleId'),
       attemptId: any(named: 'attemptId'),
+      raw: any(named: 'raw'),
     ),
   ).thenAnswer((_) => Stream.fromIterable(records));
   when(

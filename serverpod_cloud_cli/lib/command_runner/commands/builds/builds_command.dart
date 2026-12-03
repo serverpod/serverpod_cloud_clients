@@ -57,12 +57,21 @@ abstract final class _BuildLogOptions {
     valueHelp: '<uuid|integer>',
     defaultsTo: '0',
   );
+  static const raw = FlagOption(
+    argName: 'raw',
+    helpText:
+        'Print the complete build log, including the output of the build tooling.',
+    defaultsTo: false,
+    negatable: false,
+    hide: true,
+  );
 }
 
 enum BuildLogOption<V> implements OptionDefinition<V> {
   projectId(_BuildLogOptions.projectId),
   utc(_BuildLogOptions.utc),
-  deploy(_BuildLogOptions.deploy);
+  deploy(_BuildLogOptions.deploy),
+  raw(_BuildLogOptions.raw);
 
   const BuildLogOption(this.option);
 
@@ -112,6 +121,7 @@ Examples
     final projectId = context.config.value(BuildLogOption.projectId);
     final inUtc = context.config.value(BuildLogOption.utc);
     final deploymentArg = context.config.optionalValue(BuildLogOption.deploy);
+    final raw = context.config.value(BuildLogOption.raw);
 
     final client = context.cloudApiClient;
     final attemptId = await DeploymentCommands.getDeployAttemptId(
@@ -128,6 +138,7 @@ Examples
         client,
         projectId: projectId,
         attemptId: attemptId,
+        raw: raw,
       ),
       textOutputUi: BuildLogListTextUi(utc: inUtc, attemptId: attemptId),
     );
