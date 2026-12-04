@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:cli_tools/logger.dart' as cli show AnsiStyle;
 import 'package:ground_control_client/ground_control_client.dart'
-    show AppBuildStatus, AppBuildSummary, AppPlatform;
+    show AppBuildStatus, AppBuildSummary, AppPlatform, FinalAppBuildStatus;
 import 'package:serverpod_cloud_cli/command_logger/command_logger.dart';
 import 'package:serverpod_cloud_cli/util/duration_formatter.dart'
     show friendlyPastTimeFormat;
@@ -144,7 +144,7 @@ class AppStatusTextUi extends OutputWidget {
       _statusTable(rows),
       for (final row in rows)
         if (row.latestBuild case final build?)
-          if (_hasEnded(build.status) || followedUploads.add(build.uploadId))
+          if (build.status.isFinal || followedUploads.add(build.uploadId))
             ?_buildHint(build),
     ]);
   }
@@ -254,18 +254,6 @@ class AppStatusTextUi extends OutputWidget {
       AppBuildStatus.succeeded => null,
     };
   }
-}
-
-bool _hasEnded(AppBuildStatus status) {
-  return switch (status) {
-    AppBuildStatus.queued ||
-    AppBuildStatus.waiting ||
-    AppBuildStatus.running => false,
-    AppBuildStatus.succeeded ||
-    AppBuildStatus.builtNotUploaded ||
-    AppBuildStatus.failed ||
-    AppBuildStatus.cancelled => true,
-  };
 }
 
 String _storeName(AppStore store) {

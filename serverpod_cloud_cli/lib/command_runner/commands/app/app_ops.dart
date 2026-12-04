@@ -15,6 +15,8 @@ import 'package:ground_control_client/ground_control_client.dart'
         AppPublishingDisabledException,
         AppPublishingSetup,
         Client,
+        FinalAppBuildStatus,
+        FinalAppBuildStepStatus,
         InvalidValueException,
         NotFoundException,
         UploadTooLargeException,
@@ -376,7 +378,7 @@ abstract class AppOperations {
         lastDetail = detail;
         yield detail;
       }
-      if (lastDetail != null && _hasBuildEnded(lastDetail.build.status)) {
+      if (lastDetail != null && lastDetail.build.status.isFinal) {
         return;
       }
       silentTails = reported ? 0 : silentTails + 1;
@@ -449,7 +451,7 @@ abstract class AppOperations {
     );
     final activeIds = [
       for (final build in builds)
-        if (!_hasBuildEnded(build.status)) build.id,
+        if (!build.status.isFinal) build.id,
     ];
     final failures = await cancelBuilds(
       cloudApiClient,
@@ -784,12 +786,12 @@ abstract class AppOperations {
     ).where(
       (stepLog) =>
           watch ||
-          _hasEnded(stepLog.step.status) ||
+          stepLog.step.status.isFinal ||
           stepLog.log?.isNotEmpty == true,
     );
 
     final detail = lastDetail;
-    if (watch || (detail != null && _hasBuildEnded(detail.build.status))) {
+    if (watch || (detail != null && detail.build.status.isFinal)) {
       final error = AppBuildStatusFormatter.adviceError(
         platform,
         detail?.build,
@@ -818,9 +820,9 @@ abstract class AppOperations {
     var loggedStepCount = 0;
     await for (final detail in details) {
       final remainingSteps = detail.steps.skip(loggedStepCount);
-      final stepsToLog = _hasBuildEnded(detail.build.status)
+      final stepsToLog = detail.build.status.isFinal
           ? remainingSteps
-          : remainingSteps.takeWhile((step) => _hasEnded(step.status));
+          : remainingSteps.takeWhile((step) => step.status.isFinal);
       for (final step in stepsToLog) {
         loggedStepCount++;
         final String? log;
@@ -868,16 +870,6 @@ abstract class AppOperations {
     }
   }
 
-  static bool _hasEnded(AppBuildStepStatus status) {
-    return switch (status) {
-      AppBuildStepStatus.succeeded ||
-      AppBuildStepStatus.failed ||
-      AppBuildStepStatus.cancelled ||
-      AppBuildStepStatus.skipped => true,
-      AppBuildStepStatus.pending || AppBuildStepStatus.running => false,
-    };
-  }
-
   static bool _hasLog(AppBuildStepInfo step) {
     return switch (step.status) {
       AppBuildStepStatus.succeeded ||
@@ -886,18 +878,6 @@ abstract class AppOperations {
       AppBuildStepStatus.pending ||
       AppBuildStepStatus.running => step.startedAt != null,
       AppBuildStepStatus.skipped => false,
-    };
-  }
-
-  static bool _hasBuildEnded(AppBuildStatus status) {
-    return switch (status) {
-      AppBuildStatus.succeeded ||
-      AppBuildStatus.builtNotUploaded ||
-      AppBuildStatus.failed ||
-      AppBuildStatus.cancelled => true,
-      AppBuildStatus.queued ||
-      AppBuildStatus.waiting ||
-      AppBuildStatus.running => false,
     };
   }
 
