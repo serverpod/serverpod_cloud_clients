@@ -8,7 +8,8 @@ import 'package:ground_control_client/ground_control_client.dart'
         AppBuildStepInfo,
         AppBuildSummary,
         AppBuildStepStatus,
-        AppPlatform;
+        AppPlatform,
+        AppPlatformText;
 
 import 'app_build_failure_advice.dart';
 
@@ -53,7 +54,9 @@ abstract class AppBuildStatusFormatter {
   /// The stores that builds for [platforms] upload to, in display order,
   /// joined as a sentence, such as `TestFlight and Google Play`.
   static String storeNames(Iterable<AppPlatform> platforms) {
-    return _joined(sortedPlatforms(platforms).map(storeName).toList());
+    return _joined(
+      sortedPlatforms(platforms).map((platform) => platform.storeName).toList(),
+    );
   }
 
   /// [platforms] grouped by the name of their app in [appNames], in display
@@ -68,14 +71,6 @@ abstract class AppBuildStatusFormatter {
       groups.putIfAbsent(appNames?[platform], () => []).add(platform);
     }
     return groups;
-  }
-
-  /// The store that a build for [platform] uploads to.
-  static String storeName(AppPlatform platform) {
-    return switch (platform) {
-      AppPlatform.ios => 'TestFlight',
-      AppPlatform.android => 'Google Play',
-    };
   }
 
   /// Returns [platforms] in display order.
