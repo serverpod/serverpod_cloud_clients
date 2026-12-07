@@ -57,12 +57,30 @@ enum AdminCreateVoucherOption<V> implements OptionDefinition<V> {
       defaultsTo: [],
     ),
   ),
+  redeemableFrom(
+    DateTimeOption(
+      argName: 'redeemable-from',
+      helpText:
+          'The first moment the voucher can be redeemed. '
+          'Defaults to immediate eligibility.',
+    ),
+  ),
   redeemableUntil(
     DateTimeOption(
       argName: 'redeemable-until',
       helpText:
           'The last moment the voucher can be redeemed. '
           'Defaults to no deadline.',
+    ),
+  ),
+  labels(
+    MultiStringOption(
+      argName: 'label',
+      helpText:
+          'A label for categorization and analytics. Repeat or '
+          'comma-separate.',
+      valueHelp: 'label',
+      defaultsTo: [],
     ),
   ),
   creditLifetimeDays(
@@ -132,9 +150,13 @@ class AdminCreateVoucherCommand
       context.config.value(AdminCreateVoucherOption.amount),
     );
     final paysFor = context.config.value(AdminCreateVoucherOption.paysFor);
+    final redeemableFrom = context.config.optionalValue(
+      AdminCreateVoucherOption.redeemableFrom,
+    );
     final redeemableUntil = context.config.optionalValue(
       AdminCreateVoucherOption.redeemableUntil,
     );
+    final labels = context.config.value(AdminCreateVoucherOption.labels);
     final creditLifetimeDays = context.config.optionalValue(
       AdminCreateVoucherOption.creditLifetimeDays,
     );
@@ -157,11 +179,13 @@ class AdminCreateVoucherCommand
         name: name,
         creditAmountCents: creditAmountCents,
         paysForItemIds: paysFor,
+        redeemableFrom: redeemableFrom,
         redeemableUntil: redeemableUntil,
         creditLifetimeDays: creditLifetimeDays,
         creditExpiresBy: creditExpiresBy,
         maxRedemptions: maxRedemptions,
         maxRedemptionsPerOwner: maxRedemptionsPerOwner,
+        labels: labels,
       ),
       textOutputUi: AdminVoucherCreateTextUi(utc: utc),
     );

@@ -58,11 +58,13 @@ void main() {
           name: any(named: 'name'),
           creditAmountCents: any(named: 'creditAmountCents'),
           paysForItemIds: any(named: 'paysForItemIds'),
+          redeemableFrom: any(named: 'redeemableFrom'),
           redeemableUntil: any(named: 'redeemableUntil'),
           creditLifetimeDays: any(named: 'creditLifetimeDays'),
           creditExpiresBy: any(named: 'creditExpiresBy'),
           maxRedemptions: any(named: 'maxRedemptions'),
           maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+          labels: any(named: 'labels'),
         ),
       ).thenAnswer(
         (_) async => AdminVoucherBuilder()
@@ -104,11 +106,13 @@ void main() {
             name: 'Ship it',
             creditAmountCents: 5999,
             paysForItemIds: ['starterFee', 'growthFee'],
+            redeemableFrom: null,
             redeemableUntil: null,
             creditLifetimeDays: 95,
             creditExpiresBy: null,
             maxRedemptions: null,
             maxRedemptionsPerOwner: 1,
+            labels: [],
           ),
         ).called(1);
       });
@@ -160,11 +164,13 @@ void main() {
           name: any(named: 'name'),
           creditAmountCents: 6000,
           paysForItemIds: [],
+          redeemableFrom: any(named: 'redeemableFrom'),
           redeemableUntil: any(named: 'redeemableUntil'),
           creditLifetimeDays: any(named: 'creditLifetimeDays'),
           creditExpiresBy: any(named: 'creditExpiresBy'),
           maxRedemptions: any(named: 'maxRedemptions'),
           maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+          labels: any(named: 'labels'),
         ),
       ).called(1);
     });
@@ -188,11 +194,13 @@ void main() {
           name: any(named: 'name'),
           creditAmountCents: 5990,
           paysForItemIds: any(named: 'paysForItemIds'),
+          redeemableFrom: any(named: 'redeemableFrom'),
           redeemableUntil: any(named: 'redeemableUntil'),
           creditLifetimeDays: any(named: 'creditLifetimeDays'),
           creditExpiresBy: any(named: 'creditExpiresBy'),
           maxRedemptions: any(named: 'maxRedemptions'),
           maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+          labels: any(named: 'labels'),
         ),
       ).called(1);
     });
@@ -225,11 +233,49 @@ void main() {
           name: any(named: 'name'),
           creditAmountCents: any(named: 'creditAmountCents'),
           paysForItemIds: any(named: 'paysForItemIds'),
+          redeemableFrom: null,
           redeemableUntil: DateTime.utc(2026, 12, 31, 23, 59),
           creditLifetimeDays: null,
           creditExpiresBy: DateTime.utc(2027, 6, 30),
           maxRedemptions: 100,
           maxRedemptionsPerOwner: 2,
+          labels: [],
+        ),
+      ).called(1);
+    });
+
+    test('when creating a voucher with a start date and labels '
+        'then the server is asked for those terms', () async {
+      await cli.run([
+        'admin',
+        'voucher',
+        'create',
+        'SHIPIT60',
+        '--name',
+        'Ship it',
+        '--amount',
+        '60',
+        '--redeemable-from',
+        '2026-01-01T00:00:00Z',
+        '--label',
+        'campaign',
+        '--label',
+        'launch',
+      ]);
+
+      verify(
+        () => client.adminVouchers.createVoucher(
+          code: any(named: 'code'),
+          name: any(named: 'name'),
+          creditAmountCents: 6000,
+          paysForItemIds: any(named: 'paysForItemIds'),
+          redeemableFrom: DateTime.utc(2026, 1, 1),
+          redeemableUntil: null,
+          creditLifetimeDays: any(named: 'creditLifetimeDays'),
+          creditExpiresBy: any(named: 'creditExpiresBy'),
+          maxRedemptions: any(named: 'maxRedemptions'),
+          maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+          labels: ['campaign', 'launch'],
         ),
       ).called(1);
     });
@@ -321,11 +367,13 @@ void main() {
           name: any(named: 'name'),
           creditAmountCents: any(named: 'creditAmountCents'),
           paysForItemIds: any(named: 'paysForItemIds'),
+          redeemableFrom: any(named: 'redeemableFrom'),
           redeemableUntil: any(named: 'redeemableUntil'),
           creditLifetimeDays: any(named: 'creditLifetimeDays'),
           creditExpiresBy: any(named: 'creditExpiresBy'),
           maxRedemptions: any(named: 'maxRedemptions'),
           maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+          labels: any(named: 'labels'),
         ),
       ).thenThrow(
         DuplicateEntryException(
@@ -373,11 +421,13 @@ void main() {
           name: any(named: 'name'),
           creditAmountCents: any(named: 'creditAmountCents'),
           paysForItemIds: any(named: 'paysForItemIds'),
+          redeemableFrom: any(named: 'redeemableFrom'),
           redeemableUntil: any(named: 'redeemableUntil'),
           creditLifetimeDays: any(named: 'creditLifetimeDays'),
           creditExpiresBy: any(named: 'creditExpiresBy'),
           maxRedemptions: any(named: 'maxRedemptions'),
           maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+          labels: any(named: 'labels'),
         ),
       ).thenThrow(
         InvalidValueException(message: 'Unknown billing item "otherFee".'),

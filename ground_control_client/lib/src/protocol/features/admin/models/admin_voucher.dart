@@ -23,7 +23,9 @@ abstract class AdminVoucher
     required this.name,
     required this.creditAmountCents,
     required this.paysForItemIds,
+    this.redeemableFrom,
     this.redeemableUntil,
+    required this.labels,
     this.creditLifetimeDays,
     this.creditExpiresBy,
     this.maxRedemptions,
@@ -39,7 +41,9 @@ abstract class AdminVoucher
     required String name,
     required int creditAmountCents,
     required List<String> paysForItemIds,
+    DateTime? redeemableFrom,
     DateTime? redeemableUntil,
+    required List<String> labels,
     int? creditLifetimeDays,
     DateTime? creditExpiresBy,
     int? maxRedemptions,
@@ -58,11 +62,19 @@ abstract class AdminVoucher
       paysForItemIds: _iod2a87h.Protocol().deserialize<List<String>>(
         jsonSerialization['paysForItemIds'],
       ),
+      redeemableFrom: jsonSerialization['redeemableFrom'] == null
+          ? null
+          : _isc.DateTimeJsonExtension.fromJson(
+              jsonSerialization['redeemableFrom'],
+            ),
       redeemableUntil: jsonSerialization['redeemableUntil'] == null
           ? null
           : _isc.DateTimeJsonExtension.fromJson(
               jsonSerialization['redeemableUntil'],
             ),
+      labels: _iod2a87h.Protocol().deserialize<List<String>>(
+        jsonSerialization['labels'],
+      ),
       creditLifetimeDays: jsonSerialization['creditLifetimeDays'] as int?,
       creditExpiresBy: jsonSerialization['creditExpiresBy'] == null
           ? null
@@ -100,9 +112,17 @@ abstract class AdminVoucher
   /// items.
   List<String> paysForItemIds;
 
+  /// The first moment the voucher can be redeemed. Null when it is eligible
+  /// from creation.
+  DateTime? redeemableFrom;
+
   /// The last moment the voucher can be redeemed. Null when it has no
   /// deadline.
   DateTime? redeemableUntil;
+
+  /// Labels for categorization, reporting, and analytics. Empty when the
+  /// voucher has none.
+  List<String> labels;
 
   /// How many days the credit lasts after a redemption. Null when the
   /// lifetime is not limited.
@@ -139,7 +159,9 @@ abstract class AdminVoucher
     String? name,
     int? creditAmountCents,
     List<String>? paysForItemIds,
+    DateTime? redeemableFrom = const _isc.$UndefinedDateTime(),
     DateTime? redeemableUntil = const _isc.$UndefinedDateTime(),
+    List<String>? labels,
     int? creditLifetimeDays,
     DateTime? creditExpiresBy = const _isc.$UndefinedDateTime(),
     int? maxRedemptions,
@@ -157,7 +179,9 @@ abstract class AdminVoucher
       'name': name,
       'creditAmountCents': creditAmountCents,
       'paysForItemIds': paysForItemIds.toJson(),
+      if (redeemableFrom != null) 'redeemableFrom': redeemableFrom?.toJson(),
       if (redeemableUntil != null) 'redeemableUntil': redeemableUntil?.toJson(),
+      'labels': labels.toJson(),
       if (creditLifetimeDays != null) 'creditLifetimeDays': creditLifetimeDays,
       if (creditExpiresBy != null) 'creditExpiresBy': creditExpiresBy?.toJson(),
       if (maxRedemptions != null) 'maxRedemptions': maxRedemptions,
@@ -177,7 +201,9 @@ abstract class AdminVoucher
       'name': name,
       'creditAmountCents': creditAmountCents,
       'paysForItemIds': paysForItemIds.toJson(),
+      if (redeemableFrom != null) 'redeemableFrom': redeemableFrom?.toJson(),
       if (redeemableUntil != null) 'redeemableUntil': redeemableUntil?.toJson(),
+      'labels': labels.toJson(),
       if (creditLifetimeDays != null) 'creditLifetimeDays': creditLifetimeDays,
       if (creditExpiresBy != null) 'creditExpiresBy': creditExpiresBy?.toJson(),
       if (maxRedemptions != null) 'maxRedemptions': maxRedemptions,
@@ -203,7 +229,9 @@ class _AdminVoucherImpl extends AdminVoucher {
     required String name,
     required int creditAmountCents,
     required List<String> paysForItemIds,
+    DateTime? redeemableFrom,
     DateTime? redeemableUntil,
+    required List<String> labels,
     int? creditLifetimeDays,
     DateTime? creditExpiresBy,
     int? maxRedemptions,
@@ -217,7 +245,9 @@ class _AdminVoucherImpl extends AdminVoucher {
          name: name,
          creditAmountCents: creditAmountCents,
          paysForItemIds: paysForItemIds,
+         redeemableFrom: redeemableFrom,
          redeemableUntil: redeemableUntil,
+         labels: labels,
          creditLifetimeDays: creditLifetimeDays,
          creditExpiresBy: creditExpiresBy,
          maxRedemptions: maxRedemptions,
@@ -237,7 +267,9 @@ class _AdminVoucherImpl extends AdminVoucher {
     String? name,
     int? creditAmountCents,
     List<String>? paysForItemIds,
+    DateTime? redeemableFrom = const _isc.$UndefinedDateTime(),
     DateTime? redeemableUntil = const _isc.$UndefinedDateTime(),
+    List<String>? labels,
     Object? creditLifetimeDays = _Undefined,
     DateTime? creditExpiresBy = const _isc.$UndefinedDateTime(),
     Object? maxRedemptions = _Undefined,
@@ -253,9 +285,13 @@ class _AdminVoucherImpl extends AdminVoucher {
       creditAmountCents: creditAmountCents ?? this.creditAmountCents,
       paysForItemIds:
           paysForItemIds ?? this.paysForItemIds.map((e0) => e0).toList(),
+      redeemableFrom: redeemableFrom is _isc.UndefinedSentinel
+          ? this.redeemableFrom
+          : redeemableFrom,
       redeemableUntil: redeemableUntil is _isc.UndefinedSentinel
           ? this.redeemableUntil
           : redeemableUntil,
+      labels: labels ?? this.labels.map((e0) => e0).toList(),
       creditLifetimeDays: creditLifetimeDays is int?
           ? creditLifetimeDays
           : this.creditLifetimeDays,

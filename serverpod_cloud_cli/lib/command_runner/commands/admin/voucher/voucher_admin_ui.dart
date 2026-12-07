@@ -43,8 +43,17 @@ class AdminVoucherListTextUi extends OutputWidget {
             getter: (final voucher) => _formatRedemptions(voucher),
           ),
           TableColumnFormatter.forTimestamp(
+            'Redeemable from',
+            getter: (final voucher) => voucher.redeemableFrom,
+          ),
+          TableColumnFormatter.forTimestamp(
             'Redeemable until',
             getter: (final voucher) => voucher.redeemableUntil,
+          ),
+          TableColumnFormatter.forElement(
+            'Labels',
+            getter: (final voucher) =>
+                voucher.labels.isEmpty ? '' : voucher.labels.join(', '),
           ),
         ],
         utc: utc,
@@ -95,6 +104,7 @@ List<String> _formatTerms(
   final AdminVoucher voucher, {
   required final bool utc,
 }) {
+  final redeemableFrom = voucher.redeemableFrom;
   final redeemableUntil = voucher.redeemableUntil;
   final creditLifetimeDays = voucher.creditLifetimeDays;
   final creditExpiresBy = voucher.creditExpiresBy;
@@ -105,8 +115,11 @@ List<String> _formatTerms(
     'Status: ${voucher.status.name}',
     'Redemptions: ${_formatRedemptions(voucher)}',
     'Redemptions per owner: ${voucher.maxRedemptionsPerOwner}',
+    if (redeemableFrom != null)
+      'Redeemable from: ${redeemableFrom.toLabeledTzString(utc, numTimeStampChars)}',
     if (redeemableUntil != null)
       'Redeemable until: ${redeemableUntil.toLabeledTzString(utc, numTimeStampChars)}',
+    if (voucher.labels.isNotEmpty) 'Labels: ${voucher.labels.join(', ')}',
     if (creditLifetimeDays != null)
       'Credit lifetime in days: $creditLifetimeDays',
     if (creditExpiresBy != null)

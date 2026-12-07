@@ -1085,11 +1085,13 @@ void _stubAdmin(final ClientMock client, {required final String projectId}) {
       name: any(named: 'name'),
       creditAmountCents: any(named: 'creditAmountCents'),
       paysForItemIds: any(named: 'paysForItemIds'),
+      redeemableFrom: any(named: 'redeemableFrom'),
       redeemableUntil: any(named: 'redeemableUntil'),
       creditLifetimeDays: any(named: 'creditLifetimeDays'),
       creditExpiresBy: any(named: 'creditExpiresBy'),
       maxRedemptions: any(named: 'maxRedemptions'),
       maxRedemptionsPerOwner: any(named: 'maxRedemptionsPerOwner'),
+      labels: any(named: 'labels'),
     ),
   ).thenAnswer(
     (_) async => AdminVoucherBuilder()

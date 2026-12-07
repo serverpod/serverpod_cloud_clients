@@ -12,11 +12,13 @@ abstract class VoucherAdminOperations {
     required final String name,
     required final int creditAmountCents,
     required final List<String> paysForItemIds,
+    final DateTime? redeemableFrom,
     final DateTime? redeemableUntil,
     final int? creditLifetimeDays,
     final DateTime? creditExpiresBy,
     final int? maxRedemptions,
     final int? maxRedemptionsPerOwner,
+    required final List<String> labels,
   }) async {
     try {
       return await cloudApiClient.adminVouchers.createVoucher(
@@ -24,11 +26,13 @@ abstract class VoucherAdminOperations {
         name: name,
         creditAmountCents: creditAmountCents,
         paysForItemIds: paysForItemIds,
+        redeemableFrom: redeemableFrom,
         redeemableUntil: redeemableUntil,
         creditLifetimeDays: creditLifetimeDays,
         creditExpiresBy: creditExpiresBy,
         maxRedemptions: maxRedemptions,
         maxRedemptionsPerOwner: maxRedemptionsPerOwner,
+        labels: labels,
       );
     } on InvalidValueException catch (e) {
       throw FailureException(error: e.message);

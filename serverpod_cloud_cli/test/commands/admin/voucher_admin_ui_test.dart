@@ -33,6 +33,7 @@ void main() {
       });
 
       test('then the timestamp heading states the UTC zone', () {
+        expect(stdout, contains('Redeemable from (UTC)'));
         expect(stdout, contains('Redeemable until (UTC)'));
       });
 
@@ -55,6 +56,28 @@ void main() {
             '2026-12-31 23:59:00',
           ]),
         );
+      });
+    });
+
+    group('when rendered with a voucher that has a start date and labels', () {
+      late String stdout;
+
+      setUp(() async {
+        final io = await renderCommandUi(
+          const AdminVoucherListTextUi(utc: true),
+          data: <AdminVoucher>[
+            AdminVoucherBuilder()
+                .withRedeemableFrom(DateTime.utc(2027, 1, 1))
+                .withLabels(['launch', 'partner'])
+                .build(),
+          ],
+        );
+        stdout = io.stdout;
+      });
+
+      test('then stdout shows the start date and labels', () {
+        expect(stdout, contains('2027-01-01'));
+        expect(stdout, contains('launch, partner'));
       });
     });
 
@@ -112,6 +135,26 @@ void main() {
 
       test('then stdout has no deadline line', () {
         expect(stdout, isNot(contains('Redeemable until')));
+      });
+    });
+
+    group('when rendered with a voucher that has a start date and labels', () {
+      late String stdout;
+
+      setUp(() async {
+        final io = await renderCommandUi(
+          const AdminVoucherCreateTextUi(utc: true),
+          data: AdminVoucherBuilder()
+              .withRedeemableFrom(DateTime.utc(2027, 1, 1))
+              .withLabels(['launch'])
+              .build(),
+        );
+        stdout = io.stdout;
+      });
+
+      test('then stdout states the start date and labels', () {
+        expect(stdout, contains('Redeemable from: 2027-01-01 00:00:00 (UTC)'));
+        expect(stdout, contains('Labels: launch'));
       });
     });
   });
