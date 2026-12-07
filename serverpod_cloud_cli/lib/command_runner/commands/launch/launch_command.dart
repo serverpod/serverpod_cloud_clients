@@ -144,6 +144,7 @@ Otherwise it will guide you through setting up a new Serverpod Cloud project.
         final config = ScloudConfigIO.readFromFile(projectConfigFile.path);
         if (config?.projectId != projectId) {
           final confirm = await logger.confirm(
+            // ignore: serverpod_cloud_lint_plugin/avoid_hardcoded_scloud
             'The specified project ID "$projectId" does not match the scloud config file "${config?.projectId}".'
             '\nContinue with deployment to "$projectId"?',
             defaultValue: false,

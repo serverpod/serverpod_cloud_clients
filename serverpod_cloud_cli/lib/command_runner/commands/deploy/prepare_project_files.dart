@@ -126,6 +126,7 @@ class ProjectFilePreparer {
       packagesToRemove: unreachable,
       packagesToDemote: demotedToTransitive,
       expectedRemainingPackages: expectedRemainingPackages,
+      // ignore: serverpod_cloud_lint_plugin/avoid_hardcoded_scloud
       scriptName: 'scloud',
     );
 
