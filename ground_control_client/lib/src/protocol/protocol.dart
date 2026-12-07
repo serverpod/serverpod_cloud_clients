@@ -859,6 +859,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<Map<String, String>>,
           _isc.getType<List<String>>,
           _isc.getType<List<String>?>,
+          _isc.getType<Map<String, int>>,
           _isc.getType<List<(String, String)>>,
           _isc.getType<(String, String)>,
           _isc.getType<(String, String)>,
@@ -2709,6 +2710,12 @@ class Protocol extends _isc.SerializationManager
       return (data != null
               ? (data as List).map((e) => deserialize<String>(e)).toList()
               : null)
+          as T;
+    }
+    if (t == Map<String, int>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<int>(v)),
+          )
           as T;
     }
     if (t == List<(String, String)>) {
