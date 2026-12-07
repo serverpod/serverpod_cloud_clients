@@ -36,6 +36,8 @@ import 'package:ground_control_client/src/protocol/domains/capsules/models/compu
     as _i9c8bf6t;
 import 'package:ground_control_client/src/protocol/domains/capsules/models/compute_size_option.dart'
     as _ip9fvkzb;
+import 'package:ground_control_client/src/protocol/domains/capsules/models/pending_config_changes.dart'
+    as _ieswauno;
 import 'package:ground_control_client/src/protocol/domains/custom_domains/models/domain_name_status.dart'
     as _i19g777e;
 import 'package:ground_control_client/src/protocol/domains/custom_domains/models/domain_name_target.dart'
@@ -2043,6 +2045,19 @@ class EndpointCapsules extends _isc.EndpointRef {
   }) => caller.callServerEndpoint<_isc.UuidValue>(
     'capsules',
     'redeployCapsule',
+    {'cloudCapsuleId': cloudCapsuleId},
+  );
+
+  /// Lists the names of the variables and secrets of a capsule that were
+  /// added, changed or removed since its running deployment was published.
+  ///
+  /// All lists are empty when everything is live, and when the capsule has
+  /// not been deployed.
+  _ida.Future<_ieswauno.PendingConfigChanges> listPendingChanges({
+    required String cloudCapsuleId,
+  }) => caller.callServerEndpoint<_ieswauno.PendingConfigChanges>(
+    'capsules',
+    'listPendingChanges',
     {'cloudCapsuleId': cloudCapsuleId},
   );
 }
