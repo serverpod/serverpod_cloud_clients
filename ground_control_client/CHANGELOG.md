@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0] - 2026-12-07
+
+### Added
+
+- **Shell completions** - Easily install autocompletions for Bash, Zsh, Fish, and PowerShell with `scloud completion install`, featuring dynamic suggestions for options like project IDs.
+- **Raw build log flag** - View complete, unfiltered build output using the new `--raw` flag on `scloud build log`.
+
+### Changed
+
+- **Streamlined build logs** - Build output now focuses on actionable details like compilation errors and `dart pub get` steps while filtering out container tooling noise.
+- **Improved command help** - Command help menus now feature clearer invocation synopses and updated option guidance.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added
