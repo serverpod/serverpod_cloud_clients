@@ -51,6 +51,7 @@ void main() {
           cloudProjectId: any(named: 'cloudProjectId'),
           projectProductName: any(named: 'projectProductName'),
           underSubscriptionId: any(named: 'underSubscriptionId'),
+          source: any(named: 'source'),
         ),
       ).thenAnswer(
         (invocation) async => Future.value(
@@ -280,6 +281,19 @@ void main() {
               () => client.database.enableDatabase(cloudCapsuleId: projectId),
             ).called(1);
           });
+
+          test('then the project is created with the CLI as source', () async {
+            await commandResult;
+
+            verify(
+              () => client.projects.createProject(
+                cloudProjectId: projectId,
+                projectProductName: any(named: 'projectProductName'),
+                underSubscriptionId: any(named: 'underSubscriptionId'),
+                source: ProjectCreationSource.cli,
+              ),
+            ).called(1);
+          });
         },
       );
 
@@ -322,6 +336,7 @@ void main() {
                 cloudProjectId: any(named: 'cloudProjectId'),
                 projectProductName: any(named: 'projectProductName'),
                 underSubscriptionId: any(named: 'underSubscriptionId'),
+                source: any(named: 'source'),
               ),
             ).thenThrow(
               DuplicateEntryException(
@@ -379,6 +394,7 @@ void main() {
                 cloudProjectId: any(named: 'cloudProjectId'),
                 projectProductName: any(named: 'projectProductName'),
                 underSubscriptionId: any(named: 'underSubscriptionId'),
+                source: any(named: 'source'),
               ),
             ).thenThrow(
               DuplicateEntryException(

@@ -74,6 +74,8 @@ import 'package:ground_control_client/src/protocol/domains/products/models/subsc
     as _i2pv1k63;
 import 'package:ground_control_client/src/protocol/domains/projects/models/project.dart'
     as _iavjecni;
+import 'package:ground_control_client/src/protocol/domains/projects/models/project_creation_source.dart'
+    as _ixn8wkky;
 import 'package:ground_control_client/src/protocol/domains/projects/models/project_list_filter.dart'
     as _if13w5nk;
 import 'package:ground_control_client/src/protocol/domains/projects/models/project_role.dart'
@@ -2846,6 +2848,9 @@ class EndpointProjects extends _isc.EndpointRef {
   /// [projectProductName] optionally specify the project product name to use,
   /// defaults to the first available bundled product for the subscription plan.
   ///
+  /// [source] is the client the user created the project from. Null means
+  /// unknown.
+  ///
   /// Throws [ProcurementDeniedException] if the project procurement fails or the subscription is invalid.
   /// Throws [InvalidValueException] if the project name is invalid.
   /// Throws [DuplicateEntryException] if the project id already exists.
@@ -2854,11 +2859,13 @@ class EndpointProjects extends _isc.EndpointRef {
     required String cloudProjectId,
     _isc.UuidValue? underSubscriptionId,
     String? projectProductName,
+    _ixn8wkky.ProjectCreationSource? source,
   }) => caller
       .callServerEndpoint<_iavjecni.Project>('projects', 'createProject', {
         'cloudProjectId': cloudProjectId,
         'underSubscriptionId': underSubscriptionId,
         'projectProductName': projectProductName,
+        'source': source,
       });
 
   /// Creates a new complete project set up according to a project profile.
@@ -2867,6 +2874,8 @@ class EndpointProjects extends _isc.EndpointRef {
   /// [cloudProjectId] is the id of the new project, it must be valid and globally unique.
   /// [profile] specifies the project profile to use. It must specify a plan type.
   /// The other fields are optional, and defaults will be used for any unspecified fields.
+  /// [source] is the client the user created the project from. Null means
+  /// unknown.
   ///
   /// Returns the id of the created subscription.
   ///
@@ -2877,10 +2886,11 @@ class EndpointProjects extends _isc.EndpointRef {
   _ida.Future<_isc.UuidValue> createPlanProject({
     required String cloudProjectId,
     required _iag8nc5u.ProjectProfileUpdate profile,
+    _ixn8wkky.ProjectCreationSource? source,
   }) => caller.callServerEndpoint<_isc.UuidValue>(
     'projects',
     'createPlanProject',
-    {'cloudProjectId': cloudProjectId, 'profile': profile},
+    {'cloudProjectId': cloudProjectId, 'profile': profile, 'source': source},
   );
 
   /// Fetches the specified project.

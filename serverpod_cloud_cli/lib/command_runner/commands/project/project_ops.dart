@@ -114,6 +114,7 @@ abstract class ProjectCommands {
         cloudProjectId: projectId,
         projectProductName: plan?.projectProductName,
         underSubscriptionId: subscriptionId,
+        source: ProjectCreationSource.cli,
       );
     } on Exception catch (e, s) {
       throw FailureException.nested(
