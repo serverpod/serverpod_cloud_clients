@@ -1,5 +1,5 @@
 import 'package:ground_control_client/ground_control_client.dart'
-    show AppBuildRef, AppBuildStatus, AppBuildSummary, Client, UuidValue;
+    show AppBuildRef, Client, FinalAppBuildStatus, UuidValue;
 import 'package:serverpod_cloud_cli/command_logger/command_logger.dart';
 import 'package:serverpod_cloud_cli/shared/exceptions/exit_exceptions.dart';
 
@@ -28,7 +28,7 @@ abstract class AppShow {
     );
     final versionName = builds.firstOrNull?.versionName;
 
-    if (builds.every(_hasEnded)) {
+    if (builds.every((build) => build.status.isFinal)) {
       final details = await Future.wait([
         for (final build in builds)
           AppOperations.getBuild(
@@ -59,17 +59,5 @@ abstract class AppShow {
       ],
       versionName: versionName,
     );
-  }
-
-  static bool _hasEnded(AppBuildSummary build) {
-    return switch (build.status) {
-      AppBuildStatus.succeeded ||
-      AppBuildStatus.builtNotUploaded ||
-      AppBuildStatus.failed ||
-      AppBuildStatus.cancelled => true,
-      AppBuildStatus.queued ||
-      AppBuildStatus.waiting ||
-      AppBuildStatus.running => false,
-    };
   }
 }
