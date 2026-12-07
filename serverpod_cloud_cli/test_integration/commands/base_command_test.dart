@@ -86,6 +86,71 @@ void main() {
       });
     });
 
+    group('when running the help command for deploy', () {
+      late String output;
+
+      setUp(() async {
+        output = await runAndCaptureOutput(['deploy', '--help']);
+      });
+
+      test('then the restart usage example uses the base command', () {
+        expect(output, contains('\$ $_baseCommand deploy --restart'));
+      });
+
+      test(
+        'then the restart usage example does not use the default base command',
+        () {
+          expect(
+            output,
+            isNot(contains('\$ $defaultBaseCommand deploy --restart')),
+          );
+        },
+      );
+    });
+
+    group('when restarting a project that has not been deployed', () {
+      setUp(() async {
+        when(
+          () => client.capsules.redeployCapsule(
+            cloudCapsuleId: any(named: 'cloudCapsuleId'),
+          ),
+        ).thenThrow(NoPriorDeploymentException(capsuleId: 'projectId'));
+
+        await expectLater(
+          cli.run(['deploy', '--restart', '--project', 'projectId']),
+          throwsA(isA<ErrorExitException>()),
+        );
+      });
+
+      test('then the failure hint uses the base command', () {
+        expect(
+          logger.errorCalls.single.hint,
+          'Deploy it first with: $_baseCommand deploy',
+        );
+      });
+    });
+
+    group('when restarting a deployed project', () {
+      setUp(() async {
+        when(
+          () => client.capsules.redeployCapsule(
+            cloudCapsuleId: any(named: 'cloudCapsuleId'),
+          ),
+        ).thenAnswer(
+          (_) async => UuidValue.raw('00000000-0000-4000-8000-000000000000'),
+        );
+
+        await cli.run(['deploy', '--restart', '--project', 'projectId']);
+      });
+
+      test('then the status hint uses the base command', () {
+        expect(
+          logger.terminalCommandCalls.single.command,
+          '$_baseCommand status',
+        );
+      });
+    });
+
     group('when the session credentials are rejected', () {
       setUp(() async {
         when(
