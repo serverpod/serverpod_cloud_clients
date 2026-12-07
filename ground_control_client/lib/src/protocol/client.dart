@@ -304,6 +304,27 @@ class EndpointAdminGrants extends _isc.EndpointRef {
   });
 }
 
+/// Admin tools for running data migrations.
+/// {@category Endpoint}
+class EndpointAdminMigration extends _isc.EndpointRef {
+  EndpointAdminMigration(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'adminMigration';
+
+  /// Brings the custom domain allowance of every active project up to the
+  /// number of custom domains its plan includes.
+  ///
+  /// Safe to run more than once. Returns the number of allowances it `added`
+  /// and `raised`.
+  _ida.Future<Map<String, int>> migrateCustomDomainAllowances() =>
+      caller.callServerEndpoint<Map<String, int>>(
+        'adminMigration',
+        'migrateCustomDomainAllowances',
+        {},
+      );
+}
+
 /// Endpoint for global administrator to handle procurement for users.
 /// {@category Endpoint}
 class EndpointAdminProcurement extends _isc.EndpointRef {
@@ -3432,6 +3453,7 @@ class Client extends _isc.ServerpodClientShared {
     adminBilling = EndpointAdminBilling(this);
     adminDatabaseScaling = EndpointAdminDatabaseScaling(this);
     adminGrants = EndpointAdminGrants(this);
+    adminMigration = EndpointAdminMigration(this);
     adminProcurement = EndpointAdminProcurement(this);
     adminProjects = EndpointAdminProjects(this);
     adminSecrets = EndpointAdminSecrets(this);
@@ -3479,6 +3501,8 @@ class Client extends _isc.ServerpodClientShared {
   late final EndpointAdminDatabaseScaling adminDatabaseScaling;
 
   late final EndpointAdminGrants adminGrants;
+
+  late final EndpointAdminMigration adminMigration;
 
   late final EndpointAdminProcurement adminProcurement;
 
@@ -3562,6 +3586,7 @@ class Client extends _isc.ServerpodClientShared {
     'adminBilling': adminBilling,
     'adminDatabaseScaling': adminDatabaseScaling,
     'adminGrants': adminGrants,
+    'adminMigration': adminMigration,
     'adminProcurement': adminProcurement,
     'adminProjects': adminProjects,
     'adminSecrets': adminSecrets,
