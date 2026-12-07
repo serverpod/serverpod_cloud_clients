@@ -141,6 +141,7 @@ import 'domains/products/models/product_type.dart' as _is6epy3v;
 import 'domains/products/models/project_product_info.dart' as _iwmabm4s;
 import 'domains/products/models/subscription_info.dart' as _iera5yzg;
 import 'domains/projects/models/project.dart' as _immj5l46;
+import 'domains/projects/models/project_creation_source.dart' as _ic44wz71;
 import 'domains/projects/models/project_lifecycle_cause.dart' as _iw7cdie6;
 import 'domains/projects/models/project_lifecycle_status.dart' as _isxdwq0u;
 import 'domains/projects/models/project_list_filter.dart' as _ii3ojtfm;
@@ -344,6 +345,7 @@ export 'domains/products/models/product_type.dart';
 export 'domains/products/models/project_product_info.dart';
 export 'domains/products/models/subscription_info.dart';
 export 'domains/projects/models/project.dart';
+export 'domains/projects/models/project_creation_source.dart';
 export 'domains/projects/models/project_lifecycle_cause.dart';
 export 'domains/projects/models/project_lifecycle_status.dart';
 export 'domains/projects/models/project_list_filter.dart';
@@ -536,6 +538,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iwmabm4s.ProjectProductInfo>,
           _isc.getType<_iera5yzg.SubscriptionInfo>,
           _isc.getType<_immj5l46.Project>,
+          _isc.getType<_ic44wz71.ProjectCreationSource>,
           _isc.getType<_iw7cdie6.ProjectLifecycleCause>,
           _isc.getType<_isxdwq0u.ProjectLifecycleStatus>,
           _isc.getType<_ii3ojtfm.ProjectListFilter>,
@@ -715,6 +718,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iwmabm4s.ProjectProductInfo?>,
           _isc.getType<_iera5yzg.SubscriptionInfo?>,
           _isc.getType<_immj5l46.Project?>,
+          _isc.getType<_ic44wz71.ProjectCreationSource?>,
           _isc.getType<_iw7cdie6.ProjectLifecycleCause?>,
           _isc.getType<_isxdwq0u.ProjectLifecycleStatus?>,
           _isc.getType<_ii3ojtfm.ProjectListFilter?>,
@@ -968,6 +972,7 @@ class Protocol extends _isc.SerializationManager
           'ProjectProductInfo',
           'SubscriptionInfo',
           'Project',
+          'ProjectCreationSource',
           'ProjectLifecycleCause',
           'ProjectLifecycleStatus',
           'ProjectListFilter',
@@ -1317,6 +1322,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _immj5l46.Project) {
       return _immj5l46.Project.fromJson(data) as T;
+    }
+    if (t == _ic44wz71.ProjectCreationSource) {
+      return _ic44wz71.ProjectCreationSource.fromJson(data) as T;
     }
     if (t == _iw7cdie6.ProjectLifecycleCause) {
       return _iw7cdie6.ProjectLifecycleCause.fromJson(data) as T;
@@ -1949,6 +1957,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_immj5l46.Project?>()) {
       return (data != null ? _immj5l46.Project.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ic44wz71.ProjectCreationSource?>()) {
+      return (data != null
+              ? _ic44wz71.ProjectCreationSource.fromJson(data)
+              : null)
+          as T;
     }
     if (t == _isc.getType<_iw7cdie6.ProjectLifecycleCause?>()) {
       return (data != null
@@ -3017,6 +3031,7 @@ class Protocol extends _isc.SerializationManager
       _iwmabm4s.ProjectProductInfo => 'ProjectProductInfo',
       _iera5yzg.SubscriptionInfo => 'SubscriptionInfo',
       _immj5l46.Project => 'Project',
+      _ic44wz71.ProjectCreationSource => 'ProjectCreationSource',
       _iw7cdie6.ProjectLifecycleCause => 'ProjectLifecycleCause',
       _isxdwq0u.ProjectLifecycleStatus => 'ProjectLifecycleStatus',
       _ii3ojtfm.ProjectListFilter => 'ProjectListFilter',
@@ -3303,6 +3318,8 @@ class Protocol extends _isc.SerializationManager
         return 'SubscriptionInfo';
       case _immj5l46.Project():
         return 'Project';
+      case _ic44wz71.ProjectCreationSource():
+        return 'ProjectCreationSource';
       case _iw7cdie6.ProjectLifecycleCause():
         return 'ProjectLifecycleCause';
       case _isxdwq0u.ProjectLifecycleStatus():
@@ -3759,6 +3776,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Project') {
       return deserialize<_immj5l46.Project>(data['data']);
+    }
+    if (dataClassName == 'ProjectCreationSource') {
+      return deserialize<_ic44wz71.ProjectCreationSource>(data['data']);
     }
     if (dataClassName == 'ProjectLifecycleCause') {
       return deserialize<_iw7cdie6.ProjectLifecycleCause>(data['data']);
