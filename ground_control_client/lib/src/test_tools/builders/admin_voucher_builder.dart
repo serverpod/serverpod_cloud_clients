@@ -5,7 +5,9 @@ class AdminVoucherBuilder {
   String _name;
   int _creditAmountCents;
   List<String> _paysForItemIds;
+  DateTime? _redeemableFrom;
   DateTime? _redeemableUntil;
+  List<String> _labels;
   int? _creditLifetimeDays;
   int? _maxRedemptions;
   VoucherStatus _status;
@@ -17,6 +19,7 @@ class AdminVoucherBuilder {
       _name = 'Ship it',
       _creditAmountCents = 6000,
       _paysForItemIds = [],
+      _labels = [],
       _status = VoucherStatus.active,
       _redemptionCount = 0;
 
@@ -40,8 +43,18 @@ class AdminVoucherBuilder {
     return this;
   }
 
+  AdminVoucherBuilder withRedeemableFrom(final DateTime? redeemableFrom) {
+    _redeemableFrom = redeemableFrom;
+    return this;
+  }
+
   AdminVoucherBuilder withRedeemableUntil(final DateTime? redeemableUntil) {
     _redeemableUntil = redeemableUntil;
+    return this;
+  }
+
+  AdminVoucherBuilder withLabels(final List<String> labels) {
+    _labels = labels;
     return this;
   }
 
@@ -73,7 +86,9 @@ class AdminVoucherBuilder {
       name: _name,
       creditAmountCents: _creditAmountCents,
       paysForItemIds: _paysForItemIds,
+      redeemableFrom: _redeemableFrom,
       redeemableUntil: _redeemableUntil,
+      labels: _labels,
       creditLifetimeDays: _creditLifetimeDays,
       maxRedemptions: _maxRedemptions,
       maxRedemptionsPerOwner: 1,

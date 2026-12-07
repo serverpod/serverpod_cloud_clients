@@ -775,11 +775,13 @@ class EndpointAdminVouchers extends _isc.EndpointRef {
     required String name,
     required int creditAmountCents,
     List<String>? paysForItemIds,
+    DateTime? redeemableFrom,
     DateTime? redeemableUntil,
     int? creditLifetimeDays,
     DateTime? creditExpiresBy,
     int? maxRedemptions,
     int? maxRedemptionsPerOwner,
+    List<String>? labels,
   }) => caller.callServerEndpoint<_i0pr0suh.AdminVoucher>(
     'adminVouchers',
     'createVoucher',
@@ -788,11 +790,13 @@ class EndpointAdminVouchers extends _isc.EndpointRef {
       'name': name,
       'creditAmountCents': creditAmountCents,
       'paysForItemIds': paysForItemIds,
+      'redeemableFrom': redeemableFrom,
       'redeemableUntil': redeemableUntil,
       'creditLifetimeDays': creditLifetimeDays,
       'creditExpiresBy': creditExpiresBy,
       'maxRedemptions': maxRedemptions,
       'maxRedemptionsPerOwner': maxRedemptionsPerOwner,
+      'labels': labels,
     },
   );
 

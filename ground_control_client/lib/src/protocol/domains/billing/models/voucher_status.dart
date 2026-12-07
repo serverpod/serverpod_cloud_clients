@@ -17,8 +17,8 @@ enum VoucherStatus implements _isc.SerializableModel {
   /// The voucher can be redeemed.
   active,
 
-  /// The voucher is past its deadline or its latest credit expiry, or at its
-  /// maximum redemptions.
+  /// The voucher is not yet eligible, past its deadline or its latest credit
+  /// expiry, or at its maximum redemptions.
   closed,
 
   /// An admin stopped the voucher. This cannot be undone.

@@ -17,6 +17,9 @@ enum VoucherRedemptionDeniedReason implements _isc.SerializableModel {
   /// No voucher has the code.
   notFound,
 
+  /// The voucher is not yet eligible for redemption.
+  notYetRedeemable,
+
   /// The voucher is past its deadline.
   expired,
 
@@ -37,6 +40,8 @@ enum VoucherRedemptionDeniedReason implements _isc.SerializableModel {
     switch (name) {
       case 'notFound':
         return VoucherRedemptionDeniedReason.notFound;
+      case 'notYetRedeemable':
+        return VoucherRedemptionDeniedReason.notYetRedeemable;
       case 'expired':
         return VoucherRedemptionDeniedReason.expired;
       case 'fullyRedeemed':
