@@ -197,6 +197,7 @@ void _stubProjects(final ClientMock client, {required final String projectId}) {
       cloudProjectId: any(named: 'cloudProjectId'),
       projectProductName: any(named: 'projectProductName'),
       underSubscriptionId: any(named: 'underSubscriptionId'),
+      source: any(named: 'source'),
     ),
   ).thenAnswer(
     (final invocation) async => ProjectBuilder()
