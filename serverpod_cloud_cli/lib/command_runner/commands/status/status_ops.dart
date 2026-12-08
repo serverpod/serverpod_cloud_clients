@@ -437,18 +437,6 @@ abstract class StatusCommands {
   }
 }
 
-extension FinalDeployProgressStatus on DeployProgressStatus {
-  /// Returns true if this stage status is final, i.e. will not change anymore.
-  bool get isFinal => switch (this) {
-    DeployProgressStatus.cancelled ||
-    DeployProgressStatus.failure ||
-    DeployProgressStatus.success => true,
-    DeployProgressStatus.unknown ||
-    DeployProgressStatus.awaiting ||
-    DeployProgressStatus.running => false,
-  };
-}
-
 class _StageStatusTailer {
   final CommandLogger logger;
   final Client cloudApiClient;

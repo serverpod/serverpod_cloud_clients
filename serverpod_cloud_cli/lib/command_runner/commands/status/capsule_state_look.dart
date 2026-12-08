@@ -1,6 +1,4 @@
 import 'package:ground_control_client/ground_control_client.dart';
-import 'package:serverpod_cloud_cli/command_runner/commands/status/status_ops.dart'
-    show FinalDeployProgressStatus;
 
 /// How good or bad a status is, for the output to pick a color from.
 enum StatusTone { good, warning, bad, neutral }
