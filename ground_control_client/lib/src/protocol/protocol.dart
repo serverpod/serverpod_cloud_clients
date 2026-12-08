@@ -167,6 +167,7 @@ import 'domains/store_connections/models/store_credential.dart' as _ipat6207;
 import 'domains/store_connections/models/store_credential_info.dart'
     as _i1a97vwb;
 import 'domains/store_connections/models/store_type.dart' as _i8gm9lx9;
+import 'domains/users/models/events/account_cause.dart' as _id23u3ft;
 import 'domains/users/models/user.dart' as _iz26r0wp;
 import 'domains/users/models/user_account_status.dart' as _iu2mqg52;
 import 'domains/users/models/user_label.dart' as _iptirt7i;
@@ -370,6 +371,7 @@ export 'domains/store_connections/models/store_connection.dart';
 export 'domains/store_connections/models/store_credential.dart';
 export 'domains/store_connections/models/store_credential_info.dart';
 export 'domains/store_connections/models/store_type.dart';
+export 'domains/users/models/events/account_cause.dart';
 export 'domains/users/models/user.dart';
 export 'domains/users/models/user_account_status.dart';
 export 'domains/users/models/user_label.dart';
@@ -565,6 +567,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i1a97vwb.GooglePlayCredentialInfo>,
           _isc.getType<_inynab3f.StoreConnection>,
           _isc.getType<_i8gm9lx9.StoreType>,
+          _isc.getType<_id23u3ft.AccountCause>,
           _isc.getType<_iz26r0wp.User>,
           _isc.getType<_iu2mqg52.UserAccountStatus>,
           _isc.getType<_iptirt7i.UserLabel>,
@@ -745,6 +748,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i1a97vwb.GooglePlayCredentialInfo?>,
           _isc.getType<_inynab3f.StoreConnection?>,
           _isc.getType<_i8gm9lx9.StoreType?>,
+          _isc.getType<_id23u3ft.AccountCause?>,
           _isc.getType<_iz26r0wp.User?>,
           _isc.getType<_iu2mqg52.UserAccountStatus?>,
           _isc.getType<_iptirt7i.UserLabel?>,
@@ -999,6 +1003,7 @@ class Protocol extends _isc.SerializationManager
           'GooglePlayCredentialInfo',
           'StoreConnection',
           'StoreType',
+          'AccountCause',
           'User',
           'UserAccountStatus',
           'UserLabel',
@@ -1403,6 +1408,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _i8gm9lx9.StoreType) {
       return _i8gm9lx9.StoreType.fromJson(data) as T;
+    }
+    if (t == _id23u3ft.AccountCause) {
+      return _id23u3ft.AccountCause.fromJson(data) as T;
     }
     if (t == _iz26r0wp.User) {
       return _iz26r0wp.User.fromJson(data) as T;
@@ -2082,6 +2090,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_i8gm9lx9.StoreType?>()) {
       return (data != null ? _i8gm9lx9.StoreType.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_id23u3ft.AccountCause?>()) {
+      return (data != null ? _id23u3ft.AccountCause.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iz26r0wp.User?>()) {
       return (data != null ? _iz26r0wp.User.fromJson(data) : null) as T;
@@ -3059,6 +3070,7 @@ class Protocol extends _isc.SerializationManager
       _i1a97vwb.GooglePlayCredentialInfo => 'GooglePlayCredentialInfo',
       _inynab3f.StoreConnection => 'StoreConnection',
       _i8gm9lx9.StoreType => 'StoreType',
+      _id23u3ft.AccountCause => 'AccountCause',
       _iz26r0wp.User => 'User',
       _iu2mqg52.UserAccountStatus => 'UserAccountStatus',
       _iptirt7i.UserLabel => 'UserLabel',
@@ -3372,6 +3384,8 @@ class Protocol extends _isc.SerializationManager
         return 'StoreConnection';
       case _i8gm9lx9.StoreType():
         return 'StoreType';
+      case _id23u3ft.AccountCause():
+        return 'AccountCause';
       case _iz26r0wp.User():
         return 'User';
       case _iu2mqg52.UserAccountStatus():
@@ -3857,6 +3871,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'StoreType') {
       return deserialize<_i8gm9lx9.StoreType>(data['data']);
+    }
+    if (dataClassName == 'AccountCause') {
+      return deserialize<_id23u3ft.AccountCause>(data['data']);
     }
     if (dataClassName == 'User') {
       return deserialize<_iz26r0wp.User>(data['data']);
