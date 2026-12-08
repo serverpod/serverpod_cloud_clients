@@ -53,6 +53,11 @@ final _schema = YamlMap.wrap({
 final _yamlSchema = YamlSchema(_schema);
 
 abstract final class ScloudConfigIO {
+  static const _projectChildIndent = '  ';
+
+  static const _dartSdkDocumentationUrl =
+      'https://docs.serverpod.dev/cloud/reference/dart-sdk-versions';
+
   static Map<String, dynamic> _parseConfigYaml(String configYaml) {
     final data = loadYaml(configYaml);
 
@@ -88,10 +93,36 @@ abstract final class ScloudConfigIO {
       config,
       configFilePath,
     );
-    final content = ProjectConfigFileConstants.defaultYamlFileHeader + output;
+    final content =
+        ProjectConfigFileConstants.defaultYamlFileHeader +
+        _insertDartSdkGuidance(output);
     File(configFilePath)
       ..createSync(recursive: true)
       ..writeAsStringSync(content);
+  }
+
+  static String _insertDartSdkGuidance(String yaml) {
+    final lines = yaml.split('\n');
+    final projectIdIndex = lines.indexWhere(
+      (line) => line.startsWith('${_projectChildIndent}projectId:'),
+    );
+    if (projectIdIndex < 0) {
+      return yaml;
+    }
+
+    final hasDartSdk = lines.any(
+      (line) => line.startsWith('${_projectChildIndent}dartSdk:'),
+    );
+
+    lines.insertAll(projectIdIndex + 1, [
+      '$_projectChildIndent# Set dartSdk to pin the Dart SDK version.',
+      '$_projectChildIndent# Without it, the version comes from .tool-versions '
+          'or your pubspec constraints.',
+      '$_projectChildIndent# See $_dartSdkDocumentationUrl',
+      if (!hasDartSdk) '$_projectChildIndent# dartSdk: "3.13"',
+    ]);
+
+    return lines.join('\n');
   }
 
   static ScloudConfig? readFromFile(String configFilePath) {

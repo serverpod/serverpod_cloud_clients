@@ -144,6 +144,25 @@ project:
           ]);
           await expectLater(expected.validate(), completes);
         });
+
+        test('then explains the dartSdk setting in scloud.yaml file', () async {
+          await commandResult;
+
+          final expected = d.dir(testProjectDir, [
+            d.file(
+              'scloud.yaml',
+              contains('''
+project:
+  projectId: "$projectId"
+  # Set dartSdk to pin the Dart SDK version.
+  # Without it, the version comes from .tool-versions or your pubspec constraints.
+  # See https://docs.serverpod.dev/cloud/reference/dart-sdk-versions
+  # dartSdk: "3.13"
+'''),
+            ),
+          ]);
+          await expectLater(expected.validate(), completes);
+        });
       });
 
       group(
@@ -422,14 +441,16 @@ dependencies:
           await commandResult;
 
           final expected = d.dir(noHintProjectDir, [
-            d.file('scloud.yaml', isNot(contains('dartSdk'))),
+            d.file(
+              'scloud.yaml',
+              isNot(matches(RegExp(r'^\s*dartSdk:', multiLine: true))),
+            ),
           ]);
           await expectLater(expected.validate(), completes);
         });
       });
 
-      group('and the pubspec has no sdk constraint '
-          'and an existing scloud.yaml has a dartSdk when executing link', () {
+      group('and an existing scloud.yaml has a dartSdk when executing link', () {
         late String noHintProjectDir;
         late Future commandResult;
 
@@ -467,6 +488,23 @@ project:
 
           final expected = d.dir(noHintProjectDir, [
             d.file('scloud.yaml', contains('dartSdk: "3.9.0"')),
+          ]);
+          await expectLater(expected.validate(), completes);
+        });
+
+        test('then the commented dartSdk example is left out', () async {
+          await commandResult;
+
+          final expected = d.dir(noHintProjectDir, [
+            d.file(
+              'scloud.yaml',
+              allOf([
+                contains(
+                  '# See https://docs.serverpod.dev/cloud/reference/dart-sdk-versions',
+                ),
+                isNot(contains('# dartSdk:')),
+              ]),
+            ),
           ]);
           await expectLater(expected.validate(), completes);
         });
