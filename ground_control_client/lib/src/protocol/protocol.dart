@@ -162,6 +162,7 @@ import 'domains/status/models/deploy_attempt_kind.dart' as _iya32tlj;
 import 'domains/status/models/deploy_attempt_stage.dart' as _iwfg38ma;
 import 'domains/status/models/deploy_progress_status.dart' as _i7neienr;
 import 'domains/status/models/deploy_stage_type.dart' as _imfv08in;
+import 'domains/status/models/events/deploy_cause.dart' as _i5bwr1bn;
 import 'domains/store_connections/models/store_connection.dart' as _inynab3f;
 import 'domains/store_connections/models/store_credential.dart' as _ipat6207;
 import 'domains/store_connections/models/store_credential_info.dart'
@@ -369,6 +370,7 @@ export 'domains/status/models/deploy_attempt_kind.dart';
 export 'domains/status/models/deploy_attempt_stage.dart';
 export 'domains/status/models/deploy_progress_status.dart';
 export 'domains/status/models/deploy_stage_type.dart';
+export 'domains/status/models/events/deploy_cause.dart';
 export 'domains/store_connections/models/store_connection.dart';
 export 'domains/store_connections/models/store_credential.dart';
 export 'domains/store_connections/models/store_credential_info.dart';
@@ -564,6 +566,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iwfg38ma.DeployAttemptStage>,
           _isc.getType<_i7neienr.DeployProgressStatus>,
           _isc.getType<_imfv08in.DeployStageType>,
+          _isc.getType<_i5bwr1bn.DeployCause>,
           _isc.getType<_ipat6207.AppStoreConnectCredential>,
           _isc.getType<_i1a97vwb.AppStoreConnectCredentialInfo>,
           _isc.getType<_ipat6207.GooglePlayCredential>,
@@ -746,6 +749,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iwfg38ma.DeployAttemptStage?>,
           _isc.getType<_i7neienr.DeployProgressStatus?>,
           _isc.getType<_imfv08in.DeployStageType?>,
+          _isc.getType<_i5bwr1bn.DeployCause?>,
           _isc.getType<_ipat6207.AppStoreConnectCredential?>,
           _isc.getType<_i1a97vwb.AppStoreConnectCredentialInfo?>,
           _isc.getType<_ipat6207.GooglePlayCredential?>,
@@ -1002,6 +1006,7 @@ class Protocol extends _isc.SerializationManager
           'DeployAttemptStage',
           'DeployProgressStatus',
           'DeployStageType',
+          'DeployCause',
           'AppStoreConnectCredential',
           'AppStoreConnectCredentialInfo',
           'GooglePlayCredential',
@@ -1396,6 +1401,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _imfv08in.DeployStageType) {
       return _imfv08in.DeployStageType.fromJson(data) as T;
+    }
+    if (t == _i5bwr1bn.DeployCause) {
+      return _i5bwr1bn.DeployCause.fromJson(data) as T;
     }
     if (t == _ipat6207.AppStoreConnectCredential) {
       return _ipat6207.AppStoreConnectCredential.fromJson(data) as T;
@@ -2068,6 +2076,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_imfv08in.DeployStageType?>()) {
       return (data != null ? _imfv08in.DeployStageType.fromJson(data) : null)
           as T;
+    }
+    if (t == _isc.getType<_i5bwr1bn.DeployCause?>()) {
+      return (data != null ? _i5bwr1bn.DeployCause.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_ipat6207.AppStoreConnectCredential?>()) {
       return (data != null
@@ -3078,6 +3089,7 @@ class Protocol extends _isc.SerializationManager
       _iwfg38ma.DeployAttemptStage => 'DeployAttemptStage',
       _i7neienr.DeployProgressStatus => 'DeployProgressStatus',
       _imfv08in.DeployStageType => 'DeployStageType',
+      _i5bwr1bn.DeployCause => 'DeployCause',
       _ipat6207.AppStoreConnectCredential => 'AppStoreConnectCredential',
       _i1a97vwb.AppStoreConnectCredentialInfo =>
         'AppStoreConnectCredentialInfo',
@@ -3388,6 +3400,8 @@ class Protocol extends _isc.SerializationManager
         return 'DeployProgressStatus';
       case _imfv08in.DeployStageType():
         return 'DeployStageType';
+      case _i5bwr1bn.DeployCause():
+        return 'DeployCause';
       case _ipat6207.AppStoreConnectCredential():
         return 'AppStoreConnectCredential';
       case _i1a97vwb.AppStoreConnectCredentialInfo():
@@ -3871,6 +3885,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'DeployStageType') {
       return deserialize<_imfv08in.DeployStageType>(data['data']);
+    }
+    if (dataClassName == 'DeployCause') {
+      return deserialize<_i5bwr1bn.DeployCause>(data['data']);
     }
     if (dataClassName == 'AppStoreConnectCredential') {
       return deserialize<_ipat6207.AppStoreConnectCredential>(data['data']);
