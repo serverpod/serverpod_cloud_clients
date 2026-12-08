@@ -8,10 +8,18 @@ class DartSdkVersionPolicyBuilder {
   Uri _documentationUrl;
 
   DartSdkVersionPolicyBuilder()
-    : _supportedVersions = ['3.8', '3.9', '3.10', '3.11', '3.12', '3.13'],
+    : _supportedVersions = [
+        '3.8',
+        '3.9',
+        '3.10',
+        '3.11',
+        '3.12',
+        '3.13',
+        '3.14',
+      ],
       _defaultVersion = '3.8',
       _minVersionInclusive = '3.8.0',
-      _maxVersionExclusive = '3.14.0',
+      _maxVersionExclusive = '3.15.0',
       _documentationUrl = Uri.parse(
         'https://docs.serverpod.dev/cloud/reference/dart-sdk-versions',
       );
