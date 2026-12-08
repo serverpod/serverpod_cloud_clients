@@ -554,7 +554,6 @@ abstract class Launch {
           projectId: projectId,
           projectDirectory: projectDir.path,
           configFilePath: configFilePath,
-          dartVersionOverride: projectSetup.dartVersionOverride,
           preDeployScripts: projectSetup.suggestedPreDeployScripts,
         );
         return true;

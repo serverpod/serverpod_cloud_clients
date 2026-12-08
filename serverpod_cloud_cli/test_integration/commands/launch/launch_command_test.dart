@@ -664,6 +664,47 @@ project:
         });
       });
 
+      group('when executing launch with --dart-version'
+          ', with --no-pre-deploy-scripts'
+          ', and approving confirmation,', () {
+        setUp(() async {
+          clearInteractions(client.deploy);
+          logger.answerNextConfirmsWith([true]);
+
+          simulateConsoleProjectCreation(logger, projectId: projectId);
+
+          await expectLater(
+            cli.run([
+              'launch',
+              '--project',
+              projectId,
+              '--project-dir',
+              testProjectDir,
+              '--no-pre-deploy-scripts',
+              '--no-browser',
+              '--dart-version',
+              '3.13.0',
+            ]),
+            completes,
+          );
+        });
+
+        test('then the flag version is sent as the Dart version', () async {
+          verify(
+            () => client.deploy.createUploadDescription(
+              projectId,
+              serverpodVersion: any(named: 'serverpodVersion'),
+              dartVersion: '3.13.0',
+              commitHash: any(named: 'commitHash'),
+              commitMessage: any(named: 'commitMessage'),
+              branch: any(named: 'branch'),
+              resumable: any(named: 'resumable'),
+              archiveSize: any(named: 'archiveSize'),
+            ),
+          ).called(1);
+        });
+      });
+
       group('when executing launch for a project without a database config'
           ', with --no-pre-deploy-scripts'
           ', and approving confirmation,', () {
@@ -720,43 +761,6 @@ apiServer:
               cloudCapsuleId: any(named: 'cloudCapsuleId'),
             ),
           );
-        });
-      });
-
-      group('when executing launch with --dart-version, --no-deploy, '
-          'and approving confirmation', () {
-        late Future commandResult;
-        setUp(() async {
-          logger.answerNextConfirmsWith([true]);
-
-          simulateConsoleProjectCreation(logger, projectId: projectId);
-
-          commandResult = cli.run([
-            'launch',
-            '--project',
-            projectId,
-            '--project-dir',
-            testProjectDir,
-            '--no-deploy',
-            '--dart-version',
-            '3.10.0',
-            '--no-browser',
-          ]);
-
-          await expectLater(commandResult, completes);
-        });
-
-        test('then writes scloud.yaml with dartSdk from flag', () async {
-          final expected = d.dir(testProjectDir, [
-            d.file(
-              'scloud.yaml',
-              allOf([
-                contains('projectId: "$projectId"'),
-                contains('dartSdk: "3.10.0"'),
-              ]),
-            ),
-          ]);
-          await expectLater(expected.validate(), completes);
         });
       });
 
