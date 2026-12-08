@@ -249,6 +249,8 @@ import 'features/status/exceptions/capsule_status_unavailable_exception.dart'
     as _iglg9o3u;
 import 'features/status/models/capsule_runtime_status.dart' as _ivmk5dq6;
 import 'features/status/models/deploy_attempt_summary.dart' as _iewvz7zd;
+import 'shared/exceptions/models/billing_account_busy_exception.dart'
+    as _ilp6qxt4;
 import 'shared/exceptions/models/billing_info_incomplete_exception.dart'
     as _iftewfwx;
 import 'shared/exceptions/models/dart_sdk_unsupported_constraint_exception.dart'
@@ -434,6 +436,7 @@ export 'features/projects/models/project_profile_update.dart';
 export 'features/status/exceptions/capsule_status_unavailable_exception.dart';
 export 'features/status/models/capsule_runtime_status.dart';
 export 'features/status/models/deploy_attempt_summary.dart';
+export 'shared/exceptions/models/billing_account_busy_exception.dart';
 export 'shared/exceptions/models/billing_info_incomplete_exception.dart';
 export 'shared/exceptions/models/dart_sdk_unsupported_constraint_exception.dart';
 export 'shared/exceptions/models/duplicate_entry_exception.dart';
@@ -630,6 +633,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iglg9o3u.CapsuleStatusUnavailableException>,
           _isc.getType<_ivmk5dq6.CapsuleRuntimeStatus>,
           _isc.getType<_iewvz7zd.DeployAttemptSummary>,
+          _isc.getType<_ilp6qxt4.BillingAccountBusyException>,
           _isc.getType<_iftewfwx.BillingInfoIncompleteException>,
           _isc.getType<_iv8o207k.DartSdkUnsupportedConstraintException>,
           _isc.getType<_inn0ooo2.DuplicateEntryException>,
@@ -811,6 +815,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iglg9o3u.CapsuleStatusUnavailableException?>,
           _isc.getType<_ivmk5dq6.CapsuleRuntimeStatus?>,
           _isc.getType<_iewvz7zd.DeployAttemptSummary?>,
+          _isc.getType<_ilp6qxt4.BillingAccountBusyException?>,
           _isc.getType<_iftewfwx.BillingInfoIncompleteException?>,
           _isc.getType<_iv8o207k.DartSdkUnsupportedConstraintException?>,
           _isc.getType<_inn0ooo2.DuplicateEntryException?>,
@@ -1066,6 +1071,7 @@ class Protocol extends _isc.SerializationManager
           'CapsuleStatusUnavailableException',
           'CapsuleRuntimeStatus',
           'DeployAttemptSummary',
+          'BillingAccountBusyException',
           'BillingInfoIncompleteException',
           'DartSdkUnsupportedConstraintException',
           'DuplicateEntryException',
@@ -1599,6 +1605,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iewvz7zd.DeployAttemptSummary) {
       return _iewvz7zd.DeployAttemptSummary.fromJson(data) as T;
+    }
+    if (t == _ilp6qxt4.BillingAccountBusyException) {
+      return _ilp6qxt4.BillingAccountBusyException.fromJson(data) as T;
     }
     if (t == _iftewfwx.BillingInfoIncompleteException) {
       return _iftewfwx.BillingInfoIncompleteException.fromJson(data) as T;
@@ -2398,6 +2407,12 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
+    if (t == _isc.getType<_ilp6qxt4.BillingAccountBusyException?>()) {
+      return (data != null
+              ? _ilp6qxt4.BillingAccountBusyException.fromJson(data)
+              : null)
+          as T;
+    }
     if (t == _isc.getType<_iftewfwx.BillingInfoIncompleteException?>()) {
       return (data != null
               ? _iftewfwx.BillingInfoIncompleteException.fromJson(data)
@@ -3145,6 +3160,7 @@ class Protocol extends _isc.SerializationManager
         'CapsuleStatusUnavailableException',
       _ivmk5dq6.CapsuleRuntimeStatus => 'CapsuleRuntimeStatus',
       _iewvz7zd.DeployAttemptSummary => 'DeployAttemptSummary',
+      _ilp6qxt4.BillingAccountBusyException => 'BillingAccountBusyException',
       _iftewfwx.BillingInfoIncompleteException =>
         'BillingInfoIncompleteException',
       _iv8o207k.DartSdkUnsupportedConstraintException =>
@@ -3510,6 +3526,8 @@ class Protocol extends _isc.SerializationManager
         return 'CapsuleRuntimeStatus';
       case _iewvz7zd.DeployAttemptSummary():
         return 'DeployAttemptSummary';
+      case _ilp6qxt4.BillingAccountBusyException():
+        return 'BillingAccountBusyException';
       case _iftewfwx.BillingInfoIncompleteException():
         return 'BillingInfoIncompleteException';
       case _iv8o207k.DartSdkUnsupportedConstraintException():
@@ -4080,6 +4098,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'DeployAttemptSummary') {
       return deserialize<_iewvz7zd.DeployAttemptSummary>(data['data']);
+    }
+    if (dataClassName == 'BillingAccountBusyException') {
+      return deserialize<_ilp6qxt4.BillingAccountBusyException>(data['data']);
     }
     if (dataClassName == 'BillingInfoIncompleteException') {
       return deserialize<_iftewfwx.BillingInfoIncompleteException>(
