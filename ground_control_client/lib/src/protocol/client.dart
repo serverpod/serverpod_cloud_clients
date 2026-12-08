@@ -1479,11 +1479,15 @@ class EndpointEmailIdp extends _iaic.EndpointEmailIdpBase {
   /// delegating to the email IDP.
   ///
   /// Throws [UserAccountRegistrationDeniedException] if the user has not
-  /// accepted the required terms of service.
+  /// accepted the required terms of service, if the email belongs to an
+  /// archived user, or if the email is already registered.
   ///
-  /// Always returns a account request ID, which can be used to complete the
-  /// registration. If the email is already registered, the returned ID will not
-  /// be valid.
+  /// Throws [EmailAccountRequestException] with reason
+  /// [EmailAccountRequestExceptionReason.tooManyAttempts] if registration was
+  /// started too many times for [email] within the rate-limit window.
+  ///
+  /// Otherwise returns an account request ID, which can be used to complete
+  /// the registration.
   @override
   _ida.Future<_isc.UuidValue> startRegistration({
     required String email,
@@ -3437,14 +3441,13 @@ class EndpointUsers extends _isc.EndpointRef {
 }
 
 class Modules {
-  Modules(Client client) {
-    serverpod_auth_idp = _iaic.Caller(client);
-    serverpod_auth_core = _iacc.Caller(client);
-  }
+  Modules(Client client) : _client = client;
 
-  late final _iaic.Caller serverpod_auth_idp;
+  final Client _client;
 
-  late final _iacc.Caller serverpod_auth_core;
+  late final _iaic.Caller serverpod_auth_idp = _iaic.Caller(_client);
+
+  late final _iacc.Caller serverpod_auth_core = _iacc.Caller(_client);
 }
 
 class Client extends _isc.ServerpodClientShared {
@@ -3468,137 +3471,107 @@ class Client extends _isc.ServerpodClientShared {
          disconnectStreamsOnLostInternetConnection:
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
-       ) {
-    adminAppBuilds = EndpointAdminAppBuilds(this);
-    adminBilling = EndpointAdminBilling(this);
-    adminDatabaseScaling = EndpointAdminDatabaseScaling(this);
-    adminGrants = EndpointAdminGrants(this);
-    adminMigration = EndpointAdminMigration(this);
-    adminProcurement = EndpointAdminProcurement(this);
-    adminProjects = EndpointAdminProjects(this);
-    adminSecrets = EndpointAdminSecrets(this);
-    adminStorageIdentity = EndpointAdminStorageIdentity(this);
-    adminTest = EndpointAdminTest(this);
-    adminUpdatePlan = EndpointAdminUpdatePlan(this);
-    adminUsers = EndpointAdminUsers(this);
-    adminVouchers = EndpointAdminVouchers(this);
-    appBuilds = EndpointAppBuilds(this);
-    appPublishing = EndpointAppPublishing(this);
-    auth = EndpointAuth(this);
-    authWithAuth = EndpointAuthWithAuth(this);
-    emailIdp = EndpointEmailIdp(this);
-    gitHubIdp = EndpointGitHubIdp(this);
-    googleIdp = EndpointGoogleIdp(this);
-    jwtRefresh = EndpointJwtRefresh(this);
-    billing = EndpointBilling(this);
-    bucket = EndpointBucket(this);
-    bucketObjects = EndpointBucketObjects(this);
-    capsules = EndpointCapsules(this);
-    compute = EndpointCompute(this);
-    customDomainName = EndpointCustomDomainName(this);
-    database = EndpointDatabase(this);
-    infraResources = EndpointInfraResources(this);
-    deploy = EndpointDeploy(this);
-    environmentVariables = EndpointEnvironmentVariables(this);
-    insights = EndpointInsights(this);
-    logs = EndpointLogs(this);
-    metrics = EndpointMetrics(this);
-    platform = EndpointPlatform(this);
-    plans = EndpointPlans(this);
-    projects = EndpointProjects(this);
-    roles = EndpointRoles(this);
-    secrets = EndpointSecrets(this);
-    status = EndpointStatus(this);
-    storeConnections = EndpointStoreConnections(this);
-    users = EndpointUsers(this);
-    modules = Modules(this);
-  }
+       );
 
-  late final EndpointAdminAppBuilds adminAppBuilds;
+  late final EndpointAdminAppBuilds adminAppBuilds = EndpointAdminAppBuilds(
+    this,
+  );
 
-  late final EndpointAdminBilling adminBilling;
+  late final EndpointAdminBilling adminBilling = EndpointAdminBilling(this);
 
-  late final EndpointAdminDatabaseScaling adminDatabaseScaling;
+  late final EndpointAdminDatabaseScaling adminDatabaseScaling =
+      EndpointAdminDatabaseScaling(this);
 
-  late final EndpointAdminGrants adminGrants;
+  late final EndpointAdminGrants adminGrants = EndpointAdminGrants(this);
 
-  late final EndpointAdminMigration adminMigration;
+  late final EndpointAdminMigration adminMigration = EndpointAdminMigration(
+    this,
+  );
 
-  late final EndpointAdminProcurement adminProcurement;
+  late final EndpointAdminProcurement adminProcurement =
+      EndpointAdminProcurement(this);
 
-  late final EndpointAdminProjects adminProjects;
+  late final EndpointAdminProjects adminProjects = EndpointAdminProjects(this);
 
-  late final EndpointAdminSecrets adminSecrets;
+  late final EndpointAdminSecrets adminSecrets = EndpointAdminSecrets(this);
 
-  late final EndpointAdminStorageIdentity adminStorageIdentity;
+  late final EndpointAdminStorageIdentity adminStorageIdentity =
+      EndpointAdminStorageIdentity(this);
 
-  late final EndpointAdminTest adminTest;
+  late final EndpointAdminTest adminTest = EndpointAdminTest(this);
 
-  late final EndpointAdminUpdatePlan adminUpdatePlan;
+  late final EndpointAdminUpdatePlan adminUpdatePlan = EndpointAdminUpdatePlan(
+    this,
+  );
 
-  late final EndpointAdminUsers adminUsers;
+  late final EndpointAdminUsers adminUsers = EndpointAdminUsers(this);
 
-  late final EndpointAdminVouchers adminVouchers;
+  late final EndpointAdminVouchers adminVouchers = EndpointAdminVouchers(this);
 
-  late final EndpointAppBuilds appBuilds;
+  late final EndpointAppBuilds appBuilds = EndpointAppBuilds(this);
 
-  late final EndpointAppPublishing appPublishing;
+  late final EndpointAppPublishing appPublishing = EndpointAppPublishing(this);
 
-  late final EndpointAuth auth;
+  late final EndpointAuth auth = EndpointAuth(this);
 
-  late final EndpointAuthWithAuth authWithAuth;
+  late final EndpointAuthWithAuth authWithAuth = EndpointAuthWithAuth(this);
 
-  late final EndpointEmailIdp emailIdp;
+  late final EndpointEmailIdp emailIdp = EndpointEmailIdp(this);
 
-  late final EndpointGitHubIdp gitHubIdp;
+  late final EndpointGitHubIdp gitHubIdp = EndpointGitHubIdp(this);
 
-  late final EndpointGoogleIdp googleIdp;
+  late final EndpointGoogleIdp googleIdp = EndpointGoogleIdp(this);
 
-  late final EndpointJwtRefresh jwtRefresh;
+  late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
-  late final EndpointBilling billing;
+  late final EndpointBilling billing = EndpointBilling(this);
 
-  late final EndpointBucket bucket;
+  late final EndpointBucket bucket = EndpointBucket(this);
 
-  late final EndpointBucketObjects bucketObjects;
+  late final EndpointBucketObjects bucketObjects = EndpointBucketObjects(this);
 
-  late final EndpointCapsules capsules;
+  late final EndpointCapsules capsules = EndpointCapsules(this);
 
-  late final EndpointCompute compute;
+  late final EndpointCompute compute = EndpointCompute(this);
 
-  late final EndpointCustomDomainName customDomainName;
+  late final EndpointCustomDomainName customDomainName =
+      EndpointCustomDomainName(this);
 
-  late final EndpointDatabase database;
+  late final EndpointDatabase database = EndpointDatabase(this);
 
-  late final EndpointInfraResources infraResources;
+  late final EndpointInfraResources infraResources = EndpointInfraResources(
+    this,
+  );
 
-  late final EndpointDeploy deploy;
+  late final EndpointDeploy deploy = EndpointDeploy(this);
 
-  late final EndpointEnvironmentVariables environmentVariables;
+  late final EndpointEnvironmentVariables environmentVariables =
+      EndpointEnvironmentVariables(this);
 
-  late final EndpointInsights insights;
+  late final EndpointInsights insights = EndpointInsights(this);
 
-  late final EndpointLogs logs;
+  late final EndpointLogs logs = EndpointLogs(this);
 
-  late final EndpointMetrics metrics;
+  late final EndpointMetrics metrics = EndpointMetrics(this);
 
-  late final EndpointPlatform platform;
+  late final EndpointPlatform platform = EndpointPlatform(this);
 
-  late final EndpointPlans plans;
+  late final EndpointPlans plans = EndpointPlans(this);
 
-  late final EndpointProjects projects;
+  late final EndpointProjects projects = EndpointProjects(this);
 
-  late final EndpointRoles roles;
+  late final EndpointRoles roles = EndpointRoles(this);
 
-  late final EndpointSecrets secrets;
+  late final EndpointSecrets secrets = EndpointSecrets(this);
 
-  late final EndpointStatus status;
+  late final EndpointStatus status = EndpointStatus(this);
 
-  late final EndpointStoreConnections storeConnections;
+  late final EndpointStoreConnections storeConnections =
+      EndpointStoreConnections(this);
 
-  late final EndpointUsers users;
+  late final EndpointUsers users = EndpointUsers(this);
 
-  late final Modules modules;
+  late final Modules modules = Modules(this);
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
