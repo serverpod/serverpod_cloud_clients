@@ -2729,6 +2729,8 @@ class EndpointPlans extends _isc.EndpointRef {
   /// [BillingCustomerType.private] is used when no customer billing type is set.
   ///
   /// If the plan is not available to procure, a [ProcurementDeniedException] is thrown.
+  /// Throws [BillingAccountBusyException] if the billing system is still
+  /// busy with another change to the owner's billing account.
   _ida.Future<_isc.UuidValue> procurePlan({
     String? planProductName,
     @Deprecated('Use planProductName instead') String? planName,
@@ -2742,6 +2744,8 @@ class EndpointPlans extends _isc.EndpointRef {
   /// - Throws [ProcurementCancellationException] if the cancellation fails,
   /// e.g. if the subscription still has active resources or is already cancelled.
   /// - Throws [NoSubscriptionException] if the user has no subscription.
+  /// - Throws [BillingAccountBusyException] if the billing system is still
+  /// busy with another change to the owner's billing account.
   _ida.Future<void> cancelPlan({required _isc.UuidValue subscriptionId}) =>
       caller.callServerEndpoint<void>('plans', 'cancelPlan', {
         'subscriptionId': subscriptionId,
@@ -2855,6 +2859,8 @@ class EndpointProjects extends _isc.EndpointRef {
   /// Throws [InvalidValueException] if the project name is invalid.
   /// Throws [DuplicateEntryException] if the project id already exists.
   /// Throws [NoSubscriptionException] if no subscription was provided and the user has no subscription.
+  /// Throws [BillingAccountBusyException] if the billing system is still busy
+  /// with another change to the owner's billing account.
   _ida.Future<_iavjecni.Project> createProject({
     required String cloudProjectId,
     _isc.UuidValue? underSubscriptionId,
@@ -2883,6 +2889,8 @@ class EndpointProjects extends _isc.EndpointRef {
   /// Throws [InvalidValueException] if the project id is invalid.
   /// Throws [DuplicateEntryException] if the project id already exists.
   /// Throws [ProcurementDeniedException] if a procurement fails.
+  /// Throws [BillingAccountBusyException] if the billing system is still busy
+  /// with another change to the owner's billing account.
   _ida.Future<_isc.UuidValue> createPlanProject({
     required String cloudProjectId,
     required _iag8nc5u.ProjectProfileUpdate profile,
@@ -2949,6 +2957,8 @@ class EndpointProjects extends _isc.EndpointRef {
   /// The project's subscription is terminated immediately if it has no more resource products.
   ///
   /// If the project does not exist or is archived, [NotFoundException] is thrown.
+  /// Throws [BillingAccountBusyException] if the billing system is still busy
+  /// with another change to the owner's billing account.
   _ida.Future<_iavjecni.Project> deleteProject({
     required String cloudProjectId,
   }) => caller.callServerEndpoint<_iavjecni.Project>(
