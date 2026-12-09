@@ -9,6 +9,7 @@ class AuthTokenInfoBuilder {
   Duration? expireAfterUnusedFor;
   DateTime? lastUsedAt;
   String? _name;
+  bool _current;
 
   AuthTokenInfoBuilder()
     : _tokenId = 'test-token-id',
@@ -18,7 +19,8 @@ class AuthTokenInfoBuilder {
       _expiresAt = null,
       expireAfterUnusedFor = null,
       lastUsedAt = null,
-      _name = null;
+      _name = null,
+      _current = false;
 
   AuthTokenInfoBuilder withTokenId(String tokenId) {
     _tokenId = tokenId;
@@ -86,6 +88,11 @@ class AuthTokenInfoBuilder {
     return this;
   }
 
+  AuthTokenInfoBuilder withCurrentSession() {
+    _current = true;
+    return this;
+  }
+
   AuthTokenInfo build() {
     return AuthTokenInfo(
       tokenId: _tokenId,
@@ -96,6 +103,7 @@ class AuthTokenInfoBuilder {
       expireAfterUnusedFor: expireAfterUnusedFor,
       lastUsedAt: lastUsedAt,
       name: _name,
+      current: _current,
     );
   }
 }
