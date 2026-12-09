@@ -21,6 +21,10 @@ enum SubscriptionCause implements _isc.SerializableModel {
   /// The subscription's trial ended at `trialEndingAt`.
   trialEnded,
 
+  /// The subscription started at `startedAt`: when its trial ended, or when
+  /// it was created if it has no trial.
+  started,
+
   /// The subscription's trial ended at `trialEndingAt` with the owner's
   /// billing setup complete.
   trialConverted,
@@ -61,6 +65,8 @@ enum SubscriptionCause implements _isc.SerializableModel {
         return SubscriptionCause.trialStarted;
       case 'trialEnded':
         return SubscriptionCause.trialEnded;
+      case 'started':
+        return SubscriptionCause.started;
       case 'trialConverted':
         return SubscriptionCause.trialConverted;
       case 'issueFailed':
