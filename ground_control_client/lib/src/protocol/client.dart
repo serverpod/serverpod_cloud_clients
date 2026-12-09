@@ -1184,6 +1184,15 @@ class EndpointAppPublishing extends _isc.EndpointRef {
     {'cloudCapsuleId': cloudCapsuleId},
   );
 
+  /// Whether App Store Connect has an app with the iOS bundle ID, among the
+  /// apps the linked App Store Connect key can see. False when no App Store
+  /// Connect key is linked or no bundle ID is set, and when App Store
+  /// Connect rejects the key or cannot be reached.
+  _ida.Future<bool> iosAppExists({required String cloudCapsuleId}) =>
+      caller.callServerEndpoint<bool>('appPublishing', 'iosAppExists', {
+        'cloudCapsuleId': cloudCapsuleId,
+      });
+
   /// Sets the package name Android builds are published as, replacing the
   /// one before.
   ///
