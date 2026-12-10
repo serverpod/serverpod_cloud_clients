@@ -2991,11 +2991,25 @@ class EndpointProjects extends _isc.EndpointRef {
   ///
   /// When [resources.databaseSize] is null, database sizing is not changed.
   ///
-  /// Returns immediately and updates the project profile in the background.
+  /// Checks the request before it returns, and refuses it with one of the
+  /// exceptions below. The provisioning then runs in the background, because
+  /// it can take longer than a request may. The background update checks the
+  /// request again, together with the product availability and the compute
+  /// and database limits of the new products, and logs a refusal there as an
+  /// error.
   ///
   /// Throws [UnauthorizedException] if the user is not the owner of the
   /// project's subscription.
   /// Throws [ProjectSuspendedException] if the project is suspended.
+  /// Throws [NotFoundException] if the requested plan is not found.
+  /// Throws [InvalidValueException] if the requested database values are
+  /// invalid.
+  /// Throws [PlanChangeDeniedException] if the plan change would strand a
+  /// feature that is currently in use (e.g. removing backup support while
+  /// backups exist).
+  /// Throws [ProcurementDeniedException] if the owner does not meet the
+  /// procurement preconditions for the new plan, such as billing details or a
+  /// payment method.
   _ida.Future<void> updateProjectProfile({
     required String cloudProjectId,
     required _iag8nc5u.ProjectProfileUpdate resources,
