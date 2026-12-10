@@ -237,7 +237,7 @@ class ProjectShowTextUi extends OutputWidget {
     final cause = switch (reason) {
       ProjectSuspensionReason.subscriptionEnded => 'subscription ended',
       ProjectSuspensionReason.paymentOverdue => 'payment overdue',
-      ProjectSuspensionReason.usageCapExceeded => 'usage cap exceeded',
+      ProjectSuspensionReason.usageSpendCapExceeded => 'usage cap exceeded',
       ProjectSuspensionReason.billingSetupIncomplete =>
         'billing setup incomplete',
       ProjectSuspensionReason.manual => 'by support',

@@ -8,7 +8,7 @@ String projectSuspendedHint(ProjectSuspendedException exception) {
   final reason = switch (exception.reason) {
     ProjectSuspensionReason.subscriptionEnded => 'The subscription has ended.',
     ProjectSuspensionReason.paymentOverdue => 'Payment is overdue.',
-    ProjectSuspensionReason.usageCapExceeded =>
+    ProjectSuspensionReason.usageSpendCapExceeded =>
       'The usage cap for the current billing period has been exceeded.',
     ProjectSuspensionReason.billingSetupIncomplete =>
       'The first invoice could not be issued because the billing details '

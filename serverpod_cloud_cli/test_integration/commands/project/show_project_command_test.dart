@@ -320,7 +320,7 @@ void main() {
             .withProject(
               ProjectBuilder()
                   .withCloudProjectId(projectId)
-                  .withSuspended(ProjectSuspensionReason.usageCapExceeded),
+                  .withSuspended(ProjectSuspensionReason.usageSpendCapExceeded),
             )
             .build(),
       );
@@ -365,7 +365,7 @@ void main() {
       test('then emits the status, reason and suspension time', () {
         final payload = jsonDecode(logger.rawCalls.single.content) as Map;
         expect(payload['status'], 'suspended');
-        expect(payload['suspensionReason'], 'usageCapExceeded');
+        expect(payload['suspensionReason'], 'usageSpendCapExceeded');
         final suspendedAt = payload['suspendedAt'] as String;
         expect(DateTime.tryParse(suspendedAt), isNotNull);
         expect(suspendedAt, endsWith('Z'));
