@@ -169,6 +169,9 @@ import 'domains/store_connections/models/store_credential_info.dart'
     as _i1a97vwb;
 import 'domains/store_connections/models/store_type.dart' as _i8gm9lx9;
 import 'domains/users/models/events/account_cause.dart' as _id23u3ft;
+import 'domains/users/models/events/auth_cause.dart' as _i5oxzvt4;
+import 'domains/users/models/events/auth_revocation_scope.dart' as _izu6vt31;
+import 'domains/users/models/events/auth_session_type.dart' as _ixgtavg7;
 import 'domains/users/models/user.dart' as _iz26r0wp;
 import 'domains/users/models/user_account_status.dart' as _iu2mqg52;
 import 'domains/users/models/user_label.dart' as _iptirt7i;
@@ -376,6 +379,9 @@ export 'domains/store_connections/models/store_credential.dart';
 export 'domains/store_connections/models/store_credential_info.dart';
 export 'domains/store_connections/models/store_type.dart';
 export 'domains/users/models/events/account_cause.dart';
+export 'domains/users/models/events/auth_cause.dart';
+export 'domains/users/models/events/auth_revocation_scope.dart';
+export 'domains/users/models/events/auth_session_type.dart';
 export 'domains/users/models/user.dart';
 export 'domains/users/models/user_account_status.dart';
 export 'domains/users/models/user_label.dart';
@@ -574,6 +580,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_inynab3f.StoreConnection>,
           _isc.getType<_i8gm9lx9.StoreType>,
           _isc.getType<_id23u3ft.AccountCause>,
+          _isc.getType<_i5oxzvt4.AuthCause>,
+          _isc.getType<_izu6vt31.AuthRevocationScope>,
+          _isc.getType<_ixgtavg7.AuthSessionType>,
           _isc.getType<_iz26r0wp.User>,
           _isc.getType<_iu2mqg52.UserAccountStatus>,
           _isc.getType<_iptirt7i.UserLabel>,
@@ -757,6 +766,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_inynab3f.StoreConnection?>,
           _isc.getType<_i8gm9lx9.StoreType?>,
           _isc.getType<_id23u3ft.AccountCause?>,
+          _isc.getType<_i5oxzvt4.AuthCause?>,
+          _isc.getType<_izu6vt31.AuthRevocationScope?>,
+          _isc.getType<_ixgtavg7.AuthSessionType?>,
           _isc.getType<_iz26r0wp.User?>,
           _isc.getType<_iu2mqg52.UserAccountStatus?>,
           _isc.getType<_iptirt7i.UserLabel?>,
@@ -1014,6 +1026,9 @@ class Protocol extends _isc.SerializationManager
           'StoreConnection',
           'StoreType',
           'AccountCause',
+          'AuthCause',
+          'AuthRevocationScope',
+          'AuthSessionType',
           'User',
           'UserAccountStatus',
           'UserLabel',
@@ -1425,6 +1440,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _id23u3ft.AccountCause) {
       return _id23u3ft.AccountCause.fromJson(data) as T;
+    }
+    if (t == _i5oxzvt4.AuthCause) {
+      return _i5oxzvt4.AuthCause.fromJson(data) as T;
+    }
+    if (t == _izu6vt31.AuthRevocationScope) {
+      return _izu6vt31.AuthRevocationScope.fromJson(data) as T;
+    }
+    if (t == _ixgtavg7.AuthSessionType) {
+      return _ixgtavg7.AuthSessionType.fromJson(data) as T;
     }
     if (t == _iz26r0wp.User) {
       return _iz26r0wp.User.fromJson(data) as T;
@@ -2113,6 +2137,19 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_id23u3ft.AccountCause?>()) {
       return (data != null ? _id23u3ft.AccountCause.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i5oxzvt4.AuthCause?>()) {
+      return (data != null ? _i5oxzvt4.AuthCause.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_izu6vt31.AuthRevocationScope?>()) {
+      return (data != null
+              ? _izu6vt31.AuthRevocationScope.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_ixgtavg7.AuthSessionType?>()) {
+      return (data != null ? _ixgtavg7.AuthSessionType.fromJson(data) : null)
+          as T;
     }
     if (t == _isc.getType<_iz26r0wp.User?>()) {
       return (data != null ? _iz26r0wp.User.fromJson(data) : null) as T;
@@ -3098,6 +3135,9 @@ class Protocol extends _isc.SerializationManager
       _inynab3f.StoreConnection => 'StoreConnection',
       _i8gm9lx9.StoreType => 'StoreType',
       _id23u3ft.AccountCause => 'AccountCause',
+      _i5oxzvt4.AuthCause => 'AuthCause',
+      _izu6vt31.AuthRevocationScope => 'AuthRevocationScope',
+      _ixgtavg7.AuthSessionType => 'AuthSessionType',
       _iz26r0wp.User => 'User',
       _iu2mqg52.UserAccountStatus => 'UserAccountStatus',
       _iptirt7i.UserLabel => 'UserLabel',
@@ -3416,6 +3456,12 @@ class Protocol extends _isc.SerializationManager
         return 'StoreType';
       case _id23u3ft.AccountCause():
         return 'AccountCause';
+      case _i5oxzvt4.AuthCause():
+        return 'AuthCause';
+      case _izu6vt31.AuthRevocationScope():
+        return 'AuthRevocationScope';
+      case _ixgtavg7.AuthSessionType():
+        return 'AuthSessionType';
       case _iz26r0wp.User():
         return 'User';
       case _iu2mqg52.UserAccountStatus():
@@ -3909,6 +3955,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'AccountCause') {
       return deserialize<_id23u3ft.AccountCause>(data['data']);
+    }
+    if (dataClassName == 'AuthCause') {
+      return deserialize<_i5oxzvt4.AuthCause>(data['data']);
+    }
+    if (dataClassName == 'AuthRevocationScope') {
+      return deserialize<_izu6vt31.AuthRevocationScope>(data['data']);
+    }
+    if (dataClassName == 'AuthSessionType') {
+      return deserialize<_ixgtavg7.AuthSessionType>(data['data']);
     }
     if (dataClassName == 'User') {
       return deserialize<_iz26r0wp.User>(data['data']);
