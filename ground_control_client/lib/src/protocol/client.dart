@@ -2609,16 +2609,22 @@ class EndpointLogs extends _isc.EndpointRef {
         'limit': limit,
       }, {});
 
-  /// Fetches the build log records for the specified deploy attempt.
+  /// Fetches the newest build log records for the specified deploy attempt,
+  /// in ascending time order. [limit] is the most stored records that the log
+  /// is made of, up to the capsule's limit of log records per request. When
+  /// [beforeTime] is set, fetches the newest records at or before it, so that
+  /// a client can page back through a long build log.
   ///
   /// The log contains the output of the build's own commands, the build
-  /// stages, and a failed stage. Set [raw] to true to get every stored record
-  /// instead.
+  /// stages, and a failed stage. When the build log has earlier records that
+  /// were left out, the log starts with a record that says so. Set [raw] to
+  /// true to get the stored records instead.
   _ida.Stream<_ig53v5t0.LogRecord> fetchBuildLog({
     @Deprecated('Use cloudCapsuleId instead') String? cloudProjectId,
     String? cloudCapsuleId,
     required _isc.UuidValue attemptId,
     int? limit,
+    DateTime? beforeTime,
     bool? raw,
   }) =>
       caller.callStreamingServerEndpoint<
@@ -2629,6 +2635,7 @@ class EndpointLogs extends _isc.EndpointRef {
         'cloudCapsuleId': cloudCapsuleId,
         'attemptId': attemptId,
         'limit': limit,
+        'beforeTime': beforeTime,
         'raw': raw,
       }, {});
 
