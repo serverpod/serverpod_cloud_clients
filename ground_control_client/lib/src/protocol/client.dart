@@ -275,6 +275,7 @@ class EndpointAdminGrants extends _isc.EndpointRef {
   /// allocation assigns to [cloudCapsuleId] to [amount].
   ///
   /// For binary grants, an allowance of 1 represents enabled, and 0 disabled.
+  /// An allowance of -1 is unlimited.
   ///
   /// The active allowance of the capsule's product allocation at the capsule
   /// scope is updated. Otherwise one is inserted. Allowances of other product
@@ -283,7 +284,7 @@ class EndpointAdminGrants extends _isc.EndpointRef {
   /// Throws [NotFoundException] when the capsule does not exist, or has no
   /// product allocation.
   /// Throws [InvalidValueException] when [grant] is not a capsule grant, or
-  /// when [amount] is negative.
+  /// when [amount] is less than -1.
   _ida.Future<void> setCapsuleGrant({
     required String cloudCapsuleId,
     required String grant,
