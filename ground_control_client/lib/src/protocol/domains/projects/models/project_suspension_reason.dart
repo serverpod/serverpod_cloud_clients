@@ -20,8 +20,8 @@ enum ProjectSuspensionReason implements _isc.SerializableModel {
   /// An invoice payment is overdue past the grace period.
   paymentOverdue,
 
-  /// The usage cap of the current billing period is exceeded.
-  usageCapExceeded,
+  /// The usage spend cap of the current billing period is exceeded.
+  usageSpendCapExceeded,
 
   /// The invoice could not be issued because the billing setup is
   /// incomplete. Usually occurs on the first invoice of a subscription that
@@ -37,8 +37,8 @@ enum ProjectSuspensionReason implements _isc.SerializableModel {
         return ProjectSuspensionReason.subscriptionEnded;
       case 'paymentOverdue':
         return ProjectSuspensionReason.paymentOverdue;
-      case 'usageCapExceeded':
-        return ProjectSuspensionReason.usageCapExceeded;
+      case 'usageSpendCapExceeded':
+        return ProjectSuspensionReason.usageSpendCapExceeded;
       case 'billingSetupIncomplete':
         return ProjectSuspensionReason.billingSetupIncomplete;
       case 'manual':

@@ -54,10 +54,10 @@ enum SubscriptionCause implements _isc.SerializableModel {
   /// The subscription ended in the billing system.
   ended,
 
-  /// The amount due of the subscription's billing period that ends at
-  /// `billingPeriodEndsAt` reached the subscription's usage cap.
-  /// `evaluatedAmount` is that amount and `amountThreshold` is the cap.
-  usageCapExceeded;
+  /// The usage of the subscription's billing period that ends at
+  /// `billingPeriodEndsAt` reached the subscription's usage spend cap.
+  /// `evaluatedAmount` is that usage and `amountThreshold` is the cap.
+  usageSpendCapExceeded;
 
   static SubscriptionCause fromJson(String name) {
     switch (name) {
@@ -79,8 +79,8 @@ enum SubscriptionCause implements _isc.SerializableModel {
         return SubscriptionCause.settled;
       case 'ended':
         return SubscriptionCause.ended;
-      case 'usageCapExceeded':
-        return SubscriptionCause.usageCapExceeded;
+      case 'usageSpendCapExceeded':
+        return SubscriptionCause.usageSpendCapExceeded;
       default:
         throw ArgumentError(
           'Value "$name" cannot be converted to "SubscriptionCause"',
