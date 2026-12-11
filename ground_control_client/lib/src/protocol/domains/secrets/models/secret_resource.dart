@@ -73,8 +73,12 @@ abstract class SecretResource
 
   _iufgioqt.SecretType secretType;
 
+  /// The version that holds the latest edits. It is pending for the next
+  /// deployment.
   String? latestVersionId;
 
+  /// The version of the most recent rollout request. It is set to the
+  /// latest version when a deployment is published.
   String? activeVersionId;
 
   DateTime? createdAt;
