@@ -271,12 +271,14 @@ class EndpointAdminGrants extends _isc.EndpointRef {
   @override
   String get name => 'adminGrants';
 
-  /// Sets the amount [cloudCapsuleId] is entitled to for grant [grant].
+  /// Sets the allowance for grant [grant] that the capsule's product
+  /// allocation assigns to [cloudCapsuleId] to [amount].
   ///
   /// For binary grants, an allowance of 1 represents enabled, and 0 disabled.
   ///
-  /// An active allowance scoped to the capsule is updated. Otherwise one is
-  /// inserted on the capsule's product allocation.
+  /// The active allowance of the capsule's product allocation at the capsule
+  /// scope is updated. Otherwise one is inserted. Allowances of other product
+  /// allocations are left unchanged.
   ///
   /// Throws [NotFoundException] when the capsule does not exist, or has no
   /// product allocation.
