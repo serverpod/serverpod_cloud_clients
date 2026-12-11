@@ -564,6 +564,7 @@ const _scenarios = [
   _Scenario('admin voucher archive', ['admin', 'voucher', 'archive', 'OLD']),
   _Scenario('admin redeploy', ['admin', 'redeploy', _projectId]),
   _Scenario('admin test-push', ['admin', 'test-push', 'test']),
+  _Scenario('admin backfill-analytics', ['admin', 'backfill-analytics']),
 ];
 
 Future<void> main(final List<String> args) async {

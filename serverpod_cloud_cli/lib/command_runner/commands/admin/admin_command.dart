@@ -1,5 +1,6 @@
 import 'package:serverpod_cloud_cli/command_runner/cloud_cli_command.dart';
 
+import 'analytics/admin_backfill_analytics_command.dart';
 import 'billing/admin_billing_command.dart';
 import 'database_scaling/admin_database_scaling_command.dart';
 import 'notification/admin_test_push_command.dart';
@@ -35,5 +36,6 @@ class CloudAdminCommand extends CloudCliCommand {
     addSubcommand(AdminVoucherCommand(logger: logger));
     addSubcommand(AdminReconcileDatabaseScalingCommand(logger: logger));
     addSubcommand(AdminTestPushCommand(logger: logger));
+    addSubcommand(AdminBackfillAnalyticsCommand(logger: logger));
   }
 }

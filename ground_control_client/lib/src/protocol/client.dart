@@ -328,6 +328,23 @@ class EndpointAdminMigration extends _isc.EndpointRef {
         'migrateCustomDomainAllowances',
         {},
       );
+
+  /// Sends the `gc.*` analytics events from before Ground Control reported
+  /// them live, for about 15 seconds. See [AnalyticsBackfillMigration].
+  ///
+  /// Call it again until `done` is 1. A call continues where the previous
+  /// one stopped. Returns the number of internal events it sent for each
+  /// source, `dropped`: the number of events the analytics system rejected
+  /// for good, `done`: 1 when all events are sent, otherwise 0, `busy`: 1
+  /// when it stopped because another call is running, otherwise 0, and
+  /// `waitSeconds`: how long to wait before the events can be sent, 0 when
+  /// they can be sent now.
+  _ida.Future<Map<String, int>> backfillAnalyticsEvents() =>
+      caller.callServerEndpoint<Map<String, int>>(
+        'adminMigration',
+        'backfillAnalyticsEvents',
+        {},
+      );
 }
 
 /// Endpoint for global administrator to handle procurement for users.
