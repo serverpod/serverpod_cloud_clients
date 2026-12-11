@@ -117,6 +117,36 @@ void main() {
       });
     });
 
+    group('when executing admin project set-grant with an amount of -1', () {
+      late Future commandResult;
+      setUp(() async {
+        stubSuccessfulSet();
+
+        commandResult = cli.run([
+          'admin',
+          'project',
+          'set-grant',
+          projectId,
+          'bucketStorageBytes',
+          '--amount',
+          '-1',
+          '--yes',
+        ]);
+      });
+
+      test('then setCapsuleGrant is called with an amount of -1', () async {
+        await commandResult;
+
+        verify(
+          () => client.adminGrants.setCapsuleGrant(
+            cloudCapsuleId: projectId,
+            grant: 'bucketStorageBytes',
+            amount: -1,
+          ),
+        ).called(1);
+      });
+    });
+
     group(
       'when executing admin project set-grant with --yes and --format json',
       () {

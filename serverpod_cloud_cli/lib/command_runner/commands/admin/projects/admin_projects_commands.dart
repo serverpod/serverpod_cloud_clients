@@ -502,10 +502,10 @@ enum AdminProjectSetGrantOption<V> implements OptionDefinition<V> {
     IntOption(
       argName: 'amount',
       helpText:
-          'The allowance amount. For binary grants, '
-          '1 enables the grant and 0 disables it.',
+          'The allowance amount. -1 is unlimited, and 0 allows none. '
+          'For binary grants, 1 enables the grant and 0 disables it.',
       mandatory: true,
-      min: 0,
+      min: -1,
     ),
   );
 
