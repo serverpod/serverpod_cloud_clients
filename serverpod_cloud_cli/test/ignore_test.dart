@@ -116,14 +116,10 @@ void main() {
     }
   });
 
-  ProcessResult runGit(List<String> args, {String? workingDirectory}) {
+  Future<ProcessResult> runGit(List<String> args, {String? workingDirectory}) {
     final executable = Platform.isWindows ? 'cmd' : 'git';
     final gitArgs = Platform.isWindows ? ['/c', 'git', ...args] : args;
-    return Process.runSync(
-      executable,
-      gitArgs,
-      workingDirectory: workingDirectory,
-    );
+    return Process.run(executable, gitArgs, workingDirectory: workingDirectory);
   }
 
   group('git', () {
@@ -132,7 +128,7 @@ void main() {
     setUpAll(() async {
       tmp = await Directory.systemTemp.createTemp('package-ignore-test-');
 
-      final ret = runGit(['init'], workingDirectory: tmp!.path);
+      final ret = await runGit(['init'], workingDirectory: tmp!.path);
       expect(
         ret.exitCode,
         equals(0),
@@ -149,7 +145,7 @@ void main() {
     });
 
     tearDown(() async {
-      runGit(['clean', '-f', '-d', '-x'], workingDirectory: tmp!.path);
+      await runGit(['clean', '-f', '-d', '-x'], workingDirectory: tmp!.path);
     });
 
     void testIgnorePath(
@@ -163,13 +159,14 @@ void main() {
       test(
         '${c.name}: git check-ignore "${_stripControlCharacters(path)}" is $result $casing',
         () async {
+          final config = await runGit([
+            'config',
+            '--local',
+            'core.ignoreCase',
+            ignoreCase.toString(),
+          ], workingDirectory: tmp!.path);
           expect(
-            runGit([
-              'config',
-              '--local',
-              'core.ignoreCase',
-              ignoreCase.toString(),
-            ], workingDirectory: tmp!.path).exitCode,
+            config.exitCode,
             anyOf(0, 1),
             reason: 'Running "git config --local core.ignoreCase ..." failed',
           );
@@ -186,7 +183,7 @@ void main() {
               '${c.patterns[directory]!.join('\n')}\n',
             );
           }
-          final process = runGit([
+          final process = await runGit([
             '-C',
             tmp!.path,
             'check-ignore',
