@@ -1136,4 +1136,27 @@ void _stubAdmin(final ClientMock client, {required final String projectId}) {
     (_) async => UuidValue.raw('00000000-0000-4000-8000-000000000000'),
   );
   when(() => client.adminTest.pushNotification(any())).thenAnswer((_) async {});
+  final backfillCalls = [
+    {
+      'owners': 1250,
+      'project-lifecycle': 40,
+      'dropped': 0,
+      'done': 0,
+      'busy': 0,
+      'waitSeconds': 0,
+    },
+    {
+      'owner': 12,
+      'subscription': 85,
+      'deploy': 14210,
+      'dropped': 1,
+      'done': 1,
+      'busy': 0,
+      'waitSeconds': 0,
+    },
+  ];
+  var backfillCall = 0;
+  when(() => client.adminMigration.backfillAnalyticsEvents()).thenAnswer(
+    (_) async => backfillCalls[backfillCall++ % backfillCalls.length],
+  );
 }
