@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.7.0] - 2026-12-14
+
+### Added
+
+- **Custom Dart entry point** - Publish and check Flutter apps from a custom entry file with `--target` on `scloud app publish` and `scloud app doctor`, or with `project.app.target` in `scloud.yaml`. Builds use `lib/main.dart` when no target is set.
+
+### Fixed
+
+- **Dart SDK version pinning on launch** - Running `scloud launch --dart-version` now applies the specified version only to the initial deployment instead of permanently pinning it in your `scloud.yaml`.
+
 ## [1.6.0] - 2026-12-07
 
 ### Added
