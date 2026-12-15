@@ -195,6 +195,49 @@ void main() {
   );
 
   group('Given command that requires login, user is not logged in '
+      'and a referrer', () {
+    setUp(() async {
+      final tokenSent = Completer();
+      unawaited(
+        CallbackHelper.completeAuthCallback(
+          logger: logger,
+          completer: tokenSent,
+          token: 'myTestToken',
+        ),
+      );
+      final cliOnDone = runner.run([
+        commandThatRequiresLogin.name,
+        '--no-browser',
+        '--referrer',
+        'appStudio',
+        '--config-dir',
+        testCacheFolderPath,
+      ]);
+      await tokenSent.future;
+      await cliOnDone;
+    });
+
+    tearDown(() async {
+      await ResourceManager.removeServerpodCloudAuthData(
+        localStoragePath: testCacheFolderPath,
+      );
+    });
+
+    test('when calling run then the sign-in link names the referrer', () {
+      expect(
+        logger.infoCalls,
+        contains(
+          isA<InfoCall>().having(
+            (call) => call.message,
+            'message',
+            contains('from=appStudio'),
+          ),
+        ),
+      );
+    });
+  });
+
+  group('Given command that requires login, user is not logged in '
       'and the user has a user auth id', () {
     final analyticsEvents = <({String event, String? userAuthId})>[];
     late CloudCliCommandRunner analyticsRunner;

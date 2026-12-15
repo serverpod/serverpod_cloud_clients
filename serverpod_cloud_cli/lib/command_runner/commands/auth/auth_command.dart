@@ -115,6 +115,7 @@ class CloudLoginCommand extends CloudCliCommand<LoginCommandOption> {
       timeLimit: timeLimit,
       persistent: persistent,
       signInPath: signInPath,
+      referrer: context.globalConfiguration.referrer,
     );
     runner.sendSignedInAnalyticsEvent(context);
   }

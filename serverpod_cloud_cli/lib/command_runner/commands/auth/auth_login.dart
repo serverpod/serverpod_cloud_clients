@@ -22,6 +22,9 @@ abstract class AuthLoginCommands {
   /// When [selectProject] is true, the console also lets the user select or
   /// create a project after logging in.
   ///
+  /// A [referrer] is passed to the console, which records it as the app that
+  /// sent the user to sign up or sign in.
+  ///
   /// Returns the id of the project selected in the console, or `null` if no
   /// project was selected.
   ///
@@ -36,6 +39,7 @@ abstract class AuthLoginCommands {
     required bool persistent,
     required String signInPath,
     bool selectProject = false,
+    String? referrer,
   }) async {
     final localStoragePath = scloudDir.path;
 
@@ -55,6 +59,7 @@ abstract class AuthLoginCommands {
       queryParameters: {
         if (selectProject) 'select-project': 'true',
         'callback': callbackUrl.toString(),
+        ConsoleRoutes.referrerQueryParameter: ?referrer,
       },
     );
     logger.info(

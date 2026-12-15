@@ -803,6 +803,16 @@ enum GlobalOption<V> implements OptionDefinition<V> {
       hide: true,
       defaultsTo: ConsoleRoutes.login,
     ),
+  ),
+  referrer(
+    StringOption(
+      argName: 'referrer',
+      envName: 'SERVERPOD_CLOUD_REFERRER',
+      helpText:
+          'The app that runs the CLI, such as appStudio. The console records '
+          'it as the referrer of a sign-up or sign-in.',
+      hide: true,
+    ),
   );
 
   const GlobalOption(this.option);
@@ -852,6 +862,9 @@ extension GlobalConfigurationOptions on Configuration<GlobalOption> {
   String get consoleServer => value(GlobalOption.consoleServer);
 
   String get signInPath => value(GlobalOption.signInPath);
+
+  /// The app that runs the CLI, as the console names it, when set.
+  String? get referrer => optionalValue(GlobalOption.referrer);
 
   bool get skipConfirmation => value(GlobalOption.skipConfirmation);
 
