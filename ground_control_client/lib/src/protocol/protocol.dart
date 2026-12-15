@@ -99,6 +99,7 @@ import 'domains/capsules/models/capsule.dart' as _ibqxrsez;
 import 'domains/capsules/models/capsule_resource_config.dart' as _ilh5zv14;
 import 'domains/capsules/models/compute_info.dart' as _i2jsgnwd;
 import 'domains/capsules/models/compute_size_option.dart' as _isncq5hp;
+import 'domains/capsules/models/pending_config_changes.dart' as _itt1bys3;
 import 'domains/custom_domains/models/custom_domain_name.dart' as _iheq245y;
 import 'domains/custom_domains/models/dns_record_type.dart' as _ib41h1pi;
 import 'domains/custom_domains/models/domain_name_status.dart' as _ire28wq9;
@@ -312,6 +313,7 @@ export 'domains/capsules/models/capsule.dart';
 export 'domains/capsules/models/capsule_resource_config.dart';
 export 'domains/capsules/models/compute_info.dart';
 export 'domains/capsules/models/compute_size_option.dart';
+export 'domains/capsules/models/pending_config_changes.dart';
 export 'domains/custom_domains/models/custom_domain_name.dart';
 export 'domains/custom_domains/models/dns_record_type.dart';
 export 'domains/custom_domains/models/domain_name_status.dart';
@@ -511,6 +513,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ilh5zv14.CapsuleResource>,
           _isc.getType<_i2jsgnwd.ComputeInfo>,
           _isc.getType<_isncq5hp.ComputeSizeOption>,
+          _isc.getType<_itt1bys3.PendingConfigChanges>,
           _isc.getType<_iheq245y.CustomDomainName>,
           _isc.getType<_ib41h1pi.DnsRecordType>,
           _isc.getType<_ire28wq9.DomainNameStatus>,
@@ -697,6 +700,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ilh5zv14.CapsuleResource?>,
           _isc.getType<_i2jsgnwd.ComputeInfo?>,
           _isc.getType<_isncq5hp.ComputeSizeOption?>,
+          _isc.getType<_itt1bys3.PendingConfigChanges?>,
           _isc.getType<_iheq245y.CustomDomainName?>,
           _isc.getType<_ib41h1pi.DnsRecordType?>,
           _isc.getType<_ire28wq9.DomainNameStatus?>,
@@ -957,6 +961,7 @@ class Protocol extends _isc.SerializationManager
           'CapsuleResource',
           'ComputeInfo',
           'ComputeSizeOption',
+          'PendingConfigChanges',
           'CustomDomainName',
           'DnsRecordType',
           'DomainNameStatus',
@@ -1232,6 +1237,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isncq5hp.ComputeSizeOption) {
       return _isncq5hp.ComputeSizeOption.fromJson(data) as T;
+    }
+    if (t == _itt1bys3.PendingConfigChanges) {
+      return _itt1bys3.PendingConfigChanges.fromJson(data) as T;
     }
     if (t == _iheq245y.CustomDomainName) {
       return _iheq245y.CustomDomainName.fromJson(data) as T;
@@ -1832,6 +1840,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_isncq5hp.ComputeSizeOption?>()) {
       return (data != null ? _isncq5hp.ComputeSizeOption.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_itt1bys3.PendingConfigChanges?>()) {
+      return (data != null
+              ? _itt1bys3.PendingConfigChanges.fromJson(data)
+              : null)
           as T;
     }
     if (t == _isc.getType<_iheq245y.CustomDomainName?>()) {
@@ -3063,6 +3077,7 @@ class Protocol extends _isc.SerializationManager
       _ilh5zv14.CapsuleResource => 'CapsuleResource',
       _i2jsgnwd.ComputeInfo => 'ComputeInfo',
       _isncq5hp.ComputeSizeOption => 'ComputeSizeOption',
+      _itt1bys3.PendingConfigChanges => 'PendingConfigChanges',
       _iheq245y.CustomDomainName => 'CustomDomainName',
       _ib41h1pi.DnsRecordType => 'DnsRecordType',
       _ire28wq9.DomainNameStatus => 'DomainNameStatus',
@@ -3318,6 +3333,8 @@ class Protocol extends _isc.SerializationManager
         return 'ComputeInfo';
       case _isncq5hp.ComputeSizeOption():
         return 'ComputeSizeOption';
+      case _itt1bys3.PendingConfigChanges():
+        return 'PendingConfigChanges';
       case _iheq245y.CustomDomainName():
         return 'CustomDomainName';
       case _ib41h1pi.DnsRecordType():
@@ -3744,6 +3761,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'ComputeSizeOption') {
       return deserialize<_isncq5hp.ComputeSizeOption>(data['data']);
+    }
+    if (dataClassName == 'PendingConfigChanges') {
+      return deserialize<_itt1bys3.PendingConfigChanges>(data['data']);
     }
     if (dataClassName == 'CustomDomainName') {
       return deserialize<_iheq245y.CustomDomainName>(data['data']);
