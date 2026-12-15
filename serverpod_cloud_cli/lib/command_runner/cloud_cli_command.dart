@@ -225,6 +225,7 @@ See the full documentation at: $commandDocBaseUrl${_topCommand.name}
       persistent: true,
       signInPath: globalConfiguration.signInPath,
       selectProject: selectProject,
+      referrer: globalConfiguration.referrer,
     );
     runner.sendSignedInAnalyticsEvent(context);
     return selectedProjectId;

@@ -68,7 +68,8 @@ abstract final class CallbackHelper {
             throw StateError('Expected callback URL in log message.');
           }
 
-          final callbackUrl = Uri.parse(Uri.decodeFull(splitMessage[1]));
+          final encodedUrl = splitMessage[1].split('&').first;
+          final callbackUrl = Uri.parse(Uri.decodeQueryComponent(encodedUrl));
           final urlToCall = responseParameters.isEmpty
               ? callbackUrl
               : callbackUrl.replace(queryParameters: responseParameters);

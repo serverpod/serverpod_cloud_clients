@@ -160,6 +160,22 @@ void main() {
         await expectLater(cliOnDone, completes);
       });
 
+      test('then the sign-in link names no referrer', () async {
+        await tokenSent.future;
+        await cliOnDone;
+
+        expect(
+          logger.infoCalls,
+          everyElement(
+            isA<InfoCall>().having(
+              (call) => call.message,
+              'message',
+              isNot(contains('from=')),
+            ),
+          ),
+        );
+      });
+
       test('then the cloud data with token is stored.', () async {
         await tokenSent.future;
 
@@ -171,6 +187,43 @@ void main() {
               logger: logger,
             );
         expect(storedCloudData?.token, testToken);
+      });
+    });
+
+    group('when logging in through cli with a referrer', () {
+      late Future cliOnDone;
+      setUp(() async {
+        cliOnDone = cli.run([
+          'auth',
+          'login',
+          '--no-browser',
+          '--referrer',
+          'appStudio',
+          '--config-dir',
+          testCacheFolderPath,
+        ]);
+      });
+
+      tearDown(() async {
+        await ResourceManager.removeServerpodCloudAuthData(
+          localStoragePath: testCacheFolderPath,
+        );
+      });
+
+      test('then the sign-in link names the referrer', () async {
+        await tokenSent.future;
+        await cliOnDone;
+
+        expect(
+          logger.infoCalls,
+          contains(
+            isA<InfoCall>().having(
+              (call) => call.message,
+              'message',
+              contains('from=appStudio'),
+            ),
+          ),
+        );
       });
     });
 

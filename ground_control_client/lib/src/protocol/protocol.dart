@@ -169,6 +169,8 @@ import 'domains/store_connections/models/store_credential.dart' as _ipat6207;
 import 'domains/store_connections/models/store_credential_info.dart'
     as _i1a97vwb;
 import 'domains/store_connections/models/store_type.dart' as _i8gm9lx9;
+import 'domains/users/models/auth_referrer.dart' as _iw0d3v4e;
+import 'domains/users/models/auth_source.dart' as _i10ygl5a;
 import 'domains/users/models/events/account_cause.dart' as _id23u3ft;
 import 'domains/users/models/events/auth_cause.dart' as _i5oxzvt4;
 import 'domains/users/models/events/auth_revocation_scope.dart' as _izu6vt31;
@@ -380,6 +382,8 @@ export 'domains/store_connections/models/store_connection.dart';
 export 'domains/store_connections/models/store_credential.dart';
 export 'domains/store_connections/models/store_credential_info.dart';
 export 'domains/store_connections/models/store_type.dart';
+export 'domains/users/models/auth_referrer.dart';
+export 'domains/users/models/auth_source.dart';
 export 'domains/users/models/events/account_cause.dart';
 export 'domains/users/models/events/auth_cause.dart';
 export 'domains/users/models/events/auth_revocation_scope.dart';
@@ -582,6 +586,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i1a97vwb.GooglePlayCredentialInfo>,
           _isc.getType<_inynab3f.StoreConnection>,
           _isc.getType<_i8gm9lx9.StoreType>,
+          _isc.getType<_iw0d3v4e.AuthReferrer>,
+          _isc.getType<_i10ygl5a.AuthSource>,
           _isc.getType<_id23u3ft.AccountCause>,
           _isc.getType<_i5oxzvt4.AuthCause>,
           _isc.getType<_izu6vt31.AuthRevocationScope>,
@@ -769,6 +775,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i1a97vwb.GooglePlayCredentialInfo?>,
           _isc.getType<_inynab3f.StoreConnection?>,
           _isc.getType<_i8gm9lx9.StoreType?>,
+          _isc.getType<_iw0d3v4e.AuthReferrer?>,
+          _isc.getType<_i10ygl5a.AuthSource?>,
           _isc.getType<_id23u3ft.AccountCause?>,
           _isc.getType<_i5oxzvt4.AuthCause?>,
           _isc.getType<_izu6vt31.AuthRevocationScope?>,
@@ -1030,6 +1038,8 @@ class Protocol extends _isc.SerializationManager
           'GooglePlayCredentialInfo',
           'StoreConnection',
           'StoreType',
+          'AuthReferrer',
+          'AuthSource',
           'AccountCause',
           'AuthCause',
           'AuthRevocationScope',
@@ -1445,6 +1455,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _i8gm9lx9.StoreType) {
       return _i8gm9lx9.StoreType.fromJson(data) as T;
+    }
+    if (t == _iw0d3v4e.AuthReferrer) {
+      return _iw0d3v4e.AuthReferrer.fromJson(data) as T;
+    }
+    if (t == _i10ygl5a.AuthSource) {
+      return _i10ygl5a.AuthSource.fromJson(data) as T;
     }
     if (t == _id23u3ft.AccountCause) {
       return _id23u3ft.AccountCause.fromJson(data) as T;
@@ -2148,6 +2164,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_i8gm9lx9.StoreType?>()) {
       return (data != null ? _i8gm9lx9.StoreType.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iw0d3v4e.AuthReferrer?>()) {
+      return (data != null ? _iw0d3v4e.AuthReferrer.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i10ygl5a.AuthSource?>()) {
+      return (data != null ? _i10ygl5a.AuthSource.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_id23u3ft.AccountCause?>()) {
       return (data != null ? _id23u3ft.AccountCause.fromJson(data) : null) as T;
@@ -3149,6 +3171,8 @@ class Protocol extends _isc.SerializationManager
       _i1a97vwb.GooglePlayCredentialInfo => 'GooglePlayCredentialInfo',
       _inynab3f.StoreConnection => 'StoreConnection',
       _i8gm9lx9.StoreType => 'StoreType',
+      _iw0d3v4e.AuthReferrer => 'AuthReferrer',
+      _i10ygl5a.AuthSource => 'AuthSource',
       _id23u3ft.AccountCause => 'AccountCause',
       _i5oxzvt4.AuthCause => 'AuthCause',
       _izu6vt31.AuthRevocationScope => 'AuthRevocationScope',
@@ -3471,6 +3495,10 @@ class Protocol extends _isc.SerializationManager
         return 'StoreConnection';
       case _i8gm9lx9.StoreType():
         return 'StoreType';
+      case _iw0d3v4e.AuthReferrer():
+        return 'AuthReferrer';
+      case _i10ygl5a.AuthSource():
+        return 'AuthSource';
       case _id23u3ft.AccountCause():
         return 'AccountCause';
       case _i5oxzvt4.AuthCause():
@@ -3972,6 +4000,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'StoreType') {
       return deserialize<_i8gm9lx9.StoreType>(data['data']);
+    }
+    if (dataClassName == 'AuthReferrer') {
+      return deserialize<_iw0d3v4e.AuthReferrer>(data['data']);
+    }
+    if (dataClassName == 'AuthSource') {
+      return deserialize<_i10ygl5a.AuthSource>(data['data']);
     }
     if (dataClassName == 'AccountCause') {
       return deserialize<_id23u3ft.AccountCause>(data['data']);

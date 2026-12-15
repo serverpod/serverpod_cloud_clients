@@ -1,4 +1,4 @@
-import '../protocol/protocol.dart' show AppPlatform;
+import '../protocol/protocol.dart' show AppPlatform, AuthReferrer;
 
 /// Official route paths to entry pages in the console.
 /// Used for example by `scloud` to open the intended page in the console
@@ -6,6 +6,10 @@ import '../protocol/protocol.dart' show AppPlatform;
 abstract final class ConsoleRoutes {
   static const String login = '/cli/signin';
   static const String createProject = '/project/create';
+
+  /// The query parameter of a console page that names the [AuthReferrer]
+  /// of the user, the app or site that sent the user to the console.
+  static const String referrerQueryParameter = 'from';
 
   /// The plan and settings page of the project with [projectId].
   static String projectPlanAndSettings(String projectId) =>
