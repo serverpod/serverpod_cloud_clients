@@ -387,7 +387,7 @@ class EndpointAdminProcurement extends _isc.EndpointRef {
   /// Fetches a user's procured products.
   /// Returns a list of `(String, String)` with the product ID and its type.
   ///
-  /// Throws a [NotFoundException] if the user is not found.
+  /// Throws a [NotFoundException] if the user or a procured product is not found.
   /// Throws a [InvalidValueException] if the user has no owner (not fully registered).
   _ida.Future<List<(String, String)>> listProcuredProducts({
     required String userEmail,
@@ -2870,6 +2870,7 @@ class EndpointPlans extends _isc.EndpointRef {
       });
 
   /// Fetches the names of the subscription plans owned by the user.
+  /// Throws [NotFoundException] if a procured plan is missing from the catalog.
   _ida.Future<List<String>> listProcuredPlanNames() => caller
       .callServerEndpoint<List<String>>('plans', 'listProcuredPlanNames', {});
 
