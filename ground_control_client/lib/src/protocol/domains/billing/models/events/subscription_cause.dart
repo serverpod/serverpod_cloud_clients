@@ -56,7 +56,8 @@ enum SubscriptionCause implements _isc.SerializableModel {
 
   /// The usage of the subscription's billing period that ends at
   /// `billingPeriodEndsAt` reached the subscription's usage spend cap.
-  /// `evaluatedAmount` is that usage and `amountThreshold` is the cap.
+  /// `evaluatedAmount` is that usage and `amountThreshold` is the usage
+  /// spend alert threshold that it reached.
   usageSpendCapExceeded;
 
   static SubscriptionCause fromJson(String name) {

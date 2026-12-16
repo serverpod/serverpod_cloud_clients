@@ -81,6 +81,7 @@ import 'domains/billing/models/owner.dart' as _i7df4v4i;
 import 'domains/billing/models/payment_method.dart' as _ikeafg5a;
 import 'domains/billing/models/payment_method_card.dart' as _i4cauyzh;
 import 'domains/billing/models/payment_setup_intent.dart' as _iq0xsybs;
+import 'domains/billing/models/usage_spend_cap.dart' as _ifggdq24;
 import 'domains/billing/models/vat_validation_status.dart' as _ikswfkzs;
 import 'domains/billing/models/voucher_status.dart' as _i676zbak;
 import 'domains/buckets/models/bucket_access_revocation_reason.dart'
@@ -226,6 +227,8 @@ import 'features/auth/models/accepted_terms_dto.dart' as _i8z78m78;
 import 'features/auth/models/auth_token_info.dart' as _ic6o6jk9;
 import 'features/auth/models/required_terms.dart' as _il367b51;
 import 'features/auth/models/terms.dart' as _i5k61oox;
+import 'features/billing/exceptions/usage_spend_cap_denied_exception.dart'
+    as _i8767p8s;
 import 'features/billing/exceptions/voucher_redemption_denied_exception.dart'
     as _ibykmik2;
 import 'features/billing/exceptions/voucher_redemption_denied_reason.dart'
@@ -279,6 +282,8 @@ import 'shared/exceptions/models/procurement_denied_reason.dart' as _iibx2ckv;
 import 'shared/exceptions/models/project_suspended_exception.dart' as _iz0vc58a;
 import 'shared/exceptions/models/unauthenticated_exception.dart' as _i8itwzl1;
 import 'shared/exceptions/models/unauthorized_exception.dart' as _is3nd795;
+import 'shared/exceptions/models/usage_spend_cap_denied_reason.dart'
+    as _i0pso5ji;
 import 'shared/models/http_response_class.dart' as _is21hzeq;
 import 'shared/models/serverpod_region.dart' as _i3qziuyp;
 import 'shared/pubsub/registry/pubsub_entry.dart' as _i1i04ivn;
@@ -299,6 +304,7 @@ export 'domains/billing/models/owner.dart';
 export 'domains/billing/models/payment_method.dart';
 export 'domains/billing/models/payment_method_card.dart';
 export 'domains/billing/models/payment_setup_intent.dart';
+export 'domains/billing/models/usage_spend_cap.dart';
 export 'domains/billing/models/vat_validation_status.dart';
 export 'domains/billing/models/voucher_status.dart';
 export 'domains/buckets/models/bucket_access_revocation_reason.dart';
@@ -430,6 +436,7 @@ export 'features/auth/models/accepted_terms_dto.dart';
 export 'features/auth/models/auth_token_info.dart';
 export 'features/auth/models/required_terms.dart';
 export 'features/auth/models/terms.dart';
+export 'features/billing/exceptions/usage_spend_cap_denied_exception.dart';
 export 'features/billing/exceptions/voucher_redemption_denied_exception.dart';
 export 'features/billing/exceptions/voucher_redemption_denied_reason.dart';
 export 'features/billing/models/redeemed_voucher.dart';
@@ -466,6 +473,7 @@ export 'shared/exceptions/models/procurement_denied_reason.dart';
 export 'shared/exceptions/models/project_suspended_exception.dart';
 export 'shared/exceptions/models/unauthenticated_exception.dart';
 export 'shared/exceptions/models/unauthorized_exception.dart';
+export 'shared/exceptions/models/usage_spend_cap_denied_reason.dart';
 export 'shared/models/http_response_class.dart';
 export 'shared/models/serverpod_region.dart';
 export 'shared/pubsub/registry/pubsub_entry.dart';
@@ -501,6 +509,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ikeafg5a.PaymentMethod>,
           _isc.getType<_i4cauyzh.PaymentMethodCard>,
           _isc.getType<_iq0xsybs.PaymentSetupIntent>,
+          _isc.getType<_ifggdq24.UsageSpendCap>,
           _isc.getType<_ikswfkzs.VatValidationStatus>,
           _isc.getType<_i676zbak.VoucherStatus>,
           _isc.getType<_i2gsen8i.BucketAccessRevocationReason>,
@@ -634,6 +643,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ic6o6jk9.AuthTokenInfo>,
           _isc.getType<_il367b51.RequiredTerms>,
           _isc.getType<_i5k61oox.Terms>,
+          _isc.getType<_i8767p8s.UsageSpendCapDeniedException>,
           _isc.getType<_ibykmik2.VoucherRedemptionDeniedException>,
           _isc.getType<_ixkkqqw3.VoucherRedemptionDeniedReason>,
           _isc.getType<_icy9c8g7.RedeemedVoucher>,
@@ -670,6 +680,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iz0vc58a.ProjectSuspendedException>,
           _isc.getType<_i8itwzl1.UnauthenticatedException>,
           _isc.getType<_is3nd795.UnauthorizedException>,
+          _isc.getType<_i0pso5ji.UsageSpendCapDeniedReason>,
           _isc.getType<_is21hzeq.HttpResponseClass>,
           _isc.getType<_i3qziuyp.ServerpodRegion>,
           _isc.getType<_i1i04ivn.PubsubEntry>,
@@ -690,6 +701,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ikeafg5a.PaymentMethod?>,
           _isc.getType<_i4cauyzh.PaymentMethodCard?>,
           _isc.getType<_iq0xsybs.PaymentSetupIntent?>,
+          _isc.getType<_ifggdq24.UsageSpendCap?>,
           _isc.getType<_ikswfkzs.VatValidationStatus?>,
           _isc.getType<_i676zbak.VoucherStatus?>,
           _isc.getType<_i2gsen8i.BucketAccessRevocationReason?>,
@@ -823,6 +835,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ic6o6jk9.AuthTokenInfo?>,
           _isc.getType<_il367b51.RequiredTerms?>,
           _isc.getType<_i5k61oox.Terms?>,
+          _isc.getType<_i8767p8s.UsageSpendCapDeniedException?>,
           _isc.getType<_ibykmik2.VoucherRedemptionDeniedException?>,
           _isc.getType<_ixkkqqw3.VoucherRedemptionDeniedReason?>,
           _isc.getType<_icy9c8g7.RedeemedVoucher?>,
@@ -859,6 +872,7 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iz0vc58a.ProjectSuspendedException?>,
           _isc.getType<_i8itwzl1.UnauthenticatedException?>,
           _isc.getType<_is3nd795.UnauthorizedException?>,
+          _isc.getType<_i0pso5ji.UsageSpendCapDeniedReason?>,
           _isc.getType<_is21hzeq.HttpResponseClass?>,
           _isc.getType<_i3qziuyp.ServerpodRegion?>,
           _isc.getType<_i1i04ivn.PubsubEntry?>,
@@ -953,6 +967,7 @@ class Protocol extends _isc.SerializationManager
           'PaymentMethod',
           'PaymentMethodCard',
           'PaymentSetupIntent',
+          'UsageSpendCap',
           'VatValidationStatus',
           'VoucherStatus',
           'BucketAccessRevocationReason',
@@ -1086,6 +1101,7 @@ class Protocol extends _isc.SerializationManager
           'AuthTokenInfo',
           'RequiredTerms',
           'Terms',
+          'UsageSpendCapDeniedException',
           'VoucherRedemptionDeniedException',
           'VoucherRedemptionDeniedReason',
           'RedeemedVoucher',
@@ -1122,6 +1138,7 @@ class Protocol extends _isc.SerializationManager
           'ProjectSuspendedException',
           'UnauthenticatedException',
           'UnauthorizedException',
+          'UsageSpendCapDeniedReason',
           'HttpResponseClass',
           'ServerpodRegion',
           'PubsubEntry',
@@ -1199,6 +1216,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iq0xsybs.PaymentSetupIntent) {
       return _iq0xsybs.PaymentSetupIntent.fromJson(data) as T;
+    }
+    if (t == _ifggdq24.UsageSpendCap) {
+      return _ifggdq24.UsageSpendCap.fromJson(data) as T;
     }
     if (t == _ikswfkzs.VatValidationStatus) {
       return _ikswfkzs.VatValidationStatus.fromJson(data) as T;
@@ -1601,6 +1621,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _i5k61oox.Terms) {
       return _i5k61oox.Terms.fromJson(data) as T;
     }
+    if (t == _i8767p8s.UsageSpendCapDeniedException) {
+      return _i8767p8s.UsageSpendCapDeniedException.fromJson(data) as T;
+    }
     if (t == _ibykmik2.VoucherRedemptionDeniedException) {
       return _ibykmik2.VoucherRedemptionDeniedException.fromJson(data) as T;
     }
@@ -1711,6 +1734,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _is3nd795.UnauthorizedException) {
       return _is3nd795.UnauthorizedException.fromJson(data) as T;
     }
+    if (t == _i0pso5ji.UsageSpendCapDeniedReason) {
+      return _i0pso5ji.UsageSpendCapDeniedReason.fromJson(data) as T;
+    }
     if (t == _is21hzeq.HttpResponseClass) {
       return _is21hzeq.HttpResponseClass.fromJson(data) as T;
     }
@@ -1786,6 +1812,10 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_iq0xsybs.PaymentSetupIntent?>()) {
       return (data != null ? _iq0xsybs.PaymentSetupIntent.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ifggdq24.UsageSpendCap?>()) {
+      return (data != null ? _ifggdq24.UsageSpendCap.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_ikswfkzs.VatValidationStatus?>()) {
@@ -2380,6 +2410,12 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_i5k61oox.Terms?>()) {
       return (data != null ? _i5k61oox.Terms.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_i8767p8s.UsageSpendCapDeniedException?>()) {
+      return (data != null
+              ? _i8767p8s.UsageSpendCapDeniedException.fromJson(data)
+              : null)
+          as T;
+    }
     if (t == _isc.getType<_ibykmik2.VoucherRedemptionDeniedException?>()) {
       return (data != null
               ? _ibykmik2.VoucherRedemptionDeniedException.fromJson(data)
@@ -2582,6 +2618,12 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_is3nd795.UnauthorizedException?>()) {
       return (data != null
               ? _is3nd795.UnauthorizedException.fromJson(data)
+              : null)
+          as T;
+    }
+    if (t == _isc.getType<_i0pso5ji.UsageSpendCapDeniedReason?>()) {
+      return (data != null
+              ? _i0pso5ji.UsageSpendCapDeniedReason.fromJson(data)
               : null)
           as T;
     }
@@ -3083,6 +3125,7 @@ class Protocol extends _isc.SerializationManager
       _ikeafg5a.PaymentMethod => 'PaymentMethod',
       _i4cauyzh.PaymentMethodCard => 'PaymentMethodCard',
       _iq0xsybs.PaymentSetupIntent => 'PaymentSetupIntent',
+      _ifggdq24.UsageSpendCap => 'UsageSpendCap',
       _ikswfkzs.VatValidationStatus => 'VatValidationStatus',
       _i676zbak.VoucherStatus => 'VoucherStatus',
       _i2gsen8i.BucketAccessRevocationReason => 'BucketAccessRevocationReason',
@@ -3224,6 +3267,7 @@ class Protocol extends _isc.SerializationManager
       _ic6o6jk9.AuthTokenInfo => 'AuthTokenInfo',
       _il367b51.RequiredTerms => 'RequiredTerms',
       _i5k61oox.Terms => 'Terms',
+      _i8767p8s.UsageSpendCapDeniedException => 'UsageSpendCapDeniedException',
       _ibykmik2.VoucherRedemptionDeniedException =>
         'VoucherRedemptionDeniedException',
       _ixkkqqw3.VoucherRedemptionDeniedReason =>
@@ -3271,6 +3315,7 @@ class Protocol extends _isc.SerializationManager
       _iz0vc58a.ProjectSuspendedException => 'ProjectSuspendedException',
       _i8itwzl1.UnauthenticatedException => 'UnauthenticatedException',
       _is3nd795.UnauthorizedException => 'UnauthorizedException',
+      _i0pso5ji.UsageSpendCapDeniedReason => 'UsageSpendCapDeniedReason',
       _is21hzeq.HttpResponseClass => 'HttpResponseClass',
       _i3qziuyp.ServerpodRegion => 'ServerpodRegion',
       _i1i04ivn.PubsubEntry => 'PubsubEntry',
@@ -3325,6 +3370,8 @@ class Protocol extends _isc.SerializationManager
         return 'PaymentMethodCard';
       case _iq0xsybs.PaymentSetupIntent():
         return 'PaymentSetupIntent';
+      case _ifggdq24.UsageSpendCap():
+        return 'UsageSpendCap';
       case _ikswfkzs.VatValidationStatus():
         return 'VatValidationStatus';
       case _i676zbak.VoucherStatus():
@@ -3591,6 +3638,8 @@ class Protocol extends _isc.SerializationManager
         return 'RequiredTerms';
       case _i5k61oox.Terms():
         return 'Terms';
+      case _i8767p8s.UsageSpendCapDeniedException():
+        return 'UsageSpendCapDeniedException';
       case _ibykmik2.VoucherRedemptionDeniedException():
         return 'VoucherRedemptionDeniedException';
       case _ixkkqqw3.VoucherRedemptionDeniedReason():
@@ -3663,6 +3712,8 @@ class Protocol extends _isc.SerializationManager
         return 'UnauthenticatedException';
       case _is3nd795.UnauthorizedException():
         return 'UnauthorizedException';
+      case _i0pso5ji.UsageSpendCapDeniedReason():
+        return 'UsageSpendCapDeniedReason';
       case _is21hzeq.HttpResponseClass():
         return 'HttpResponseClass';
       case _i3qziuyp.ServerpodRegion():
@@ -3741,6 +3792,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'PaymentSetupIntent') {
       return deserialize<_iq0xsybs.PaymentSetupIntent>(data['data']);
+    }
+    if (dataClassName == 'UsageSpendCap') {
+      return deserialize<_ifggdq24.UsageSpendCap>(data['data']);
     }
     if (dataClassName == 'VatValidationStatus') {
       return deserialize<_ikswfkzs.VatValidationStatus>(data['data']);
@@ -4153,6 +4207,9 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'Terms') {
       return deserialize<_i5k61oox.Terms>(data['data']);
     }
+    if (dataClassName == 'UsageSpendCapDeniedException') {
+      return deserialize<_i8767p8s.UsageSpendCapDeniedException>(data['data']);
+    }
     if (dataClassName == 'VoucherRedemptionDeniedException') {
       return deserialize<_ibykmik2.VoucherRedemptionDeniedException>(
         data['data'],
@@ -4280,6 +4337,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'UnauthorizedException') {
       return deserialize<_is3nd795.UnauthorizedException>(data['data']);
+    }
+    if (dataClassName == 'UsageSpendCapDeniedReason') {
+      return deserialize<_i0pso5ji.UsageSpendCapDeniedReason>(data['data']);
     }
     if (dataClassName == 'HttpResponseClass') {
       return deserialize<_is21hzeq.HttpResponseClass>(data['data']);
