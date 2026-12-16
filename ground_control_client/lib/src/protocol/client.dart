@@ -26,6 +26,8 @@ import 'package:ground_control_client/src/protocol/domains/billing/models/paymen
     as _itisjjd4;
 import 'package:ground_control_client/src/protocol/domains/billing/models/payment_setup_intent.dart'
     as _ia3irqvx;
+import 'package:ground_control_client/src/protocol/domains/billing/models/usage_spend_cap.dart'
+    as _ia68snnn;
 import 'package:ground_control_client/src/protocol/domains/buckets/models/bucket_file_listing.dart'
     as _ikaw0g5r;
 import 'package:ground_control_client/src/protocol/domains/buckets/models/bucket_resource.dart'
@@ -1955,6 +1957,66 @@ class EndpointBilling extends _isc.EndpointRef {
     'billing',
     'redeemVoucher',
     {'code': code},
+  );
+
+  /// Reads the usage spend cap of subscription [subscriptionId], or of the
+  /// subscription of project [cloudProjectId], with the usage spend of the
+  /// current billing period and the lowest cap that can be set. The cap is
+  /// the most the subscription is billed for one billing period, plan fee
+  /// included.
+  ///
+  /// Exactly one of [subscriptionId] and [cloudProjectId] must be given. A
+  /// subscription is read by its owner, a project by a user with access to
+  /// it.
+  ///
+  /// Throws [InvalidValueException] when not exactly one of [subscriptionId]
+  /// and [cloudProjectId] is given.
+  /// Throws [UsageSpendCapDeniedException] when the plan of the subscription
+  /// has no usage spend cap.
+  /// Throws [NotFoundException] when the subscription or project is not
+  /// found, or the subscription is not registered in the billing system.
+  _ida.Future<_ia68snnn.UsageSpendCap> readUsageSpendCap({
+    _isc.UuidValue? subscriptionId,
+    String? cloudProjectId,
+  }) => caller.callServerEndpoint<_ia68snnn.UsageSpendCap>(
+    'billing',
+    'readUsageSpendCap',
+    {'subscriptionId': subscriptionId, 'cloudProjectId': cloudProjectId},
+  );
+
+  /// Sets the usage spend cap of subscription [subscriptionId], or of the
+  /// subscription of project [cloudProjectId], to [capCents] US cents. When
+  /// the usage of a billing period reaches the cap, the projects of the
+  /// subscription are suspended until the period ends.
+  ///
+  /// Projects of the subscription that are suspended for the usage spend cap
+  /// are reactivated.
+  ///
+  /// Exactly one of [subscriptionId] and [cloudProjectId] must be given. A
+  /// subscription is changed by its owner, a project by a user with access
+  /// to it.
+  ///
+  /// Throws [InvalidValueException] when not exactly one of [subscriptionId]
+  /// and [cloudProjectId] is given.
+  /// Throws [UsageSpendCapDeniedException] when the plan of the subscription
+  /// has no usage spend cap, or when [capCents] is below the lowest cap that
+  /// can be set.
+  /// Throws [ConcurrentSubscriptionUpdateException] when another change to
+  /// the subscription is in progress.
+  /// Throws [NotFoundException] when the subscription or project is not
+  /// found, or the subscription is not registered in the billing system.
+  _ida.Future<_ia68snnn.UsageSpendCap> setUsageSpendCap({
+    _isc.UuidValue? subscriptionId,
+    String? cloudProjectId,
+    required int capCents,
+  }) => caller.callServerEndpoint<_ia68snnn.UsageSpendCap>(
+    'billing',
+    'setUsageSpendCap',
+    {
+      'subscriptionId': subscriptionId,
+      'cloudProjectId': cloudProjectId,
+      'capCents': capCents,
+    },
   );
 }
 
