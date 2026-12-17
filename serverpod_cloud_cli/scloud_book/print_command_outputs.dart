@@ -540,6 +540,12 @@ const _scenarios = [
     '--invoice-id',
     'inv_1',
   ]),
+  _Scenario('admin billing set-usage-spend-caps --dry-run', [
+    'admin',
+    'billing',
+    'set-usage-spend-caps',
+    '--dry-run',
+  ]),
   _Scenario('admin voucher create', [
     'admin',
     'voucher',

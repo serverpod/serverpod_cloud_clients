@@ -33,3 +33,30 @@ class RecordPaymentFailedTextUi extends OutputWidget {
     );
   }
 }
+
+/// Lists the outcome of setting the default usage spend cap on each
+/// subscription.
+///
+/// Temporary: remove when the backfill has run in every environment
+/// (CLD-2239).
+class SetUsageSpendCapsTextUi extends OutputWidget {
+  const SetUsageSpendCapsTextUi();
+
+  @override
+  OutputWidget build(final OutputContext context) {
+    final rows = context.get<List<Map<String, Object?>>>();
+    if (rows.isEmpty) {
+      return const InfoTextWidget('No active subscriptions.');
+    }
+    return FormattedTableWidget(
+      formatter: TextTableOutputFormatter<Map<String, Object?>>(
+        columns: [
+          TableColumnFormatter.forKey('Subscription', key: 'subscriptionId'),
+          TableColumnFormatter.forKey('Outcome', key: 'outcome'),
+          TableColumnFormatter.forKey('Reason', key: 'reason'),
+        ],
+        utc: false,
+      ),
+    );
+  }
+}

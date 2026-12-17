@@ -15,6 +15,7 @@ class AdminBillingCommand extends CloudCliCommand {
   AdminBillingCommand({required super.logger}) {
     addSubcommand(AdminReissueInvoiceCommand(logger: logger));
     addSubcommand(AdminRecordPaymentFailedCommand(logger: logger));
+    addSubcommand(AdminSetUsageSpendCapsCommand(logger: logger));
   }
 }
 
@@ -106,6 +107,74 @@ class AdminRecordPaymentFailedCommand
         invoiceId: invoiceId,
       ),
       textOutputUi: const RecordPaymentFailedTextUi(),
+    );
+  }
+}
+
+/// The options of [AdminSetUsageSpendCapsCommand].
+///
+/// Temporary: remove when the backfill has run in every environment
+/// (CLD-2239).
+enum AdminSetUsageSpendCapsOption<V> implements OptionDefinition<V> {
+  dryRun(
+    FlagOption(
+      argName: 'dry-run',
+      helpText: 'List what would be set without setting it.',
+      defaultsTo: false,
+      negatable: false,
+    ),
+  );
+
+  const AdminSetUsageSpendCapsOption(this.option);
+
+  @override
+  final ConfigOptionBase<V> option;
+}
+
+/// Sets the default usage spend cap on every active Starter subscription that
+/// has none.
+///
+/// Temporary: remove when the backfill has run in every environment
+/// (CLD-2239).
+class AdminSetUsageSpendCapsCommand
+    extends CloudCliCommand<AdminSetUsageSpendCapsOption> {
+  @override
+  final name = 'set-usage-spend-caps';
+
+  @override
+  final description =
+      'Set the default usage spend cap of 5.00 on every active Starter '
+      'subscription that has none.';
+
+  AdminSetUsageSpendCapsCommand({required super.logger})
+    : super(options: AdminSetUsageSpendCapsOption.values);
+
+  @override
+  Future<void> runWithOutput(
+    final CommandContext<AdminSetUsageSpendCapsOption, void> context,
+    final CommandOutput output,
+  ) async {
+    final dryRun = context.config.value(AdminSetUsageSpendCapsOption.dryRun);
+
+    if (!dryRun) {
+      await confirmToContinue(
+        context,
+        output,
+        message:
+            'Are you sure you want to set a usage spend cap of 5.00 on every '
+            'active Starter subscription that has none? The projects of a '
+            'subscription with a usage of 5.00 or more are then suspended.',
+        defaultValue: false,
+      );
+    }
+
+    await renderCommand(
+      output,
+      operation: () => BillingAdminOperations.setMissingUsageSpendCaps(
+        context.cloudApiClient,
+        dryRun: dryRun,
+      ),
+      textOutputUi: const SetUsageSpendCapsTextUi(),
     );
   }
 }
