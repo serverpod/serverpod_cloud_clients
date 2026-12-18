@@ -36,6 +36,7 @@ export 'generated_android_keystore_builder.dart';
 export 'log_record_builder.dart';
 export 'metric_sample_builder.dart';
 export 'payments_status_builder.dart';
+export 'pending_config_changes_builder.dart';
 export 'role_builder.dart';
 export 'project_builder.dart';
 export 'plan_info_builder.dart';
