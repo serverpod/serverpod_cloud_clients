@@ -8,6 +8,7 @@ import 'plan/admin_plan_command.dart';
 import 'product/admin_product_commands.dart';
 import 'projects/admin_projects_commands.dart';
 import 'redeploy/admin_redeploy_command.dart';
+import 'subscription_ends/admin_record_subscription_ends_command.dart';
 import 'users/admin_users_commands.dart';
 import 'voucher/admin_voucher_command.dart';
 
@@ -37,5 +38,6 @@ class CloudAdminCommand extends CloudCliCommand {
     addSubcommand(AdminReconcileDatabaseScalingCommand(logger: logger));
     addSubcommand(AdminTestPushCommand(logger: logger));
     addSubcommand(AdminBackfillAnalyticsCommand(logger: logger));
+    addSubcommand(AdminRecordSubscriptionEndsCommand(logger: logger));
   }
 }

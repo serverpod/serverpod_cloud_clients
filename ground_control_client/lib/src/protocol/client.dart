@@ -349,6 +349,26 @@ class EndpointAdminMigration extends _isc.EndpointRef {
         'backfillAnalyticsEvents',
         {},
       );
+
+  /// Records when each subscription that has already ended did so in the
+  /// billing system, and publishes the ends that were never published, for
+  /// about 15 seconds. See [SubscriptionEndsMigration].
+  ///
+  /// Returns the number of ends it `recorded`, how many of those it
+  /// `published`, the number that `failed`, the number `remaining` that it did
+  /// not get to, and `lastAllocationId`: the last subscription allocation it
+  /// tried, left out when it tried none.
+  ///
+  /// While `remaining` is above 0, call it again with [afterAllocationId] set
+  /// to `lastAllocationId` to continue from there. A call without
+  /// [afterAllocationId] starts over, and tries the failed ones again.
+  _ida.Future<Map<String, int>> recordSubscriptionEnds({
+    int? afterAllocationId,
+  }) => caller.callServerEndpoint<Map<String, int>>(
+    'adminMigration',
+    'recordSubscriptionEnds',
+    {'afterAllocationId': afterAllocationId},
+  );
 }
 
 /// Endpoint for global administrator to handle procurement for users.
