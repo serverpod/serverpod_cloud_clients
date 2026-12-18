@@ -203,7 +203,10 @@ Examples
       return;
     }
 
-    final projectDirectory = runner.verifiedProjectDirectory(context);
+    final projectDirectory = runner.verifiedProjectDirectory(
+      context,
+      projectId: projectId,
+    );
     logger.debug('Project directory is: ${projectDirectory.path}');
     final configFilePath =
         context.globalConfiguration.projectConfigFile?.path ??

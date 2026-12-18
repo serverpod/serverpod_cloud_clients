@@ -2443,5 +2443,502 @@ project:
         });
       },
     );
+
+    group('and a proj_a server directory with an scloud.yaml '
+        'and a proj_b server directory without one', () {
+      late String projBDir;
+      late String projBServerDir;
+
+      setUp(() async {
+        when(
+          () => client.projects.listProjectsInfo(
+            includeLatestDeployAttemptTime: any(
+              named: 'includeLatestDeployAttemptTime',
+            ),
+          ),
+        ).thenAnswer((_) async => []);
+        clearInteractions(client.deploy);
+
+        await d.dir('proj_a', [
+          ProjectFactory.serverpodServerDir(
+            withDirectoryName: 'proj_a_server',
+            contents: [
+              d.file('scloud.yaml', '''
+project:
+  projectId: "$projectId"
+'''),
+            ],
+          ),
+        ]).create();
+        await d.dir('proj_b', [
+          ProjectFactory.serverpodServerDir(withDirectoryName: 'proj_b_server'),
+        ]).create();
+        projBDir = p.join(d.sandbox, 'proj_b');
+        projBServerDir = p.join(projBDir, 'proj_b_server');
+      });
+
+      group('when executing launch in proj_a', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(p.join(d.sandbox, 'proj_a'));
+
+          commandResult = cli.run(['launch']);
+        });
+
+        test('then no confirmation prompts are logged', () async {
+          await commandResult.catchError((_) {});
+
+          expect(logger.confirmCalls, isEmpty);
+        });
+
+        test('then the project is zipped and uploaded', () async {
+          await commandResult;
+
+          expect(
+            logger.progressCalls.map((call) => call.message),
+            containsAllInOrder(['Zipping project', 'Uploading project...']),
+          );
+          expect(mockFileUploader.uploadedData, isNotEmpty);
+        });
+      });
+
+      group('when executing launch in proj_b and declining confirmation', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(projBDir);
+          logger.answerNextConfirmsWith([false]);
+
+          commandResult = cli.run(['launch']);
+        });
+
+        test('then throws ErrorExitException', () async {
+          await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+        });
+
+        test('then logs the new project confirmation message', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.confirmCalls,
+            contains(
+              equalsConfirmCall(
+                message:
+                    'Open the browser and create a new Serverpod Cloud project?',
+                defaultValue: true,
+              ),
+            ),
+          );
+        });
+
+        test('then does not upload any project', () async {
+          await commandResult.catchError((_) {});
+
+          expect(mockFileUploader.uploadedData, isEmpty);
+        });
+      });
+
+      group('when executing launch in the proj_b server directory '
+          'and declining confirmation', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(projBServerDir);
+          logger.answerNextConfirmsWith([false]);
+
+          commandResult = cli.run(['launch']);
+        });
+
+        test('then logs the new project confirmation message', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.confirmCalls,
+            contains(
+              equalsConfirmCall(
+                message:
+                    'Open the browser and create a new Serverpod Cloud project?',
+                defaultValue: true,
+              ),
+            ),
+          );
+        });
+
+        test('then does not upload any project', () async {
+          await commandResult.catchError((_) {});
+
+          expect(mockFileUploader.uploadedData, isEmpty);
+        });
+      });
+
+      group('when executing launch with --project-dir set to the proj_b '
+          'server directory and declining confirmation', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(d.sandbox);
+          logger.answerNextConfirmsWith([false]);
+
+          commandResult = cli.run(['launch', '--project-dir', projBServerDir]);
+        });
+
+        test('then logs the new project confirmation message', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.confirmCalls,
+            contains(
+              equalsConfirmCall(
+                message:
+                    'Open the browser and create a new Serverpod Cloud project?',
+                defaultValue: true,
+              ),
+            ),
+          );
+        });
+
+        test('then does not upload any project', () async {
+          await commandResult.catchError((_) {});
+
+          expect(mockFileUploader.uploadedData, isEmpty);
+        });
+      });
+
+      group('when executing launch with --project-dir set to the proj_b '
+          'server directory and --project, and declining confirmation', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(d.sandbox);
+          logger.answerNextConfirmsWith([false]);
+
+          commandResult = cli.run([
+            'launch',
+            '--project-dir',
+            projBServerDir,
+            '--project',
+            'proj-b-id',
+          ]);
+        });
+
+        test('then logs the new project confirmation message', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.confirmCalls,
+            contains(
+              equalsConfirmCall(
+                message:
+                    'Open the browser and create a new Serverpod Cloud project?',
+                defaultValue: true,
+              ),
+            ),
+          );
+        });
+      });
+
+      group('when executing launch in the directory that contains both', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(d.sandbox);
+
+          commandResult = cli.run(['launch']);
+        });
+
+        test('then no confirmation prompts are logged', () async {
+          await commandResult.catchError((_) {});
+
+          expect(logger.confirmCalls, isEmpty);
+        });
+
+        test('then the proj_a project is uploaded', () async {
+          await commandResult;
+
+          expect(mockFileUploader.uploadedData, isNotEmpty);
+          verify(
+            () => client.deploy.createUploadDescription(
+              projectId,
+              serverpodVersion: any(named: 'serverpodVersion'),
+              dartVersion: any(named: 'dartVersion'),
+              commitHash: any(named: 'commitHash'),
+              commitMessage: any(named: 'commitMessage'),
+              branch: any(named: 'branch'),
+              resumable: any(named: 'resumable'),
+              archiveSize: any(named: 'archiveSize'),
+            ),
+          ).called(1);
+        });
+      });
+
+      group('when executing launch in the directory that contains both '
+          'with --project set to the scloud.yaml project ID', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(d.sandbox);
+
+          commandResult = cli.run(['launch', '--project', projectId]);
+        });
+
+        test('then no confirmation prompts are logged', () async {
+          await commandResult.catchError((_) {});
+
+          expect(logger.confirmCalls, isEmpty);
+        });
+
+        test('then the proj_a project is uploaded', () async {
+          await commandResult;
+
+          expect(mockFileUploader.uploadedData, isNotEmpty);
+          verify(
+            () => client.deploy.createUploadDescription(
+              projectId,
+              serverpodVersion: any(named: 'serverpodVersion'),
+              dartVersion: any(named: 'dartVersion'),
+              commitHash: any(named: 'commitHash'),
+              commitMessage: any(named: 'commitMessage'),
+              branch: any(named: 'branch'),
+              resumable: any(named: 'resumable'),
+              archiveSize: any(named: 'archiveSize'),
+            ),
+          ).called(1);
+        });
+      });
+
+      group('when executing launch in the directory that contains both '
+          'with --project set to another project ID', () {
+        late Future commandResult;
+        setUp(() async {
+          pushCurrentDirectory(d.sandbox);
+          logger.answerNextConfirmsWith([true]);
+
+          commandResult = cli.run(['launch', '--project', 'proj-b-id']);
+        });
+
+        test('then logs no confirmation prompts', () async {
+          await commandResult.catchError((_) {});
+
+          expect(logger.confirmCalls, isEmpty);
+        });
+
+        test('then throws ErrorExitException', () async {
+          await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+        });
+
+        test('then logs that the server directory is ambiguous', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.errorCalls.map((call) => call.message),
+            contains(contains('Ambiguous search, multiple candidates found')),
+          );
+        });
+
+        test(
+          'then logs that the project ID differs from the scloud.yaml one',
+          () async {
+            await commandResult.catchError((_) {});
+
+            expect(
+              logger.errorCalls.map((call) => call.message),
+              contains(contains('"proj-b-id" differs from the one in')),
+            );
+          },
+        );
+
+        test('then does not upload any project', () async {
+          await commandResult.catchError((_) {});
+
+          expect(mockFileUploader.uploadedData, isEmpty);
+        });
+      });
+
+      group('when executing launch in a directory beside both', () {
+        late Future commandResult;
+        setUp(() async {
+          await d.dir('docs').create();
+          pushCurrentDirectory(p.join(d.sandbox, 'docs'));
+
+          commandResult = cli.run(['launch']);
+        });
+
+        test('then no confirmation prompts are logged', () async {
+          await commandResult.catchError((_) {});
+
+          expect(logger.confirmCalls, isEmpty);
+        });
+
+        test('then the proj_a project is uploaded', () async {
+          await commandResult;
+
+          expect(mockFileUploader.uploadedData, isNotEmpty);
+          verify(
+            () => client.deploy.createUploadDescription(
+              projectId,
+              serverpodVersion: any(named: 'serverpodVersion'),
+              dartVersion: any(named: 'dartVersion'),
+              commitHash: any(named: 'commitHash'),
+              commitMessage: any(named: 'commitMessage'),
+              branch: any(named: 'branch'),
+              resumable: any(named: 'resumable'),
+              archiveSize: any(named: 'archiveSize'),
+            ),
+          ).called(1);
+        });
+      });
+
+      group('when executing launch in a directory beside both '
+          'with --project set to another project ID', () {
+        late Future commandResult;
+        setUp(() async {
+          await d.dir('docs').create();
+          pushCurrentDirectory(p.join(d.sandbox, 'docs'));
+          logger.answerNextConfirmsWith([true]);
+
+          commandResult = cli.run(['launch', '--project', 'proj-b-id']);
+        });
+
+        test('then logs no confirmation prompts', () async {
+          await commandResult.catchError((_) {});
+
+          expect(logger.confirmCalls, isEmpty);
+        });
+
+        test('then throws ErrorExitException', () async {
+          await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+        });
+
+        test('then logs that the server directory is ambiguous', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.errorCalls.map((call) => call.message),
+            contains(contains('Ambiguous search, multiple candidates found')),
+          );
+        });
+
+        test('then does not upload any project', () async {
+          await commandResult.catchError((_) {});
+
+          expect(mockFileUploader.uploadedData, isEmpty);
+        });
+      });
+
+      group('and proj_b also has an scloud.yaml '
+          'when executing launch in the directory that contains both', () {
+        late Future commandResult;
+        setUp(() async {
+          await d
+              .file('scloud.yaml', '''
+project:
+  projectId: "proj-b-id"
+''')
+              .create(projBServerDir);
+          pushCurrentDirectory(d.sandbox);
+
+          commandResult = cli.run(['launch']);
+        });
+
+        test('then throws ErrorExitException', () async {
+          await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+        });
+
+        test('then logs that the server directory is ambiguous', () async {
+          await commandResult.catchError((_) {});
+
+          expect(
+            logger.errorCalls.map((call) => call.message),
+            contains(contains('Ambiguous search, multiple candidates found')),
+          );
+        });
+
+        test('then does not upload any project', () async {
+          await commandResult.catchError((_) {});
+
+          expect(mockFileUploader.uploadedData, isEmpty);
+        });
+      });
+
+      group('and a proj_c directory with an scloud.yaml '
+          'and no Serverpod server', () {
+        setUp(() async {
+          await d.dir('proj_c', [
+            d.file('scloud.yaml', '''
+project:
+  projectId: "$projectId"
+'''),
+          ]).create();
+        });
+
+        group('when executing launch in proj_c', () {
+          late Future commandResult;
+          setUp(() async {
+            pushCurrentDirectory(p.join(d.sandbox, 'proj_c'));
+
+            commandResult = cli.run(['launch']);
+          });
+
+          test('then throws ErrorExitException', () async {
+            await expectLater(
+              commandResult,
+              throwsA(isA<ErrorExitException>()),
+            );
+          });
+
+          test(
+            'then logs that proj_c is not a Serverpod server directory',
+            () async {
+              await commandResult.catchError((_) {});
+
+              expect(
+                logger.errorCalls.map((call) => call.message),
+                contains(
+                  allOf(
+                    contains('proj_c'),
+                    contains('is not a Serverpod server directory'),
+                  ),
+                ),
+              );
+            },
+          );
+
+          test('then does not upload any project', () async {
+            await commandResult.catchError((_) {});
+
+            expect(mockFileUploader.uploadedData, isEmpty);
+          });
+        });
+      });
+    });
+
+    group('and two server directories without an scloud.yaml '
+        'when executing launch in the directory that contains both', () {
+      late Future commandResult;
+      setUp(() async {
+        await ProjectFactory.serverpodServerDir(
+          withDirectoryName: 'server_a',
+        ).create();
+        await ProjectFactory.serverpodServerDir(
+          withDirectoryName: 'server_b',
+        ).create();
+        pushCurrentDirectory(d.sandbox);
+
+        commandResult = cli.run(['launch']);
+      });
+
+      test('then throws ErrorExitException', () async {
+        await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+      });
+
+      test('then logs that the server directory is ambiguous', () async {
+        await commandResult.catchError((_) {});
+
+        expect(
+          logger.errorCalls.map((call) => call.message),
+          contains(contains('Ambiguous search, multiple candidates found')),
+        );
+      });
+
+      test('then does not upload any project', () async {
+        await commandResult.catchError((_) {});
+
+        expect(mockFileUploader.uploadedData, isEmpty);
+      });
+    });
   });
 }
