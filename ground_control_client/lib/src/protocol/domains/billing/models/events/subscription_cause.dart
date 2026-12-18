@@ -51,7 +51,7 @@ enum SubscriptionCause implements _isc.SerializableModel {
   /// the payment is the subscription's first.
   settled,
 
-  /// The subscription ended in the billing system.
+  /// The subscription ended in the billing system at `endedAt`.
   ended,
 
   /// The usage of the subscription's billing period that ends at
