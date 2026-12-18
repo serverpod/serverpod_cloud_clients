@@ -716,6 +716,57 @@ environment:
       },
     );
 
+    group('and a proj_a server directory with an scloud.yaml '
+        'and a proj_b server directory without one '
+        'when running deploy command in the directory that contains both '
+        'with another project ID', () {
+      late Future cliCommandFuture;
+
+      setUp(() async {
+        await d.dir('proj_a', [
+          ProjectFactory.serverpodServerDir(
+            withDirectoryName: 'proj_a_server',
+            contents: [
+              d.file('scloud.yaml', '''
+project:
+  projectId: "proj-a-id"
+'''),
+            ],
+          ),
+        ]).create();
+        await d.dir('proj_b', [
+          ProjectFactory.serverpodServerDir(withDirectoryName: 'proj_b_server'),
+        ]).create();
+        pushCurrentDirectory(d.sandbox);
+
+        cliCommandFuture = cli.run([
+          'deploy',
+          '--project',
+          'proj-b-id',
+          '--skip-dart-pub-get',
+        ]);
+      });
+
+      test('then ExitErrorException is thrown.', () async {
+        await expectLater(cliCommandFuture, throwsA(isA<ErrorExitException>()));
+      });
+
+      test('then logs that the server directory is ambiguous', () async {
+        await cliCommandFuture.catchError((_) {});
+
+        expect(
+          logger.errorCalls.map((call) => call.message),
+          contains(contains('Ambiguous search, multiple candidates found')),
+        );
+      });
+
+      test('then does not upload any project', () async {
+        await cliCommandFuture.catchError((_) {});
+
+        expect(mockFileUploader.uploadedData, isEmpty);
+      });
+    });
+
     group('and current directory is a Serverpod server directory '
         'with outdated sdk dependency '
         'when running deploy command', () {

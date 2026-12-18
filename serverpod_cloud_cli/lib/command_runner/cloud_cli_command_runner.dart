@@ -482,29 +482,52 @@ class CloudCliCommandRunner extends BetterCommandRunner<GlobalOption, void> {
   }
 
   /// Selects and verifies the project directory that is either specified by the
-  /// global configuration of [context], or files found near the current directory.
+  /// global configuration of [context], or found near the current directory.
   ///
   /// Verifies that the directory is a valid Serverpod server directory
   /// using [isServerpodServerDirectory] and gives feedback to the user.
   ///
+  /// [projectId] is the ID of the project the command acts on, if known.
+  /// A found directory that was chosen among several server directories
+  /// because only it has a project config file is rejected when [projectId]
+  /// differs from the project ID in that file, since the user may then mean
+  /// one of the other directories.
+  ///
   /// Throws [ExitException] if no valid project directory could be determined.
   Directory verifiedProjectDirectory<O extends OptionDefinition>(
-    CommandContext<O, void> context,
-  ) {
-    final selectedProjectDir = selectProjectDirectory(context);
-    if (selectedProjectDir == null) {
-      logger.error(
-        'No valid Serverpod server directory located.',
-        hint:
-            "Move to the project's server directory or use the `--project-dir` option and try again.",
-      );
+    CommandContext<O, void> context, {
+    String? projectId,
+  }) {
+    const hint =
+        "Move to the project's server directory or use the `--project-dir` option and try again.";
+
+    final selection = _selectProjectDirectory(context);
+    if (selection == null) {
+      logger.error('No valid Serverpod server directory located.', hint: hint);
       throw ErrorExitException('No project directory selected.');
     }
 
-    final projectDirectory = Directory(selectedProjectDir);
+    final resolvedAmbiguity = selection.resolvedAmbiguity;
+    if (resolvedAmbiguity != null && projectId != null) {
+      final configFilePath = _projectConfigFileIn(selection.path);
+      final configProjectId = configFilePath == null
+          ? null
+          : ScloudConfigIO.readFromFile(configFilePath)?.projectId;
+      if (configProjectId != projectId) {
+        logger.error(
+          '${resolvedAmbiguity.message}\n'
+          'The project ID "$projectId" differs from the one in '
+          '$configFilePath.',
+          hint: hint,
+        );
+        throw ErrorExitException('The project directory is ambiguous.');
+      }
+    }
+
+    final projectDirectory = Directory(selection.path);
 
     if (!isServerpodServerDirectory(projectDirectory)) {
-      logProjectDirIsNotAServerpodServerDirectory(logger, selectedProjectDir);
+      logProjectDirIsNotAServerpodServerDirectory(logger, selection.path);
       throw ErrorExitException(
         'The directory is not a Serverpod server directory.',
       );
@@ -513,48 +536,33 @@ class CloudCliCommandRunner extends BetterCommandRunner<GlobalOption, void> {
     return projectDirectory;
   }
 
-  /// Selects a project directory that is either specified by the global
-  /// configuration of [context], or files found near the current directory.
-  /// If no project directory is specified nor found then null is returned.
+  /// Selects the project directory: the one specified by the global
+  /// configuration of [context], the directory of a specified project config
+  /// file, or else the project directory found near the current
+  /// directory. Returns null if none is specified or found.
   ///
   /// Does not verify that the directory exists and is a valid
   /// Serverpod server directory.
   /// See [isServerpodServerDirectory] for verification.
-  String? selectProjectDirectory<O extends OptionDefinition>(
-    CommandContext<O, void> context,
-  ) {
+  _ProjectDirectorySelection? _selectProjectDirectory<
+    O extends OptionDefinition
+  >(CommandContext<O, void> context) {
     final globalConfiguration = context.provider.fetch<GlobalConfiguration>();
 
-    // if explicitly set, use the specified directory
     final specifiedDir = globalConfiguration.projectDir;
     if (specifiedDir != null) {
-      return specifiedDir.path;
+      return (path: specifiedDir.path, resolvedAmbiguity: null);
     }
 
-    // if scloud.<ext> is set or found, use its directory
     final configFile = globalConfiguration.projectConfigFile;
-    if (configFile != null) {
-      return configFile.parent.path;
+    if (configFile != null &&
+        globalConfiguration.valueSourceType(GlobalOption.projectConfigFile) !=
+            ValueSourceType.custom) {
+      return (path: configFile.parent.path, resolvedAmbiguity: null);
     }
 
-    // if server pubspec.yaml is found near the current directory, use its directory
-    final serverPubspecFile = _serverPubspecFileFinder();
-    if (serverPubspecFile != null) {
-      return p.dirname(serverPubspecFile);
-    }
-
-    return null;
-  }
-
-  String? _serverPubspecFileFinder() {
-    final finder = scloudFileFinder(
-      fileBaseName: 'pubspec',
-      supportedExtensions: ['yaml', 'yml'],
-      fileContentCondition: (filePath) =>
-          isServerpodServerPackage(File(filePath)),
-    );
     try {
-      return finder(null);
+      return _findProjectDirectory();
     } on AmbiguousSearchException catch (e) {
       logger.error(e.message);
       return null;
@@ -821,17 +829,129 @@ enum GlobalOption<V> implements OptionDefinition<V> {
   final ConfigOptionBase<V> option;
 }
 
+/// Finds the project config file in the project directory: the specified
+/// one, or else the project directory found near the current
+/// directory.
+///
+/// The file is only looked for in the project directory itself, so that the
+/// config file of another project nearby is never used.
 File? _projectConfigFileFinder(Configuration cfg) {
-  // if the dir option is set, we use it as starting directory
-  final finder = scloudFileFinder<Configuration>(
-    fileBaseName: ProjectConfigFileConstants.fileBaseName,
-    supportedExtensions: ['yaml', 'yml', 'json'],
-    startingDirectory: (cfg) {
-      return cfg.optionalValue(GlobalOption.projectDir)?.path;
-    },
-  );
-  final path = finder(cfg);
+  final String? projectDir;
+  final specifiedDir = cfg.optionalValue(GlobalOption.projectDir);
+  if (specifiedDir != null) {
+    projectDir = specifiedDir.path;
+  } else {
+    try {
+      projectDir = _findProjectDirectory()?.path;
+    } on AmbiguousSearchException catch (_) {
+      return null;
+    }
+  }
+  if (projectDir == null) {
+    return null;
+  }
+
+  final path = _projectConfigFileIn(projectDir);
   return path != null ? File(path) : null;
+}
+
+/// A selected project directory.
+///
+/// `resolvedAmbiguity` is set when the directory was found among several
+/// Serverpod server directories, and was chosen because only it has a
+/// project config file.
+typedef _ProjectDirectorySelection = ({
+  String path,
+  AmbiguousSearchException? resolvedAmbiguity,
+});
+
+/// Finds the project directory near the current directory.
+///
+/// A Serverpod server directory in or below the current directory takes
+/// precedence. When there is none, the directory of a project config file in
+/// or below the current directory is used. When there is none of either,
+/// the server directory is searched for below the parent directories.
+/// See [_findServerDirectory].
+///
+/// Returns null if no project directory is found.
+/// Throws [AmbiguousSearchException] if several are found and they cannot be
+/// told apart.
+_ProjectDirectorySelection? _findProjectDirectory() {
+  final serverDirInCurrentDir = _findServerDirectory(searchLevelsUp: 0);
+  if (serverDirInCurrentDir != null) {
+    return serverDirInCurrentDir;
+  }
+
+  final configFilePath = scloudFileFinder(
+    fileBaseName: ProjectConfigFileConstants.fileBaseName,
+    supportedExtensions: _projectConfigFileExtensions,
+    searchLevelsUp: 0,
+  )(null);
+  if (configFilePath != null) {
+    return (path: p.dirname(configFilePath), resolvedAmbiguity: null);
+  }
+
+  return _findServerDirectory(searchLevelsUp: 2);
+}
+
+/// Finds the Serverpod server directory from the current directory,
+/// searching [searchLevelsUp] parent directories.
+/// See [scloudFileFinder] for the search.
+///
+/// When a search step finds several server directories and exactly one of
+/// them has a project config file, that directory is returned.
+///
+/// Returns null if no server directory is found.
+/// Throws [AmbiguousSearchException] if several are found and they cannot be
+/// told apart this way.
+_ProjectDirectorySelection? _findServerDirectory({
+  required int searchLevelsUp,
+}) {
+  final finder = scloudFileFinder(
+    fileBaseName: 'pubspec',
+    supportedExtensions: ['yaml', 'yml'],
+    searchLevelsUp: searchLevelsUp,
+    fileContentCondition: (filePath) =>
+        isServerpodServerPackage(File(filePath)),
+  );
+  try {
+    final pubspecPath = finder(null);
+    if (pubspecPath == null) {
+      return null;
+    }
+    return (path: p.dirname(pubspecPath), resolvedAmbiguity: null);
+  } on AmbiguousSearchException catch (e) {
+    final dirsWithConfigFile = e.matches
+        .map(p.dirname)
+        .where((dir) => _projectConfigFileIn(dir) != null)
+        .toList();
+    if (dirsWithConfigFile.length != 1) {
+      rethrow;
+    }
+    return (path: dirsWithConfigFile.single, resolvedAmbiguity: e);
+  }
+}
+
+const _projectConfigFileExtensions = ['yaml', 'yml', 'json'];
+
+/// Returns the path of the project config file in [directory],
+/// or null if it has none.
+///
+/// Throws [AmbiguousSearchException] if [directory] has several.
+String? _projectConfigFileIn(String directory) {
+  final paths = _projectConfigFileExtensions
+      .map(
+        (ext) => p.join(
+          directory,
+          '${ProjectConfigFileConstants.fileBaseName}.$ext',
+        ),
+      )
+      .where((path) => File(path).existsSync())
+      .toList();
+  if (paths.length > 1) {
+    throw AmbiguousSearchException(paths);
+  }
+  return paths.singleOrNull;
 }
 
 /// The current global configuration values for the Serverpod Cloud CLI.

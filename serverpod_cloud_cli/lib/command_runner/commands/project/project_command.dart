@@ -321,7 +321,10 @@ class CloudProjectLinkCommand
     final dartVersionOverride = context.config.optionalValue(
       ProjectLinkCommandOption.dartVersion,
     );
-    final projectDirectory = runner.verifiedProjectDirectory(context);
+    final projectDirectory = runner.verifiedProjectDirectory(
+      context,
+      projectId: projectId,
+    );
     final configFilePath =
         context.globalConfiguration.projectConfigFile?.path ??
         p.join(

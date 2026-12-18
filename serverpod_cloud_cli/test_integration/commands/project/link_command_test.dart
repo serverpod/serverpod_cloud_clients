@@ -756,6 +756,62 @@ project:
       });
     });
 
+    group('and a proj_a server directory with an scloud.yaml '
+        'and a proj_b server directory without one '
+        'when executing link in the directory that contains both '
+        'with another project ID', () {
+      late Future commandResult;
+
+      setUp(() async {
+        await d.dir('proj_a', [
+          ProjectFactory.serverpodServerDir(
+            withDirectoryName: 'proj_a_server',
+            contents: [
+              d.file('scloud.yaml', '''
+project:
+  projectId: "$projectId"
+'''),
+            ],
+          ),
+        ]).create();
+        await d.dir('proj_b', [
+          ProjectFactory.serverpodServerDir(withDirectoryName: 'proj_b_server'),
+        ]).create();
+        pushCurrentDirectory(d.sandbox);
+
+        commandResult = cli.run(['project', 'link', '--project', 'proj-b-id']);
+      });
+
+      test('then command throws exit exception', () async {
+        await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+      });
+
+      test('then logs that the server directory is ambiguous', () async {
+        await commandResult.catchError((_) {});
+
+        expect(
+          logger.errorCalls.map((call) => call.message),
+          contains(contains('Ambiguous search, multiple candidates found')),
+        );
+      });
+
+      test('then the scloud.yaml files are unchanged', () async {
+        await commandResult.catchError((_) {});
+
+        final expected = d.dir('.', [
+          d.dir('proj_a', [
+            d.dir('proj_a_server', [
+              d.file('scloud.yaml', contains('projectId: "$projectId"')),
+            ]),
+          ]),
+          d.dir('proj_b', [
+            d.dir('proj_b_server', [d.nothing('scloud.yaml')]),
+          ]),
+        ]);
+        await expectLater(expected.validate(), completes);
+      });
+    });
+
     group('and not a serverpod directory when executing link', () {
       late String testProjectDir;
       late Future commandResult;
@@ -1175,20 +1231,23 @@ project:
           );
         });
 
-        test('then scloud.yaml is updated in the parent dir', () async {
+        test('then scloud.yaml is written in the project dir '
+            'and the parent dir scloud.yaml is unchanged', () async {
           await commandResult;
           final expected = d.dir('topdir', [
             d.dir('parent_dir', [
-              d.dir('project_server', [d.nothing('scloud.yaml')]),
-              d.dir('project_client', [d.nothing('scloud.yaml')]),
-              d.dir('project_flutter', [d.nothing('scloud.yaml')]),
-              d.file(
-                'scloud.yaml',
-                contains('''
+              d.dir('project_server', [
+                d.file(
+                  'scloud.yaml',
+                  contains('''
 project:
   projectId: "specialId"
 '''),
-              ),
+                ),
+              ]),
+              d.dir('project_client', [d.nothing('scloud.yaml')]),
+              d.dir('project_flutter', [d.nothing('scloud.yaml')]),
+              d.file('scloud.yaml', contains('projectId: "otherProjectId"')),
             ]),
           ]);
           await expectLater(expected.validate(), completes);

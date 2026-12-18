@@ -120,7 +120,10 @@ Otherwise it will guide you through setting up a new Serverpod Cloud project.
     final outputPath = context.config.optionalValue(LaunchOption.output);
     final wait = context.config.value(LaunchOption.wait);
 
-    final projectDirectory = runner.verifiedProjectDirectory(context);
+    final projectDirectory = runner.verifiedProjectDirectory(
+      context,
+      projectId: projectId,
+    );
     final relativeProjectDir = p.relative(projectDirectory.path, from: '.');
 
     if (!await isLoggedIn(context)) {
