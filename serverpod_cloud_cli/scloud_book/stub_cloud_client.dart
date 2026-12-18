@@ -1159,4 +1159,28 @@ void _stubAdmin(final ClientMock client, {required final String projectId}) {
   when(() => client.adminMigration.backfillAnalyticsEvents()).thenAnswer(
     (_) async => backfillCalls[backfillCall++ % backfillCalls.length],
   );
+  final recordEndsCalls = [
+    {
+      'recorded': 80,
+      'published': 0,
+      'failed': 0,
+      'remaining': 35,
+      'lastAllocationId': 812,
+    },
+    {
+      'recorded': 35,
+      'published': 21,
+      'failed': 0,
+      'remaining': 0,
+      'lastAllocationId': 904,
+    },
+  ];
+  var recordEndsCall = 0;
+  when(
+    () => client.adminMigration.recordSubscriptionEnds(
+      afterAllocationId: any(named: 'afterAllocationId'),
+    ),
+  ).thenAnswer(
+    (_) async => recordEndsCalls[recordEndsCall++ % recordEndsCalls.length],
+  );
 }
