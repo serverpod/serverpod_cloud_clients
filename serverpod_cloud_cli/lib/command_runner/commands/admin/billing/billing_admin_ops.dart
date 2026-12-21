@@ -54,4 +54,48 @@ abstract class BillingAdminOperations {
       throw FailureException.nested(e, s, 'Failed to record payment failure');
     }
   }
+
+  /// The number of subscriptions Ground Control handles in one request.
+  ///
+  /// Temporary: remove when the backfill has run in every environment
+  /// (CLD-2239).
+  static const usageSpendCapPageSize = 5;
+
+  /// Asks Ground Control to set the default usage spend cap on every active
+  /// subscription that has none, one page of subscriptions at a time. With
+  /// [dryRun], nothing is set.
+  ///
+  /// Temporary: remove when the backfill has run in every environment
+  /// (CLD-2239).
+  ///
+  /// Returns one row per subscription with its `subscriptionId`, its
+  /// `outcome` (`set`, `dryRun`, `skipped` or `failed`), and the `reason` it
+  /// was skipped or failed for.
+  /// Throws [FailureException] when a request fails. The subscriptions of
+  /// the pages before it are already handled.
+  static Future<List<Map<String, Object?>>> setMissingUsageSpendCaps(
+    final Client cloudApiClient, {
+    required final bool dryRun,
+  }) async {
+    final rows = <Map<String, Object?>>[];
+    try {
+      while (true) {
+        final page = await cloudApiClient.adminBilling.setMissingUsageSpendCaps(
+          offset: rows.length,
+          limit: usageSpendCapPageSize,
+          dryRun: dryRun,
+        );
+        rows.addAll(page);
+        if (page.length < usageSpendCapPageSize) {
+          return rows;
+        }
+      }
+    } on Exception catch (e, s) {
+      throw FailureException.nested(
+        e,
+        s,
+        'Failed to set usage spend caps after ${rows.length} subscriptions',
+      );
+    }
+  }
 }

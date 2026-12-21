@@ -182,8 +182,8 @@ class EndpointAdminAppBuilds extends _isc.EndpointRef {
       );
 }
 
-/// Endpoint for an administrator to reissue an invoice or record a missed
-/// payment failure.
+/// Endpoint for an administrator to reissue an invoice, record a missed
+/// payment failure, or set the default usage spend cap of subscriptions.
 /// {@category Endpoint}
 class EndpointAdminBilling extends _isc.EndpointRef {
   EndpointAdminBilling(_isc.EndpointCaller caller) : super(caller);
@@ -225,6 +225,30 @@ class EndpointAdminBilling extends _isc.EndpointRef {
     'adminBilling',
     'recordPaymentFailed',
     {'invoiceId': invoiceId},
+  );
+
+  /// Sets the default usage spend cap on a page of the active subscriptions
+  /// that have none: [limit] subscriptions after the first [offset], oldest
+  /// first. With [dryRun], nothing is set.
+  ///
+  /// Temporary: remove when the backfill has run in every environment
+  /// (CLD-2239).
+  ///
+  /// Returns one entry per subscription of the page with its
+  /// `subscriptionId`, its `outcome` (`set`, `dryRun`, `skipped` or
+  /// `failed`), and the `reason` it was skipped or failed for. A value that
+  /// does not apply is empty. A page shorter than [limit] is the last one.
+  ///
+  /// Throws [InvalidValueException] if [offset] is negative, or [limit] is
+  /// not between 1 and 100.
+  _ida.Future<List<Map<String, String>>> setMissingUsageSpendCaps({
+    required int offset,
+    required int limit,
+    required bool dryRun,
+  }) => caller.callServerEndpoint<List<Map<String, String>>>(
+    'adminBilling',
+    'setMissingUsageSpendCaps',
+    {'offset': offset, 'limit': limit, 'dryRun': dryRun},
   );
 }
 
