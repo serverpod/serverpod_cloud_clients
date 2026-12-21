@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0 - 2026-12-21
+
+### Changed
+
+- **CLI configuration visibility** - Surfaced the global `--config` option in help outputs to make custom cloud directory paths easier to discover.
+
+### Fixed
+
+- **Project directory detection** - Improved directory resolution for `deploy`, `launch`, and `project link` to prevent accidentally picking up configuration files from neighboring projects.
+
 ## [1.7.0] - 2026-12-14
 
 ### Added
