@@ -54,6 +54,11 @@ enum SubscriptionCause implements _isc.SerializableModel {
   /// The subscription ended in the billing system at `endedAt`.
   ended,
 
+  /// A project moved to this subscription, created for it with another
+  /// plan, from the subscription `previousGcSubscriptionId`. The previous
+  /// subscription ends only when no project is left on it.
+  planChanged,
+
   /// The usage of the subscription's billing period that ends at
   /// `billingPeriodEndsAt` reached the subscription's usage spend cap.
   /// `evaluatedAmount` is that usage and `amountThreshold` is the usage
@@ -80,6 +85,8 @@ enum SubscriptionCause implements _isc.SerializableModel {
         return SubscriptionCause.settled;
       case 'ended':
         return SubscriptionCause.ended;
+      case 'planChanged':
+        return SubscriptionCause.planChanged;
       case 'usageSpendCapExceeded':
         return SubscriptionCause.usageSpendCapExceeded;
       default:
