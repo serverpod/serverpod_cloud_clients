@@ -11,34 +11,34 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
-import '../../../features/auth/models/terms.dart' as _iv8ziy30;
+import '../../../domains/users/models/terms.dart' as _ircgjngc;
 
 abstract class AcceptedTermsDTO
     implements _isc.SerializableModel, _isc.ProtocolSerialization {
   AcceptedTermsDTO._({required this.termsType, required this.termsVersion});
 
   factory AcceptedTermsDTO({
-    required _iv8ziy30.Terms termsType,
+    required _ircgjngc.Terms termsType,
     required String termsVersion,
   }) = _AcceptedTermsDTOImpl;
 
   factory AcceptedTermsDTO.fromJson(Map<String, dynamic> jsonSerialization) {
     return AcceptedTermsDTO(
-      termsType: _iv8ziy30.Terms.fromJson(
+      termsType: _ircgjngc.Terms.fromJson(
         (jsonSerialization['termsType'] as String),
       ),
       termsVersion: jsonSerialization['termsVersion'] as String,
     );
   }
 
-  _iv8ziy30.Terms termsType;
+  _ircgjngc.Terms termsType;
 
   String termsVersion;
 
   /// Returns a shallow copy of this [AcceptedTermsDTO]
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
-  AcceptedTermsDTO copyWith({_iv8ziy30.Terms? termsType, String? termsVersion});
+  AcceptedTermsDTO copyWith({_ircgjngc.Terms? termsType, String? termsVersion});
   @override
   Map<String, dynamic> toJson() {
     return {
@@ -65,7 +65,7 @@ abstract class AcceptedTermsDTO
 
 class _AcceptedTermsDTOImpl extends AcceptedTermsDTO {
   _AcceptedTermsDTOImpl({
-    required _iv8ziy30.Terms termsType,
+    required _ircgjngc.Terms termsType,
     required String termsVersion,
   }) : super._(termsType: termsType, termsVersion: termsVersion);
 
@@ -74,7 +74,7 @@ class _AcceptedTermsDTOImpl extends AcceptedTermsDTO {
   @_isc.useResult
   @override
   AcceptedTermsDTO copyWith({
-    _iv8ziy30.Terms? termsType,
+    _ircgjngc.Terms? termsType,
     String? termsVersion,
   }) {
     return AcceptedTermsDTO(

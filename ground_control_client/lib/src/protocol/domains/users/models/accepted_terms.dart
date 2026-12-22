@@ -11,7 +11,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
-import '../../../features/auth/models/terms.dart' as _iv8ziy30;
+import '../../../domains/users/models/terms.dart' as _ircgjngc;
 
 abstract class AcceptedTerms
     implements _isc.SerializableModel, _isc.ProtocolSerialization {
@@ -25,7 +25,7 @@ abstract class AcceptedTerms
 
   factory AcceptedTerms({
     int? id,
-    required _iv8ziy30.Terms termsType,
+    required _ircgjngc.Terms termsType,
     required String termsVersion,
     DateTime? createdAt,
     required String identifier,
@@ -34,7 +34,7 @@ abstract class AcceptedTerms
   factory AcceptedTerms.fromJson(Map<String, dynamic> jsonSerialization) {
     return AcceptedTerms(
       id: jsonSerialization['id'] as int?,
-      termsType: _iv8ziy30.Terms.fromJson(
+      termsType: _ircgjngc.Terms.fromJson(
         (jsonSerialization['termsType'] as String),
       ),
       termsVersion: jsonSerialization['termsVersion'] as String,
@@ -50,7 +50,7 @@ abstract class AcceptedTerms
   /// the id will be null.
   int? id;
 
-  _iv8ziy30.Terms termsType;
+  _ircgjngc.Terms termsType;
 
   String termsVersion;
 
@@ -63,7 +63,7 @@ abstract class AcceptedTerms
   @_isc.useResult
   AcceptedTerms copyWith({
     int? id,
-    _iv8ziy30.Terms? termsType,
+    _ircgjngc.Terms? termsType,
     String? termsVersion,
     DateTime? createdAt,
     String? identifier,
@@ -103,7 +103,7 @@ class _Undefined {}
 class _AcceptedTermsImpl extends AcceptedTerms {
   _AcceptedTermsImpl({
     int? id,
-    required _iv8ziy30.Terms termsType,
+    required _ircgjngc.Terms termsType,
     required String termsVersion,
     DateTime? createdAt,
     required String identifier,
@@ -121,7 +121,7 @@ class _AcceptedTermsImpl extends AcceptedTerms {
   @override
   AcceptedTerms copyWith({
     Object? id = _Undefined,
-    _iv8ziy30.Terms? termsType,
+    _ircgjngc.Terms? termsType,
     String? termsVersion,
     DateTime? createdAt,
     String? identifier,

@@ -11,7 +11,7 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
-import '../../../features/auth/models/terms.dart' as _iv8ziy30;
+import '../../../domains/users/models/terms.dart' as _ircgjngc;
 
 abstract class RequiredTerms
     implements _isc.SerializableModel, _isc.ProtocolSerialization {
@@ -22,14 +22,14 @@ abstract class RequiredTerms
   });
 
   factory RequiredTerms({
-    required _iv8ziy30.Terms termsType,
+    required _ircgjngc.Terms termsType,
     required String termsVersion,
     required String termsUrl,
   }) = _RequiredTermsImpl;
 
   factory RequiredTerms.fromJson(Map<String, dynamic> jsonSerialization) {
     return RequiredTerms(
-      termsType: _iv8ziy30.Terms.fromJson(
+      termsType: _ircgjngc.Terms.fromJson(
         (jsonSerialization['termsType'] as String),
       ),
       termsVersion: jsonSerialization['termsVersion'] as String,
@@ -37,7 +37,7 @@ abstract class RequiredTerms
     );
   }
 
-  _iv8ziy30.Terms termsType;
+  _ircgjngc.Terms termsType;
 
   String termsVersion;
 
@@ -47,7 +47,7 @@ abstract class RequiredTerms
   /// with some or all fields replaced by the given arguments.
   @_isc.useResult
   RequiredTerms copyWith({
-    _iv8ziy30.Terms? termsType,
+    _ircgjngc.Terms? termsType,
     String? termsVersion,
     String? termsUrl,
   });
@@ -79,7 +79,7 @@ abstract class RequiredTerms
 
 class _RequiredTermsImpl extends RequiredTerms {
   _RequiredTermsImpl({
-    required _iv8ziy30.Terms termsType,
+    required _ircgjngc.Terms termsType,
     required String termsVersion,
     required String termsUrl,
   }) : super._(
@@ -93,7 +93,7 @@ class _RequiredTermsImpl extends RequiredTerms {
   @_isc.useResult
   @override
   RequiredTerms copyWith({
-    _iv8ziy30.Terms? termsType,
+    _ircgjngc.Terms? termsType,
     String? termsVersion,
     String? termsUrl,
   }) {
