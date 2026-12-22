@@ -52,6 +52,37 @@ void main() {
     });
   });
 
+  group('Given a denial because billing details are required', () {
+    final denial = ProcurementDeniedException(
+      message: 'Billing details are required to add a custom domain.',
+      reason: ProcurementDeniedReason.billingInfoRequired,
+    );
+
+    test('when mapped then the failure repeats the server message', () {
+      final failure = planFeatureDeniedFailure(
+        denial,
+        StackTrace.empty,
+        feature: PlanFeature.customDomains,
+        projectId: 'my-project',
+        failureMessage: 'Could not add the custom domain',
+      );
+
+      expect(failure.errors, [denial.message]);
+    });
+
+    test('when mapped then the failure links to the billing page', () {
+      final failure = planFeatureDeniedFailure(
+        denial,
+        StackTrace.empty,
+        feature: PlanFeature.customDomains,
+        projectId: 'my-project',
+        failureMessage: 'Could not add the custom domain',
+      );
+
+      expect(failure.hint, contains('/account/billing'));
+    });
+  });
+
   group('Given a denial for another reason', () {
     final denial = ProcurementDeniedException(
       message: 'The account has no valid payment method',

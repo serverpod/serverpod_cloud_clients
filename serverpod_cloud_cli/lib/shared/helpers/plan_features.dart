@@ -23,8 +23,10 @@ enum PlanFeature {
 /// Maps a [ProcurementDeniedException] to the failure shown to the user.
 ///
 /// A denial because the plan of [projectId] does not include [feature] becomes
-/// a failure with the server message and the plan upgrade hint. Any other
-/// denial becomes a nested failure with [failureMessage].
+/// a failure with the server message and the plan upgrade hint. A denial
+/// because the account has no billing details becomes a failure with the
+/// server message and a hint to add them. Any other denial becomes a nested
+/// failure with [failureMessage].
 FailureException planFeatureDeniedFailure(
   final ProcurementDeniedException e,
   final StackTrace s, {
@@ -32,12 +34,15 @@ FailureException planFeatureDeniedFailure(
   required final String projectId,
   required final String failureMessage,
 }) {
-  if (e.reason != ProcurementDeniedReason.productNotAvailable) {
-    return FailureException.nested(e, s, failureMessage);
-  }
-
-  return FailureException(
-    error: e.message,
-    hint: feature.upgradeHint(projectId),
-  );
+  return switch (e.reason) {
+    ProcurementDeniedReason.productNotAvailable => FailureException(
+      error: e.message,
+      hint: feature.upgradeHint(projectId),
+    ),
+    ProcurementDeniedReason.billingInfoRequired => FailureException(
+      error: e.message,
+      hint: 'To add your billing details, visit: ${getAccountBillingUrl()}',
+    ),
+    _ => FailureException.nested(e, s, failureMessage),
+  };
 }

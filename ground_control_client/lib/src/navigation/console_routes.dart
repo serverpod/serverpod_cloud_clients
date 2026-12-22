@@ -7,6 +7,10 @@ abstract final class ConsoleRoutes {
   static const String login = '/cli/signin';
   static const String createProject = '/project/create';
 
+  /// The billing page of the user's account, where billing details and
+  /// payment methods are added.
+  static const String accountBilling = '/account/billing';
+
   /// The query parameter of a console page that names the [AuthReferrer]
   /// of the user, the app or site that sent the user to the console.
   static const String referrerQueryParameter = 'from';
