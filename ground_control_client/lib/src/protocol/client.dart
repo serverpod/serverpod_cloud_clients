@@ -3108,6 +3108,7 @@ class EndpointProjects extends _isc.EndpointRef {
   ///
   /// Throws [UnauthorizedException] if the user is not the owner of the
   /// project's subscription.
+  /// Throws [NotFoundException] if the project is not found.
   /// Throws [ProjectSuspendedException] if the project is suspended.
   _ida.Future<void> updateProjectProfile({
     required String cloudProjectId,
