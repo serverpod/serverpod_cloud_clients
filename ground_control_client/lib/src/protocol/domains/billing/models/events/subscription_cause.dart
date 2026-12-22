@@ -63,7 +63,12 @@ enum SubscriptionCause implements _isc.SerializableModel {
   /// `billingPeriodEndsAt` reached the subscription's usage spend cap.
   /// `evaluatedAmount` is that usage and `amountThreshold` is the usage
   /// spend alert threshold that it reached.
-  usageSpendCapExceeded;
+  usageSpendCapExceeded,
+
+  /// A new billing period of the subscription started at
+  /// `billingPeriodStartedAt`. Published only for a subscription that
+  /// reached its usage spend cap in the billing period before.
+  billingPeriodStarted;
 
   static SubscriptionCause fromJson(String name) {
     switch (name) {
@@ -89,6 +94,8 @@ enum SubscriptionCause implements _isc.SerializableModel {
         return SubscriptionCause.planChanged;
       case 'usageSpendCapExceeded':
         return SubscriptionCause.usageSpendCapExceeded;
+      case 'billingPeriodStarted':
+        return SubscriptionCause.billingPeriodStarted;
       default:
         throw ArgumentError(
           'Value "$name" cannot be converted to "SubscriptionCause"',
