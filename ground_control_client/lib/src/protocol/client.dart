@@ -1836,6 +1836,9 @@ class EndpointBilling extends _isc.EndpointRef {
   /// Throws [BillingInfoIncompleteException] if a required billing field is
   /// blank, naming the fields, and [InvalidValueException] if a value is
   /// invalid.
+  /// Throws [UnauthorizedException] if [billingInfo] is for another owner, and
+  /// [NotFoundException] if the user has no owner or the owner is not
+  /// registered in the billing system.
   _ida.Future<_ijvsyu4l.Owner> updateOwnerBilling({
     required List<String> billingEmails,
     required _iup39bna.BillingInfo billingInfo,
@@ -1848,6 +1851,8 @@ class EndpointBilling extends _isc.EndpointRef {
   /// Sets or updates the owner's customer type (private or business).
   ///
   /// Idempotent when [customerType] matches the stored value.
+  ///
+  /// Throws [NotFoundException] if the owner is not found.
   @Deprecated('Use ProjectsEndpoint.changeCustomerType instead')
   _ida.Future<_ijvsyu4l.Owner> setOwnerCustomerType({
     required _iqua0tdt.BillingCustomerType customerType,
@@ -1946,6 +1951,9 @@ class EndpointBilling extends _isc.EndpointRef {
   ///
   /// Verifies that the owner's billing account is active and has no outstanding
   /// issues that would prevent normal operation of the service.
+  ///
+  /// Throws [NotFoundException] if the owner or its billing customer is not
+  /// found.
   _ida.Future<bool> ownerIsInGoodStanding() =>
       caller.callServerEndpoint<bool>('billing', 'ownerIsInGoodStanding', {});
 
@@ -3158,6 +3166,8 @@ class EndpointProjects extends _isc.EndpointRef {
   /// business customer has an invalid VAT type, and
   /// [BillingInfoIncompleteException] if the billing info lacks a required
   /// field for the new customer type, naming the fields.
+  /// Throws [NotFoundException] if the owner is not found or not registered
+  /// in the billing system.
   _ida.Future<_ijvsyu4l.Owner> changeCustomerType({
     required _iqua0tdt.BillingCustomerType customerType,
     String? companyName,
