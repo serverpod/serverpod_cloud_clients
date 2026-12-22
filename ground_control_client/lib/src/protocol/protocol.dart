@@ -170,12 +170,14 @@ import 'domains/store_connections/models/store_credential.dart' as _ipat6207;
 import 'domains/store_connections/models/store_credential_info.dart'
     as _i1a97vwb;
 import 'domains/store_connections/models/store_type.dart' as _i8gm9lx9;
+import 'domains/users/models/accepted_terms.dart' as _if5r4f3f;
 import 'domains/users/models/auth_referrer.dart' as _iw0d3v4e;
 import 'domains/users/models/auth_source.dart' as _i10ygl5a;
 import 'domains/users/models/events/account_cause.dart' as _id23u3ft;
 import 'domains/users/models/events/auth_cause.dart' as _i5oxzvt4;
 import 'domains/users/models/events/auth_revocation_scope.dart' as _izu6vt31;
 import 'domains/users/models/events/auth_session_type.dart' as _ixgtavg7;
+import 'domains/users/models/terms.dart' as _ipgl7nku;
 import 'domains/users/models/user.dart' as _iz26r0wp;
 import 'domains/users/models/user_account_status.dart' as _iu2mqg52;
 import 'domains/users/models/user_label.dart' as _iptirt7i;
@@ -222,11 +224,9 @@ import 'features/auth/exceptions/email_method_blocked_exception.dart'
     as _ihqdfodo;
 import 'features/auth/exceptions/user_account_registration_denied_exception.dart'
     as _ilk02hh2;
-import 'features/auth/models/accepted_terms.dart' as _iq25bick;
 import 'features/auth/models/accepted_terms_dto.dart' as _i8z78m78;
 import 'features/auth/models/auth_token_info.dart' as _ic6o6jk9;
 import 'features/auth/models/required_terms.dart' as _il367b51;
-import 'features/auth/models/terms.dart' as _i5k61oox;
 import 'features/billing/exceptions/usage_spend_cap_denied_exception.dart'
     as _i8767p8s;
 import 'features/billing/exceptions/voucher_redemption_denied_exception.dart'
@@ -388,12 +388,14 @@ export 'domains/store_connections/models/store_connection.dart';
 export 'domains/store_connections/models/store_credential.dart';
 export 'domains/store_connections/models/store_credential_info.dart';
 export 'domains/store_connections/models/store_type.dart';
+export 'domains/users/models/accepted_terms.dart';
 export 'domains/users/models/auth_referrer.dart';
 export 'domains/users/models/auth_source.dart';
 export 'domains/users/models/events/account_cause.dart';
 export 'domains/users/models/events/auth_cause.dart';
 export 'domains/users/models/events/auth_revocation_scope.dart';
 export 'domains/users/models/events/auth_session_type.dart';
+export 'domains/users/models/terms.dart';
 export 'domains/users/models/user.dart';
 export 'domains/users/models/user_account_status.dart';
 export 'domains/users/models/user_label.dart';
@@ -431,11 +433,9 @@ export 'features/app_builds/models/ios_publishing_setup.dart';
 export 'features/app_builds/models/ios_signing.dart';
 export 'features/auth/exceptions/email_method_blocked_exception.dart';
 export 'features/auth/exceptions/user_account_registration_denied_exception.dart';
-export 'features/auth/models/accepted_terms.dart';
 export 'features/auth/models/accepted_terms_dto.dart';
 export 'features/auth/models/auth_token_info.dart';
 export 'features/auth/models/required_terms.dart';
-export 'features/auth/models/terms.dart';
 export 'features/billing/exceptions/usage_spend_cap_denied_exception.dart';
 export 'features/billing/exceptions/voucher_redemption_denied_exception.dart';
 export 'features/billing/exceptions/voucher_redemption_denied_reason.dart';
@@ -595,12 +595,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i1a97vwb.GooglePlayCredentialInfo>,
           _isc.getType<_inynab3f.StoreConnection>,
           _isc.getType<_i8gm9lx9.StoreType>,
+          _isc.getType<_if5r4f3f.AcceptedTerms>,
           _isc.getType<_iw0d3v4e.AuthReferrer>,
           _isc.getType<_i10ygl5a.AuthSource>,
           _isc.getType<_id23u3ft.AccountCause>,
           _isc.getType<_i5oxzvt4.AuthCause>,
           _isc.getType<_izu6vt31.AuthRevocationScope>,
           _isc.getType<_ixgtavg7.AuthSessionType>,
+          _isc.getType<_ipgl7nku.Terms>,
           _isc.getType<_iz26r0wp.User>,
           _isc.getType<_iu2mqg52.UserAccountStatus>,
           _isc.getType<_iptirt7i.UserLabel>,
@@ -638,11 +640,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ix6c9g8d.IosSigning>,
           _isc.getType<_ihqdfodo.EmailMethodBlockedException>,
           _isc.getType<_ilk02hh2.UserAccountRegistrationDeniedException>,
-          _isc.getType<_iq25bick.AcceptedTerms>,
           _isc.getType<_i8z78m78.AcceptedTermsDTO>,
           _isc.getType<_ic6o6jk9.AuthTokenInfo>,
           _isc.getType<_il367b51.RequiredTerms>,
-          _isc.getType<_i5k61oox.Terms>,
           _isc.getType<_i8767p8s.UsageSpendCapDeniedException>,
           _isc.getType<_ibykmik2.VoucherRedemptionDeniedException>,
           _isc.getType<_ixkkqqw3.VoucherRedemptionDeniedReason>,
@@ -787,12 +787,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i1a97vwb.GooglePlayCredentialInfo?>,
           _isc.getType<_inynab3f.StoreConnection?>,
           _isc.getType<_i8gm9lx9.StoreType?>,
+          _isc.getType<_if5r4f3f.AcceptedTerms?>,
           _isc.getType<_iw0d3v4e.AuthReferrer?>,
           _isc.getType<_i10ygl5a.AuthSource?>,
           _isc.getType<_id23u3ft.AccountCause?>,
           _isc.getType<_i5oxzvt4.AuthCause?>,
           _isc.getType<_izu6vt31.AuthRevocationScope?>,
           _isc.getType<_ixgtavg7.AuthSessionType?>,
+          _isc.getType<_ipgl7nku.Terms?>,
           _isc.getType<_iz26r0wp.User?>,
           _isc.getType<_iu2mqg52.UserAccountStatus?>,
           _isc.getType<_iptirt7i.UserLabel?>,
@@ -830,11 +832,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ix6c9g8d.IosSigning?>,
           _isc.getType<_ihqdfodo.EmailMethodBlockedException?>,
           _isc.getType<_ilk02hh2.UserAccountRegistrationDeniedException?>,
-          _isc.getType<_iq25bick.AcceptedTerms?>,
           _isc.getType<_i8z78m78.AcceptedTermsDTO?>,
           _isc.getType<_ic6o6jk9.AuthTokenInfo?>,
           _isc.getType<_il367b51.RequiredTerms?>,
-          _isc.getType<_i5k61oox.Terms?>,
           _isc.getType<_i8767p8s.UsageSpendCapDeniedException?>,
           _isc.getType<_ibykmik2.VoucherRedemptionDeniedException?>,
           _isc.getType<_ixkkqqw3.VoucherRedemptionDeniedReason?>,
@@ -1054,12 +1054,14 @@ class Protocol extends _isc.SerializationManager
           'GooglePlayCredentialInfo',
           'StoreConnection',
           'StoreType',
+          'AcceptedTerms',
           'AuthReferrer',
           'AuthSource',
           'AccountCause',
           'AuthCause',
           'AuthRevocationScope',
           'AuthSessionType',
+          'Terms',
           'User',
           'UserAccountStatus',
           'UserLabel',
@@ -1097,11 +1099,9 @@ class Protocol extends _isc.SerializationManager
           'IosSigning',
           'EmailMethodBlockedException',
           'UserAccountRegistrationDeniedException',
-          'AcceptedTerms',
           'AcceptedTermsDTO',
           'AuthTokenInfo',
           'RequiredTerms',
-          'Terms',
           'UsageSpendCapDeniedException',
           'VoucherRedemptionDeniedException',
           'VoucherRedemptionDeniedReason',
@@ -1477,6 +1477,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _i8gm9lx9.StoreType) {
       return _i8gm9lx9.StoreType.fromJson(data) as T;
     }
+    if (t == _if5r4f3f.AcceptedTerms) {
+      return _if5r4f3f.AcceptedTerms.fromJson(data) as T;
+    }
     if (t == _iw0d3v4e.AuthReferrer) {
       return _iw0d3v4e.AuthReferrer.fromJson(data) as T;
     }
@@ -1494,6 +1497,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _ixgtavg7.AuthSessionType) {
       return _ixgtavg7.AuthSessionType.fromJson(data) as T;
+    }
+    if (t == _ipgl7nku.Terms) {
+      return _ipgl7nku.Terms.fromJson(data) as T;
     }
     if (t == _iz26r0wp.User) {
       return _iz26r0wp.User.fromJson(data) as T;
@@ -1607,9 +1613,6 @@ class Protocol extends _isc.SerializationManager
       return _ilk02hh2.UserAccountRegistrationDeniedException.fromJson(data)
           as T;
     }
-    if (t == _iq25bick.AcceptedTerms) {
-      return _iq25bick.AcceptedTerms.fromJson(data) as T;
-    }
     if (t == _i8z78m78.AcceptedTermsDTO) {
       return _i8z78m78.AcceptedTermsDTO.fromJson(data) as T;
     }
@@ -1618,9 +1621,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _il367b51.RequiredTerms) {
       return _il367b51.RequiredTerms.fromJson(data) as T;
-    }
-    if (t == _i5k61oox.Terms) {
-      return _i5k61oox.Terms.fromJson(data) as T;
     }
     if (t == _i8767p8s.UsageSpendCapDeniedException) {
       return _i8767p8s.UsageSpendCapDeniedException.fromJson(data) as T;
@@ -2196,6 +2196,10 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_i8gm9lx9.StoreType?>()) {
       return (data != null ? _i8gm9lx9.StoreType.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_if5r4f3f.AcceptedTerms?>()) {
+      return (data != null ? _if5r4f3f.AcceptedTerms.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_iw0d3v4e.AuthReferrer?>()) {
       return (data != null ? _iw0d3v4e.AuthReferrer.fromJson(data) : null) as T;
     }
@@ -2217,6 +2221,9 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_ixgtavg7.AuthSessionType?>()) {
       return (data != null ? _ixgtavg7.AuthSessionType.fromJson(data) : null)
           as T;
+    }
+    if (t == _isc.getType<_ipgl7nku.Terms?>()) {
+      return (data != null ? _ipgl7nku.Terms.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iz26r0wp.User?>()) {
       return (data != null ? _iz26r0wp.User.fromJson(data) : null) as T;
@@ -2392,10 +2399,6 @@ class Protocol extends _isc.SerializationManager
               : null)
           as T;
     }
-    if (t == _isc.getType<_iq25bick.AcceptedTerms?>()) {
-      return (data != null ? _iq25bick.AcceptedTerms.fromJson(data) : null)
-          as T;
-    }
     if (t == _isc.getType<_i8z78m78.AcceptedTermsDTO?>()) {
       return (data != null ? _i8z78m78.AcceptedTermsDTO.fromJson(data) : null)
           as T;
@@ -2407,9 +2410,6 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_il367b51.RequiredTerms?>()) {
       return (data != null ? _il367b51.RequiredTerms.fromJson(data) : null)
           as T;
-    }
-    if (t == _isc.getType<_i5k61oox.Terms?>()) {
-      return (data != null ? _i5k61oox.Terms.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_i8767p8s.UsageSpendCapDeniedException?>()) {
       return (data != null
@@ -3221,12 +3221,14 @@ class Protocol extends _isc.SerializationManager
       _i1a97vwb.GooglePlayCredentialInfo => 'GooglePlayCredentialInfo',
       _inynab3f.StoreConnection => 'StoreConnection',
       _i8gm9lx9.StoreType => 'StoreType',
+      _if5r4f3f.AcceptedTerms => 'AcceptedTerms',
       _iw0d3v4e.AuthReferrer => 'AuthReferrer',
       _i10ygl5a.AuthSource => 'AuthSource',
       _id23u3ft.AccountCause => 'AccountCause',
       _i5oxzvt4.AuthCause => 'AuthCause',
       _izu6vt31.AuthRevocationScope => 'AuthRevocationScope',
       _ixgtavg7.AuthSessionType => 'AuthSessionType',
+      _ipgl7nku.Terms => 'Terms',
       _iz26r0wp.User => 'User',
       _iu2mqg52.UserAccountStatus => 'UserAccountStatus',
       _iptirt7i.UserLabel => 'UserLabel',
@@ -3269,11 +3271,9 @@ class Protocol extends _isc.SerializationManager
       _ihqdfodo.EmailMethodBlockedException => 'EmailMethodBlockedException',
       _ilk02hh2.UserAccountRegistrationDeniedException =>
         'UserAccountRegistrationDeniedException',
-      _iq25bick.AcceptedTerms => 'AcceptedTerms',
       _i8z78m78.AcceptedTermsDTO => 'AcceptedTermsDTO',
       _ic6o6jk9.AuthTokenInfo => 'AuthTokenInfo',
       _il367b51.RequiredTerms => 'RequiredTerms',
-      _i5k61oox.Terms => 'Terms',
       _i8767p8s.UsageSpendCapDeniedException => 'UsageSpendCapDeniedException',
       _ibykmik2.VoucherRedemptionDeniedException =>
         'VoucherRedemptionDeniedException',
@@ -3549,6 +3549,8 @@ class Protocol extends _isc.SerializationManager
         return 'StoreConnection';
       case _i8gm9lx9.StoreType():
         return 'StoreType';
+      case _if5r4f3f.AcceptedTerms():
+        return 'AcceptedTerms';
       case _iw0d3v4e.AuthReferrer():
         return 'AuthReferrer';
       case _i10ygl5a.AuthSource():
@@ -3561,6 +3563,8 @@ class Protocol extends _isc.SerializationManager
         return 'AuthRevocationScope';
       case _ixgtavg7.AuthSessionType():
         return 'AuthSessionType';
+      case _ipgl7nku.Terms():
+        return 'Terms';
       case _iz26r0wp.User():
         return 'User';
       case _iu2mqg52.UserAccountStatus():
@@ -3635,16 +3639,12 @@ class Protocol extends _isc.SerializationManager
         return 'EmailMethodBlockedException';
       case _ilk02hh2.UserAccountRegistrationDeniedException():
         return 'UserAccountRegistrationDeniedException';
-      case _iq25bick.AcceptedTerms():
-        return 'AcceptedTerms';
       case _i8z78m78.AcceptedTermsDTO():
         return 'AcceptedTermsDTO';
       case _ic6o6jk9.AuthTokenInfo():
         return 'AuthTokenInfo';
       case _il367b51.RequiredTerms():
         return 'RequiredTerms';
-      case _i5k61oox.Terms():
-        return 'Terms';
       case _i8767p8s.UsageSpendCapDeniedException():
         return 'UsageSpendCapDeniedException';
       case _ibykmik2.VoucherRedemptionDeniedException():
@@ -4062,6 +4062,9 @@ class Protocol extends _isc.SerializationManager
     if (dataClassName == 'StoreType') {
       return deserialize<_i8gm9lx9.StoreType>(data['data']);
     }
+    if (dataClassName == 'AcceptedTerms') {
+      return deserialize<_if5r4f3f.AcceptedTerms>(data['data']);
+    }
     if (dataClassName == 'AuthReferrer') {
       return deserialize<_iw0d3v4e.AuthReferrer>(data['data']);
     }
@@ -4079,6 +4082,9 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'AuthSessionType') {
       return deserialize<_ixgtavg7.AuthSessionType>(data['data']);
+    }
+    if (dataClassName == 'Terms') {
+      return deserialize<_ipgl7nku.Terms>(data['data']);
     }
     if (dataClassName == 'User') {
       return deserialize<_iz26r0wp.User>(data['data']);
@@ -4199,9 +4205,6 @@ class Protocol extends _isc.SerializationManager
         data['data'],
       );
     }
-    if (dataClassName == 'AcceptedTerms') {
-      return deserialize<_iq25bick.AcceptedTerms>(data['data']);
-    }
     if (dataClassName == 'AcceptedTermsDTO') {
       return deserialize<_i8z78m78.AcceptedTermsDTO>(data['data']);
     }
@@ -4210,9 +4213,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'RequiredTerms') {
       return deserialize<_il367b51.RequiredTerms>(data['data']);
-    }
-    if (dataClassName == 'Terms') {
-      return deserialize<_i5k61oox.Terms>(data['data']);
     }
     if (dataClassName == 'UsageSpendCapDeniedException') {
       return deserialize<_i8767p8s.UsageSpendCapDeniedException>(data['data']);
