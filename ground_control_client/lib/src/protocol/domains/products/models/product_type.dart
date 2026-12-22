@@ -20,7 +20,8 @@ enum ProductType implements _isc.SerializableModel {
   database,
   bucket,
   databaseBackup,
-  discount;
+  discount,
+  customDomainSlot;
 
   static ProductType fromJson(String name) {
     switch (name) {
@@ -40,6 +41,8 @@ enum ProductType implements _isc.SerializableModel {
         return ProductType.databaseBackup;
       case 'discount':
         return ProductType.discount;
+      case 'customDomainSlot':
+        return ProductType.customDomainSlot;
       default:
         throw ArgumentError(
           'Value "$name" cannot be converted to "ProductType"',
