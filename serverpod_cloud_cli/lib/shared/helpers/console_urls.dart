@@ -19,6 +19,12 @@ String getProjectPlanUrl(String projectId) {
       '${ConsoleRoutes.projectPlanAndSettings(projectId)}';
 }
 
+/// The console URL of the billing page of the user's account, where billing
+/// details and payment methods are added.
+String getAccountBillingUrl() {
+  return '${getConsoleBaseUrl()}${ConsoleRoutes.accountBilling}';
+}
+
 /// The console URL of the setup guide of the store that [platform] publishes
 /// to in project [projectId]. The console opens the guide at its first
 /// unfinished step.

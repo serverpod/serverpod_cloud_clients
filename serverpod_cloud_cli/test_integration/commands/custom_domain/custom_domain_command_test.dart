@@ -928,6 +928,59 @@ void main() {
       );
     });
 
+    group('and the account has no billing details', () {
+      late Future commandResult;
+      setUp(() async {
+        when(
+          () => client.customDomainName.add(
+            domainName: 'domain.com',
+            target: DomainNameTarget.web,
+            cloudCapsuleId: projectId,
+          ),
+        ).thenThrow(
+          ProcurementDeniedException(
+            message: 'Billing details are required to add a custom domain.',
+            reason: ProcurementDeniedReason.billingInfoRequired,
+          ),
+        );
+
+        commandResult = mockedCli.run([
+          'domain',
+          'attach',
+          'domain.com',
+          '--target',
+          'web',
+          '--project',
+          projectId,
+          '--no-warn-billing-overdue',
+          '--config-dir',
+          testCacheFolderPath,
+        ]);
+      });
+
+      tearDown(() {
+        reset(client.customDomainName);
+      });
+
+      test('then domain attach throws exception', () async {
+        await expectLater(commandResult, throwsA(isA<ErrorExitException>()));
+      });
+
+      test(
+        'then domain attach logs the denial with a link to add billing details',
+        () async {
+          await commandResult.catchError((_) {});
+
+          final error = logger.errorCalls.single;
+          expect(
+            error.message,
+            'Billing details are required to add a custom domain.',
+          );
+          expect(error.hint, contains('/account/billing'));
+        },
+      );
+    });
+
     group('and no custom domains exist on the starter plan', () {
       setUp(() {
         stubEmptyDomainList();
