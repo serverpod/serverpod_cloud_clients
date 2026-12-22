@@ -2267,6 +2267,31 @@ class EndpointCustomDomainName extends _isc.EndpointRef {
     'cloudCapsuleId': cloudCapsuleId,
   });
 
+  /// Buys one custom domain for the project of the capsule [cloudCapsuleId]
+  /// at the monthly add-on price. Each purchase allows the project one more
+  /// custom domain. It is not tied to a domain name.
+  ///
+  /// Throws [ProcurementDeniedException] if the purchase is not allowed, for
+  /// example without a payment method.
+  /// Throws [NoSubscriptionException] if the project has no subscription.
+  /// Throws [ProjectSuspendedException] if the project is suspended.
+  _ida.Future<void> purchaseSlot({required String cloudCapsuleId}) =>
+      caller.callServerEndpoint<void>('customDomainName', 'purchaseSlot', {
+        'cloudCapsuleId': cloudCapsuleId,
+      });
+
+  /// Cancels one purchased custom domain of the project of the capsule
+  /// [cloudCapsuleId]. The custom domains that the plan includes cannot be
+  /// cancelled.
+  ///
+  /// Throws [ProcurementCancellationException] if the project has no
+  /// purchased custom domain, or if all its custom domains are in use.
+  /// Throws [ProjectSuspendedException] if the project is suspended.
+  _ida.Future<void> cancelSlot({required String cloudCapsuleId}) =>
+      caller.callServerEndpoint<void>('customDomainName', 'cancelSlot', {
+        'cloudCapsuleId': cloudCapsuleId,
+      });
+
   _ida.Future<_iv3w4cs7.CustomDomainNameList> list({
     required String cloudCapsuleId,
   }) => caller.callServerEndpoint<_iv3w4cs7.CustomDomainNameList>(
