@@ -356,43 +356,6 @@ class EndpointAdminMigration extends _isc.EndpointRef {
         'migrateCustomDomainAllowances',
         {},
       );
-
-  /// Sends the `gc.*` analytics events from before Ground Control reported
-  /// them live, for about 15 seconds. See [AnalyticsBackfillMigration].
-  ///
-  /// Call it again until `done` is 1. A call continues where the previous
-  /// one stopped. Returns the number of internal events it processed for
-  /// each source, `dropped`: the number of analytics events the analytics
-  /// system rejected for good, `done`: 1 when all events are sent, otherwise
-  /// 0, `busy`: 1 when it stopped because another call is running, otherwise
-  /// 0, and `waitSeconds`: how long to wait before the events can be sent, 0
-  /// when they can be sent now.
-  _ida.Future<Map<String, int>> backfillAnalyticsEvents() =>
-      caller.callServerEndpoint<Map<String, int>>(
-        'adminMigration',
-        'backfillAnalyticsEvents',
-        {},
-      );
-
-  /// Records when each subscription that has already ended did so in the
-  /// billing system, and publishes the ends that were never published, for
-  /// about 15 seconds. See [SubscriptionEndsMigration].
-  ///
-  /// Returns the number of ends it `recorded`, how many of those it
-  /// `published`, the number that `failed`, the number `remaining` that it did
-  /// not get to, and `lastAllocationId`: the last subscription allocation it
-  /// tried, left out when it tried none.
-  ///
-  /// While `remaining` is above 0, call it again with [afterAllocationId] set
-  /// to `lastAllocationId` to continue from there. A call without
-  /// [afterAllocationId] starts over, and tries the failed ones again.
-  _ida.Future<Map<String, int>> recordSubscriptionEnds({
-    int? afterAllocationId,
-  }) => caller.callServerEndpoint<Map<String, int>>(
-    'adminMigration',
-    'recordSubscriptionEnds',
-    {'afterAllocationId': afterAllocationId},
-  );
 }
 
 /// Endpoint for global administrator to handle procurement for users.
